@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2018",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "jsx": "react-jsx",
+    "strict": true,
+    "outDir": ".cache/stage2-tests",
+    "rootDir": ".",
+    "lib": ["es2015", "dom"],
+    "esModuleInterop": true,
+    "skipLibCheck": true
+  },
+  "include": ["src/studio", "tests/studio-stage2.test.tsx"]
+}

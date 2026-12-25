@@ -1,0 +1,153 @@
+"""Opt-in CLI for Stage 6 final production orchestration."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections.abc import Sequence
+from pathlib import Path
+
+from ..audio.models import AudioToolConfig
+from .errors import ProductionError
+from .models import ProductionRequest, RenderSettings
+from .service import (
+    gate_production,
+    plan_production,
+    production_status,
+    resume_production,
+    run_production,
+)
+
+
+def _add_common(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--production", type=Path, default=None)
+    parser.add_argument("--spec", type=Path, default=None)
+    parser.add_argument(
+        "--review-policy", choices=("required_for_selected", "not_required"), required=True
+    )
+    parser.add_argument("--selected-frame", action="append", type=int, default=[])
+    parser.add_argument("--stage3-run", type=Path, default=None)
+    parser.add_argument("--review-root", type=Path, default=None)
+    parser.add_argument("--handoff", type=Path, default=None)
+    parser.add_argument("--output", type=Path, default=None)
+    parser.add_argument("--run-dir", type=Path, default=None)
+    parser.add_argument("--workspace-root", type=Path, default=None)
+    parser.add_argument("--project-root", type=Path, default=None)
+    parser.add_argument("--protected-root", action="append", type=Path, default=[])
+    parser.add_argument("--reuse-video", type=Path, default=None)
+    parser.add_argument("--reuse-video-identity", type=Path, default=None)
+    parser.add_argument("--remotion-cli", type=Path, default=None)
+    parser.add_argument("--remotion-entry", type=Path, default=None)
+    parser.add_argument("--remotion-entry-root", type=Path, default=None)
+    parser.add_argument("--node-binary", default="node")
+    parser.add_argument("--crf", type=int, default=20)
+    parser.add_argument("--concurrency", type=int, default=1)
+    parser.add_argument("--timeout-seconds", type=float, default=900.0)
+    parser.add_argument("--ffmpeg-binary", default="ffmpeg")
+    parser.add_argument("--ffprobe-binary", default="ffprobe")
+    parser.add_argument("--prerequisite-timing", action="append", type=Path, default=[])
+    parser.add_argument("--authoring-seconds", type=float, default=None)
+    parser.add_argument("--review-seconds", type=float, default=None)
+    parser.add_argument("--workflow-total-seconds", type=float, default=None)
+    parser.add_argument("--json", action="store_true")
+
+
+def _request(args: argparse.Namespace) -> ProductionRequest:
+    return ProductionRequest(
+        production_path=args.production,
+        spec_path=args.spec,
+        review_policy=args.review_policy,
+        review_selected_frames=tuple(args.selected_frame),
+        stage3_run_dir=args.stage3_run,
+        review_root=args.review_root,
+        audio_handoff_path=args.handoff,
+        output_path=args.output,
+        run_dir=args.run_dir,
+        workspace_root=args.workspace_root,
+        project_root=args.project_root,
+        protected_roots=tuple(item.expanduser().resolve() for item in args.protected_root),
+        render=RenderSettings(
+            node_binary=args.node_binary,
+            remotion_cli=args.remotion_cli,
+            remotion_entry=args.remotion_entry,
+            remotion_entry_root=args.remotion_entry_root,
+            crf=args.crf,
+            concurrency=args.concurrency,
+            timeout_seconds=args.timeout_seconds,
+        ),
+        audio_tools=AudioToolConfig(
+            ffmpeg_binary=args.ffmpeg_binary, ffprobe_binary=args.ffprobe_binary
+        ),
+        reuse_video_path=args.reuse_video,
+        reuse_video_identity_path=args.reuse_video_identity,
+        prerequisite_timing_paths=tuple(args.prerequisite_timing),
+        authoring_seconds=args.authoring_seconds,
+        review_seconds=args.review_seconds,
+        workflow_total_seconds=args.workflow_total_seconds,
+    )
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="python -m stickman_studio.pipeline.production")
+    sub = parser.add_subparsers(dest="command", required=True)
+    for command in ("plan", "gate", "run", "resume"):
+        p = sub.add_parser(command)
+        _add_common(p)
+    status = sub.add_parser("status")
+    status.add_argument("run_dir", type=Path)
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "status":
+            payload = production_status(args.run_dir)
+            print(json.dumps(payload, indent=2, ensure_ascii=False, default=str))
+            return 0
+        request = _request(args)
+        if args.command == "plan":
+            payload = plan_production(request).to_dict()
+            print(json.dumps(payload, indent=2, ensure_ascii=False, default=str))
+            return 0
+        if args.command == "gate":
+            gate_report = gate_production(request)
+            print(json.dumps(gate_report.to_dict(), indent=2, ensure_ascii=False, default=str))
+            return 0 if gate_report.status == "passed" else 1
+        if args.command == "run":
+            production_report = run_production(request)
+            print(
+                json.dumps(
+                    production_report.to_dict(),
+                    indent=2,
+                    ensure_ascii=False,
+                    default=str,
+                )
+            )
+            return 0 if production_report.status == "completed" else 1
+        if args.command == "resume":
+            resumed_report = resume_production(request)
+            print(json.dumps(resumed_report.to_dict(), indent=2, ensure_ascii=False, default=str))
+            return 0 if resumed_report.status == "completed" else 1
+    except (ProductionError, OSError, ValueError) as exc:
+        print(
+            json.dumps(
+                {
+                    "ok": False,
+                    "error_type": type(exc).__name__,
+                    "code": getattr(exc, "code", type(exc).__name__),
+                    "error": str(exc),
+                },
+                indent=2,
+            ),
+            file=sys.stderr,
+        )
+        return 1
+    parser.error("unknown command")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

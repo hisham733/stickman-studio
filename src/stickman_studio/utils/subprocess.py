@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import signal
 import subprocess
 import threading
 from dataclasses import dataclass, field
@@ -21,10 +22,55 @@ class CommandResult:
     env_keys: list[str] = field(default_factory=list)
 
 
+def _creationflags() -> int:
+    if os.name == "nt":
+        return int(getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
+    return 0
+
+
+def _taskkill(process: subprocess.Popen[str], *, force: bool) -> None:
+    command = ["taskkill", "/PID", str(process.pid), "/T"]
+    if force:
+        command.append("/F")
+    try:
+        subprocess.run(
+            command,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+            timeout=10,
+        )
+    except (OSError, subprocess.SubprocessError):
+        if force:
+            process.kill()
+        else:
+            process.terminate()
+
+
+def _signal_process_tree(process: subprocess.Popen[str], *, force: bool) -> None:
+    if os.name == "nt":
+        _taskkill(process, force=force)
+        return
+
+    sig = signal.SIGKILL if force else signal.SIGTERM
+    try:
+        os.killpg(process.pid, sig)
+    except ProcessLookupError:
+        return
+    except PermissionError:
+        if force:
+            process.kill()
+        else:
+            process.terminate()
+
+
 class ProcessRunner:
     """Runs commands without a shell and lets the caller cancel the active one."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, termination_grace_seconds: float = 1.0) -> None:
+        if termination_grace_seconds < 0:
+            raise ValueError("termination_grace_seconds must be >= 0")
+        self._termination_grace_seconds = termination_grace_seconds
         self._lock = threading.Lock()
         self._process: subprocess.Popen[str] | None = None
         self._cancelled = False
@@ -33,8 +79,8 @@ class ProcessRunner:
         with self._lock:
             self._cancelled = True
             process = self._process
-        if process is not None and process.poll() is None:
-            process.kill()
+        if process is not None:
+            _signal_process_tree(process, force=True)
 
     def reset_cancel(self) -> None:
         with self._lock:
@@ -68,16 +114,25 @@ class ProcessRunner:
             stderr=subprocess.PIPE,
             text=True,
             shell=False,
+            start_new_session=os.name != "nt",
+            creationflags=_creationflags(),
         )
         with self._lock:
             self._process = process
+            cancel_requested = self._cancelled
+        if cancel_requested:
+            _signal_process_tree(process, force=True)
         timed_out = False
         try:
             stdout, stderr = process.communicate(timeout=timeout)
         except subprocess.TimeoutExpired:
             timed_out = True
-            process.kill()
-            stdout, stderr = process.communicate()
+            _signal_process_tree(process, force=False)
+            try:
+                stdout, stderr = process.communicate(timeout=self._termination_grace_seconds)
+            except subprocess.TimeoutExpired:
+                _signal_process_tree(process, force=True)
+                stdout, stderr = process.communicate()
         finally:
             with self._lock:
                 self._process = None

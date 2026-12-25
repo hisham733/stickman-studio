@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "id": "two-shot-fixture",
+  "title": "Two Shot Fixture",
+  "subtitle": "Stage 3 integration fixture",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "backgroundColor": "#05070c",
+  "characters": {
+    "hero": {
+      "libraryId": "hero",
+      "name": "Mara"
+    }
+  },
+  "shots": [
+    {
+      "id": "open-shot",
+      "template": "establishing",
+      "title": "Open",
+      "durationInFrames": 10,
+      "backdrop": "desert",
+      "accent": "#f0ae4a",
+      "characters": [
+        {
+          "characterId": "hero",
+          "x": 540,
+          "pose": "stand",
+          "expression": "determined",
+          "facing": "right"
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "second-shot",
+      "template": "dialogue",
+      "title": "Second",
+      "durationInFrames": 20,
+      "backdrop": "warehouse",
+      "accent": "#3fb5a6",
+      "characters": [
+        {
+          "characterId": "hero",
+          "x": 540,
+          "pose": "look",
+          "expression": "neutral",
+          "facing": "left"
+        }
+      ],
+      "dialogue": [
+        {
+          "speakerId": "hero",
+          "startFrame": 0,
+          "endFrame": 19,
+          "text": "Second shot still."
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,15 @@ import { TheLastSignalSubQ } from "./last-signal-subq/TheLastSignalSubQ";
 import { TIMELINE as SUBQ_TIMELINE } from "./last-signal-subq/timeline-data";
 import { TheLastInch } from "./last-inch/TheLastInch";
 import { TOTAL_FRAMES as LI_TOTAL_FRAMES, FPS as LI_FPS } from "./last-inch/theme";
+import {
+  DEMO_PRODUCTION,
+  STUDIO_DEFAULT_FPS,
+  STUDIO_STAGE_HEIGHT,
+  STUDIO_STAGE_WIDTH,
+  StudioFilm,
+  StudioPreview,
+  calculateStudioProductionMetadata,
+} from "./studio";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -67,6 +76,28 @@ export const RemotionRoot: React.FC = () => {
       fps={SUBQ_TIMELINE.fps}
       width={SUBQ_TIMELINE.width}
       height={SUBQ_TIMELINE.height}
+    />
+
+    <Composition
+      id="StudioPreview"
+      component={StudioPreview}
+      durationInFrames={1800}
+      fps={STUDIO_DEFAULT_FPS}
+      width={STUDIO_STAGE_WIDTH}
+      height={STUDIO_STAGE_HEIGHT}
+      defaultProps={{ production: DEMO_PRODUCTION }}
+      calculateMetadata={calculateStudioProductionMetadata}
+    />
+
+    <Composition
+      id="StudioFilm"
+      component={StudioFilm}
+      durationInFrames={1800}
+      fps={STUDIO_DEFAULT_FPS}
+      width={STUDIO_STAGE_WIDTH}
+      height={STUDIO_STAGE_HEIGHT}
+      defaultProps={{ production: DEMO_PRODUCTION }}
+      calculateMetadata={calculateStudioProductionMetadata}
     />
     </>
   );

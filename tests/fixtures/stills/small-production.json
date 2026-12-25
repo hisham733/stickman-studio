@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "small-fixture",
+  "title": "Small Fixture",
+  "fps": 10,
+  "width": 64,
+  "height": 96,
+  "backgroundColor": "#05070c",
+  "characters": {
+    "hero": {
+      "libraryId": "hero",
+      "name": "Mara"
+    }
+  },
+  "shots": [
+    {
+      "id": "first",
+      "template": "establishing",
+      "title": "First",
+      "durationInFrames": 4,
+      "backdrop": "desert"
+    },
+    {
+      "id": "second",
+      "template": "dialogue",
+      "title": "Second",
+      "durationInFrames": 6,
+      "backdrop": "warehouse",
+      "dialogue": [
+        {
+          "speakerId": "hero",
+          "startFrame": 0,
+          "endFrame": 5,
+          "text": "Small shot."
+        }
+      ]
+    }
+  ]
+}
