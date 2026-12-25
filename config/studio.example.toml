@@ -1,0 +1,33 @@
+# Paths are resolved relative to the stickman-studio repository root.
+# `${VAR}` environment references are also supported.
+
+[paths]
+remotion_project_root = "../ai_project/animation/remotion-ai-video"
+remotion_cli = "../ai_project/animation/remotion-ai-video/node_modules/@remotion/cli/remotion-cli.js"
+remotion_entry = "../ai_project/animation/remotion-ai-video/src/index.ts"
+remotion_scene_entry = "remotion-entry/src/index.ts"
+remotion_scene_project_root = "remotion-entry"
+remotion_public_dir = "remotion_public"
+comedy_vendor_dir = "third_party/stickman-comedy-skit-video-skill"
+out_dir = "out"
+reports_dir = "reports"
+
+[remotion]
+project_composition = "TikTokStickmanHorror"
+scene_composition = "StickmanStudioScene"
+node_binary = "node"
+concurrency = 1
+render_timeout_ms = 120000
+
+[comedy]
+python_executable = ".venv/bin/python"
+ffmpeg_binary = "ffmpeg"
+ffprobe_binary = "ffprobe"
+timeout_seconds = 300
+
+[assembly]
+ffmpeg_binary = "ffmpeg"
+ffprobe_binary = "ffprobe"
+crf = 20
+preset = "medium"
+audio_bitrate = "160k"

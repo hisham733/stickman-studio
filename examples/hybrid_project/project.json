@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "id": "hybrid_demo",
+  "title": "Hybrid Demo",
+  "mode": "hybrid",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "characters": {
+    "sam": {"id": "sam", "name": "Sam", "comedy": {"outfit": "casual"}},
+    "boss": {"id": "boss", "name": "Boss", "comedy": {"outfit": "suit"}}
+  },
+  "scenes": [
+    {
+      "id": "cold_open",
+      "title": "Cold Open",
+      "backend": "comedy",
+      "characters": ["sam", "boss"],
+      "comedy": {
+        "title": "Cold Open",
+        "setting": "office",
+        "voice": "none",
+        "handle": "@studio",
+        "cast": ["sam", "boss"],
+        "lines": [
+          {"who": "sam", "say": "Wait, the *lights* went out.", "shot": "wide"},
+          {"who": "boss", "say": "That is *not* my job.", "face": "smug", "shot": "close"}
+        ]
+      }
+    },
+    {
+      "id": "title_card",
+      "title": "Title Card",
+      "backend": "remotion",
+      "duration_seconds": 3,
+      "text": "Stickman Studio presents a hybrid story.",
+      "remotion": {
+        "stickman_action": "idle",
+        "mood_effect": "fog",
+        "setting": "road",
+        "threat": "none"
+      }
+    }
+  ],
+  "metadata": {"title": "Hybrid Demo", "hook": "Wait, the lights went out."},
+  "output": "out/hybrid_demo.mp4"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "id": "cinematic_demo",
+  "title": "Cinematic Demo",
+  "mode": "cinematic",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "characters": {},
+  "scenes": [
+    {
+      "id": "opening",
+      "title": "Opening",
+      "backend": "remotion",
+      "duration_seconds": 4,
+      "text": "A quiet road holds its breath.",
+      "remotion": {
+        "stickman_action": "idle",
+        "mood_effect": "fog",
+        "camera_motion": "slowZoomIn",
+        "camera_preset": "pushIn",
+        "setting": "road",
+        "threat": "none"
+      }
+    }
+  ],
+  "metadata": {
+    "title": "Cinematic Demo",
+    "hook": "A quiet road holds its breath."
+  },
+  "output": "out/cinematic_demo.mp4"
+}

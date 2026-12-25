@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "id": "comedy_demo",
+  "title": "Comedy Demo",
+  "mode": "comedy",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "characters": {
+    "sam": {
+      "id": "sam",
+      "name": "Sam",
+      "comedy": {
+        "outfit": "casual",
+        "face": "normal",
+        "pose": "idle"
+      }
+    },
+    "boss": {
+      "id": "boss",
+      "name": "Boss",
+      "comedy": {
+        "outfit": "suit",
+        "face": "smug",
+        "pose": "idle"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "skit_01",
+      "title": "The Raise",
+      "backend": "comedy",
+      "characters": ["sam", "boss"],
+      "comedy": {
+        "title": "The Raise",
+        "setting": "office",
+        "sign": "NO RAISES",
+        "voice": "none",
+        "handle": "@studio",
+        "endcard": true,
+        "cast": ["sam", "boss"],
+        "lines": [
+          {"who": "sam", "say": "Boss, I need a *raise.*", "face": "happy", "pose": "point", "shot": "wide"},
+          {"who": "boss", "say": "Give me *three* reasons.", "face": "smug", "shot": "close"},
+          {"who": "sam", "say": "I arrive *early.*", "face": "think", "shot": "medium"},
+          {"who": "boss", "say": "That is *one.*", "face": "normal", "shot": "close", "after_sfx": "drum"}
+        ]
+      }
+    }
+  ]
+}
