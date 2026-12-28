@@ -42,10 +42,54 @@ def render_contact_sheet_markdown(report: ContactSheetReport) -> str:
         f"- Source manifest: `{report.source_manifest_path}`",
         f"- Source report: `{report.source_report_path}`",
         f"- Timing: `{report.timing_json_path}`, `{report.timing_markdown_path}`",
+        f"- Pages reused / rebuilt: **{report.pages_reused} / {report.pages_rebuilt}**",
         "",
         "## Pages",
         "",
     ]
+    if report.page_cache:
+        pc = report.page_cache
+        lines.extend(
+            [
+                "## Page Cache",
+                "",
+                f"- Namespace / identity version: `{pc.get('namespace')}` / "
+                f"`{pc.get('identity_version')}`",
+                f"- Pages reused / rebuilt: **{pc.get('pages_reused')} / "
+                f"{pc.get('pages_rebuilt')}**",
+                f"- Lookup / verification / store ms: **{pc.get('lookup_ms')} / "
+                f"{pc.get('verification_ms')} / {pc.get('store_ms')}**",
+                f"- Bytes read / reused / written: **{pc.get('bytes_read')} / "
+                f"{pc.get('bytes_reused')} / {pc.get('bytes_written')}**",
+                "",
+            ]
+        )
+    if report.approvals:
+        ap = report.approvals
+        lines.extend(
+            [
+                "## Approvals",
+                "",
+                f"- Preserved approvals: **{ap.get('preserved_approvals')}**",
+                f"- Preserved rejections: **{ap.get('preserved_rejections')}**",
+                f"- Stale approvals: **{ap.get('stale_approvals')}**",
+                f"- Needs review: **{ap.get('needs_review')}**",
+                "",
+            ]
+        )
+    if report.dependency_coverage:
+        dc = report.dependency_coverage
+        lines.extend(
+            [
+                "## Dependency Coverage",
+                "",
+                f"- Identity version / mode: `{dc.get('identity_version')}` / "
+                f"`{dc.get('identity_mode') or dc.get('status')}`",
+                f"- Complete: **{dc.get('dependency_complete')}**",
+                f"- Missing: `{', '.join(dc.get('missing_dependencies') or []) or '-'}`",
+                "",
+            ]
+        )
     if not report.pages:
         lines.append("No pages were generated.")
     for page in report.pages:
@@ -139,6 +183,18 @@ def render_review_status_markdown(report: ReviewStatusReport) -> str:
     ]
     for key in sorted(report.counts):
         lines.append(f"| {_md_cell(key)} | {report.counts[key]} |")
+    if report.approval_summary:
+        ap = report.approval_summary
+        lines.extend(
+            [
+                "",
+                "## Approvals",
+                "",
+                f"- Preserved approvals: **{ap.get('preserved_approvals')}**",
+                f"- Stale approvals: **{ap.get('stale_approvals')}**",
+                f"- Needs review: **{ap.get('needs_review')}**",
+            ]
+        )
     lines.extend(
         [
             "",

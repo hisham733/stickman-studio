@@ -1,0 +1,137 @@
+{
+  "production_id": "bottle_lens_projector",
+  "title": "DIY Cardboard Box Projector (recreation of reference tutorial)",
+  "source_reference": "productions/ref/WhatsApp Video 2026-12-25 at 9.34.44 AM.mp4",
+  "deliverable": "productions/bottle_lens_projector/deliverables/bottle_lens_projector.mp4",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 1545,
+    "duration_seconds": 51.5,
+    "codec": "h264",
+    "crf": 17,
+    "sha256": "d79c0ae2da6107f28009021b69cc499a4310c927162317db67882b91135115be",
+    "size_bytes": 7884258
+  },
+  "audio": {
+    "voice": "Piper en_US-ryan-high TTS (new narration)",
+    "music": "procedural light tutorial bed (build_audio.py)",
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "bitrate": "192k",
+    "loudness_lufs": -15.72,
+    "true_peak_dbtp": -4.74,
+    "lra": 1.5
+  },
+  "captions": {
+    "source": "faster-whisper base.en word timestamps of production narration",
+    "count": 166,
+    "lead_in_seconds": 0.08
+  },
+  "timeline": [
+    {
+      "scene": "s1_bottle",
+      "from": 0,
+      "to": 168,
+      "seconds": [
+        0.0,
+        5.6
+      ],
+      "content": "bottle, marker draws two circles, blade cuts them out"
+    },
+    {
+      "scene": "s2_lens",
+      "from": 168,
+      "to": 350,
+      "seconds": [
+        5.6,
+        11.67
+      ],
+      "content": "two pieces held together, glue along rim, tiny gap"
+    },
+    {
+      "scene": "s3_syringe",
+      "from": 350,
+      "to": 482,
+      "seconds": [
+        11.67,
+        16.07
+      ],
+      "content": "syringe fills gap with clear water, opening sealed"
+    },
+    {
+      "scene": "s4_convex",
+      "from": 482,
+      "to": 590,
+      "seconds": [
+        16.07,
+        19.67
+      ],
+      "content": "finished convex lens hero with glints"
+    },
+    {
+      "scene": "s5_hole",
+      "from": 590,
+      "to": 714,
+      "seconds": [
+        19.67,
+        23.8
+      ],
+      "content": "cardboard box, marker draws circular hole, cut, glue ring"
+    },
+    {
+      "scene": "s6_paint",
+      "from": 714,
+      "to": 870,
+      "seconds": [
+        23.8,
+        29.0
+      ],
+      "content": "lens glued over hole, interior painted black with roller"
+    },
+    {
+      "scene": "s7_phone",
+      "from": 870,
+      "to": 1125,
+      "seconds": [
+        29.0,
+        37.5
+      ],
+      "content": "phone brightness max, rotation lock, phone placed upside down in box facing lens"
+    },
+    {
+      "scene": "s8_focus",
+      "from": 1125,
+      "to": 1345,
+      "seconds": [
+        37.5,
+        44.83
+      ],
+      "content": "lights off, box pointed at white wall, phone slides until image sharp"
+    },
+    {
+      "scene": "s9_final",
+      "from": 1345,
+      "to": 1545,
+      "seconds": [
+        44.83,
+        51.5
+      ],
+      "content": "congratulations hero, flat-lay bottle+box, dark hero projecting sunset photo"
+    }
+  ],
+  "composition": {
+    "remotion_id": "BottleLensProjector",
+    "entry": "remotion-entry/src/projector/ProjectorTutorial.tsx",
+    "public_dir": "remotion_public/projector/audio/master.mp3"
+  },
+  "qa": {
+    "decode_errors": 0,
+    "contact_sheet": "productions/bottle_lens_projector/artifacts/contact_sheet.jpg",
+    "keyframes_dir": "productions/bottle_lens_projector/artifacts/keyframes",
+    "caption_asr_mean_abs_offset_s": 0.101,
+    "notes": "New vector artwork recreated in Remotion SVG matching reference style/palette/shot order; narration re-voiced with Piper TTS; captions word-by-word."
+  }
+}

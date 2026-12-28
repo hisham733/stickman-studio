@@ -1,0 +1,290 @@
+{
+  "schema_version": "1.0",
+  "id": "flexora-queue-management",
+  "title": "FLEXORA",
+  "subtitle": "Queue Management System",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "backgroundColor": "#071426",
+  "characters": {
+    "customerA": {
+      "libraryId": "hero",
+      "name": "Aisha (Customer)",
+      "accessory": "scarf",
+      "palette": {
+        "body": "#D9A77E",
+        "skin": "#F2C9A2",
+        "accent": "#19D3C5",
+        "outline": "#06101C"
+      },
+      "headShape": "round",
+      "scale": 1.0,
+      "defaultPose": "stand",
+      "defaultExpression": "happy",
+      "defaultMotion": "idle"
+    },
+    "customerB": {
+      "libraryId": "partner",
+      "name": "Daniel (Customer)",
+      "accessory": "cap",
+      "palette": {
+        "body": "#C99872",
+        "skin": "#E3B48C",
+        "accent": "#5AA9FF",
+        "outline": "#06101C"
+      },
+      "headShape": "round",
+      "scale": 1.0,
+      "defaultPose": "stand",
+      "defaultExpression": "neutral",
+      "defaultMotion": "idle"
+    },
+    "customerC": {
+      "libraryId": "wanderer",
+      "name": "Mira (Customer)",
+      "accessory": "none",
+      "palette": {
+        "body": "#D2A27B",
+        "skin": "#EDC09A",
+        "accent": "#C084FC",
+        "outline": "#06101C"
+      },
+      "headShape": "square",
+      "scale": 1.0,
+      "defaultPose": "stand",
+      "defaultExpression": "neutral",
+      "defaultMotion": "idle"
+    },
+    "staffA": {
+      "libraryId": "worker",
+      "name": "Sam (Team)",
+      "accessory": "cap",
+      "palette": {
+        "body": "#D3A37C",
+        "skin": "#EEC29C",
+        "accent": "#12B8AD",
+        "outline": "#06101C"
+      },
+      "headShape": "round",
+      "scale": 1.0,
+      "defaultPose": "stand",
+      "defaultExpression": "happy",
+      "defaultMotion": "idle"
+    },
+    "staffB": {
+      "libraryId": "partner",
+      "name": "Nadia (Team)",
+      "accessory": "scarf",
+      "palette": {
+        "body": "#D6A67F",
+        "skin": "#F0C6A0",
+        "accent": "#19D3C5",
+        "outline": "#06101C"
+      },
+      "headShape": "round",
+      "scale": 1.0,
+      "defaultPose": "stand",
+      "defaultExpression": "happy",
+      "defaultMotion": "idle"
+    },
+    "staffC": {
+      "libraryId": "rival",
+      "name": "Ravi (Team)",
+      "accessory": "none",
+      "palette": {
+        "body": "#CFA079",
+        "skin": "#E9BC96",
+        "accent": "#0E9F97",
+        "outline": "#06101C"
+      },
+      "headShape": "round",
+      "scale": 1.0,
+      "defaultPose": "stand",
+      "defaultExpression": "happy",
+      "defaultMotion": "idle"
+    }
+  },
+  "shots": [
+    {
+      "id": "s1-different-businesses",
+      "template": "insert",
+      "title": "Different Businesses",
+      "subtitle": "FLEXORA · Queue Management System",
+      "caption": "Different businesses. Different operations.",
+      "durationInFrames": 360,
+      "backdrop": "studio",
+      "accent": "#19D3C5",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 1,
+        "width": 1920,
+        "height": 1080,
+        "flexora": true
+      }
+    },
+    {
+      "id": "s2-queue-problem",
+      "template": "insert",
+      "title": "The Queue Problem",
+      "subtitle": "FLEXORA · Queue Management System",
+      "caption": "Your operations shouldn't be limited by your queue system.",
+      "durationInFrames": 300,
+      "backdrop": "studio",
+      "accent": "#19D3C5",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 2,
+        "width": 1920,
+        "height": 1080,
+        "flexora": true
+      }
+    },
+    {
+      "id": "s3-flexora-reveal",
+      "template": "insert",
+      "title": "Introducing Flexora",
+      "subtitle": "FLEXORA · Queue Management System",
+      "caption": "Flexora Queue Management System",
+      "durationInFrames": 360,
+      "backdrop": "studio",
+      "accent": "#19D3C5",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 3,
+        "width": 1920,
+        "height": 1080,
+        "flexora": true
+      }
+    },
+    {
+      "id": "s4-any-business-workflows",
+      "template": "insert",
+      "title": "Any Business, Your Workflows",
+      "subtitle": "FLEXORA · Queue Management System",
+      "caption": "Any business. Your own Workflows. One system.",
+      "durationInFrames": 900,
+      "backdrop": "studio",
+      "accent": "#19D3C5",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 4,
+        "width": 1920,
+        "height": 1080,
+        "flexora": true
+      }
+    },
+    {
+      "id": "s5-one-branch-multiple-workflows",
+      "template": "insert",
+      "title": "One Branch, Many Workflows",
+      "subtitle": "FLEXORA · Queue Management System",
+      "caption": "One Branch. Multiple Workflows. Independent Queues.",
+      "durationInFrames": 420,
+      "backdrop": "studio",
+      "accent": "#19D3C5",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 5,
+        "width": 1920,
+        "height": 1080,
+        "flexora": true
+      }
+    },
+    {
+      "id": "s6-duplicate-customize",
+      "template": "insert",
+      "title": "Duplicate. Customize. Operate.",
+      "subtitle": "FLEXORA · Queue Management System",
+      "caption": "Duplicate. Customize. Operate independently.",
+      "durationInFrames": 330,
+      "backdrop": "studio",
+      "accent": "#19D3C5",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 6,
+        "width": 1920,
+        "height": 1080,
+        "flexora": true
+      }
+    },
+    {
+      "id": "s7-scan-join-track",
+      "template": "insert",
+      "title": "Scan. Join. Track.",
+      "subtitle": "FLEXORA · Queue Management System",
+      "caption": "Scan. Join. Track your position.",
+      "durationInFrames": 450,
+      "backdrop": "studio",
+      "accent": "#19D3C5",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 7,
+        "width": 1920,
+        "height": 1080,
+        "flexora": true
+      }
+    },
+    {
+      "id": "s8-staff-control",
+      "template": "insert",
+      "title": "Visibility and Control",
+      "subtitle": "FLEXORA · Queue Management System",
+      "caption": "Complete Queue visibility and control.",
+      "durationInFrames": 390,
+      "backdrop": "studio",
+      "accent": "#19D3C5",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 8,
+        "width": 1920,
+        "height": 1080,
+        "flexora": true
+      }
+    },
+    {
+      "id": "s9-one-customer-journey",
+      "template": "insert",
+      "title": "One Customer Journey",
+      "subtitle": "FLEXORA · Queue Management System",
+      "caption": "One customer journey. Multiple Queues.",
+      "durationInFrames": 330,
+      "backdrop": "studio",
+      "accent": "#19D3C5",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 9,
+        "width": 1920,
+        "height": 1080,
+        "flexora": true
+      }
+    },
+    {
+      "id": "s10-brand",
+      "template": "insert",
+      "title": "Flexora Brand",
+      "subtitle": "FLEXORA · Queue Management System",
+      "caption": "Your workflows. Your queues. Your way.",
+      "durationInFrames": 420,
+      "backdrop": "studio",
+      "accent": "#19D3C5",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 10,
+        "width": 1920,
+        "height": 1080,
+        "flexora": true
+      }
+    }
+  ]
+}

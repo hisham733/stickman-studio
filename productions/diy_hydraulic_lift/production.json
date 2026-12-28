@@ -1,0 +1,203 @@
+{
+  "production_id": "diy_hydraulic_lift",
+  "title": "DIY Hydraulic Lift — Powered by Water!",
+  "source_reference": null,
+  "deliverable": "productions/diy_hydraulic_lift/deliverables/diy_hydraulic_lift.mp4",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 1545,
+    "duration_seconds": 51.5,
+    "container_duration_seconds": 51.52,
+    "codec": "h264",
+    "profile": "High",
+    "level": "4.0",
+    "pix_fmt": "yuv420p",
+    "crf": 17,
+    "bitrate": 1234335,
+    "sha256": "2569db251b950293a9509b5445ec1c02d31505134e56e0ad46fa556d840f04a6",
+    "size_bytes": 9223915
+  },
+  "audio": {
+    "voice": "Piper en_US-ryan-high TTS (new narration; per-sentence tempo fitted 0.746-0.977)",
+    "music": {
+      "bpm": 104,
+      "style": "marimba plucks, warm pad, soft bass, shaker",
+      "seed": 20261226
+    },
+    "sfx": {
+      "events": 64,
+      "seed": 20261227
+    },
+    "mix": "voice-forward sidechain-ducked mix",
+    "source_master": "remotion_public/hydraulic_lift/audio/master.mp3",
+    "master": {
+      "codec": "mp3",
+      "duration_seconds": 51.5,
+      "sample_rate": 44100,
+      "channels": 2
+    },
+    "premaster": {
+      "loudness_lufs": -15.64,
+      "true_peak_dbtp": -4.99,
+      "lra_lu": 2.1
+    },
+    "final": {
+      "codec": "aac",
+      "profile": "LC",
+      "sample_rate": 48000,
+      "channels": 2,
+      "bitrate": 189375,
+      "bitrate_target": "192k",
+      "loudness_lufs": -15.9,
+      "true_peak_dbfs": -5.2,
+      "lra_lu": 2.6
+    }
+  },
+  "captions": {
+    "source": "faster-whisper base.en word timestamps of audio/voice_timeline.wav",
+    "count": 122,
+    "raw_word_count": 124,
+    "lead_in_seconds": 0.08,
+    "min_cue_frames": 8,
+    "final_cue_end_frame": 1538,
+    "corrections": {
+      "pascals": "pascal's",
+      "axe": "x-shaped",
+      "at": "add"
+    },
+    "drop_tokens": [
+      "left",
+      "shaped"
+    ],
+    "context_correction": "you + built -> you've built",
+    "captions_ts": "remotion-entry/src/hydraulic_lift/captions.ts"
+  },
+  "timeline": [
+    {
+      "scene": "s1_materials",
+      "from": 0,
+      "to": 165,
+      "seconds": [
+        0.0,
+        5.5
+      ],
+      "content": "Gather materials: six cards for cardboard, wooden strips, two syringes, clear tubing, water and a toy car"
+    },
+    {
+      "scene": "s2_base",
+      "from": 165,
+      "to": 330,
+      "seconds": [
+        5.5,
+        11.0
+      ],
+      "content": "Mark and cut a strong cardboard base and small platform with scissors; finished pieces appear"
+    },
+    {
+      "scene": "s3_scissor",
+      "from": 330,
+      "to": 510,
+      "seconds": [
+        11.0,
+        17.0
+      ],
+      "content": "Two crossing wooden arms form the scissor; opens and closes around its pivot, showing lift percentage"
+    },
+    {
+      "scene": "s4_hydraulic",
+      "from": 510,
+      "to": 690,
+      "seconds": [
+        17.0,
+        23.0
+      ],
+      "content": "Fill both syringes and the clear tube with water; pause on the no-air-bubbles rule"
+    },
+    {
+      "scene": "s5_connect",
+      "from": 690,
+      "to": 870,
+      "seconds": [
+        23.0,
+        29.0
+      ],
+      "content": "Connect input syringe, tube and output syringe to the scissor slider; push water through to demonstrate transfer"
+    },
+    {
+      "scene": "s6_assembly",
+      "from": 870,
+      "to": 1020,
+      "seconds": [
+        29.0,
+        34.0
+      ],
+      "content": "Lower the top platform, roll on the toy car and mark the lift ready to test"
+    },
+    {
+      "scene": "s7_test",
+      "from": 1020,
+      "to": 1200,
+      "seconds": [
+        34.0,
+        40.0
+      ],
+      "content": "Press the input syringe, see water transfer and the output slider lift the car to 100%"
+    },
+    {
+      "scene": "s8_pascal",
+      "from": 1200,
+      "to": 1380,
+      "seconds": [
+        40.0,
+        46.0
+      ],
+      "content": "Blueprint explanation of Pascal's Law with P = F / A, small and large pistons, equal pressure and pressure traveling through the liquid"
+    },
+    {
+      "scene": "s9_hero",
+      "from": 1380,
+      "to": 1545,
+      "seconds": [
+        46.0,
+        51.5
+      ],
+      "content": "Final hero: title 'DIY Hydraulic Lift', working lift with car, 'POWERED BY WATER!' and closing call to action"
+    }
+  ],
+  "composition": {
+    "remotion_id": "HydraulicLift",
+    "entry": "remotion-entry/src/hydraulic_lift/HydraulicLift.tsx",
+    "public_audio": "remotion_public/hydraulic_lift/audio/master.mp3"
+  },
+  "build_seconds": {
+    "audio_full_voice_music_mix_master": 140.794,
+    "audio_resume_skip_voice": 21.838,
+    "captions_asr": 29.36,
+    "final_render": 222.09
+  },
+  "qa": {
+    "decode_errors": 0,
+    "ffprobe": "productions/diy_hydraulic_lift/artifacts/qa_ffprobe.json",
+    "decode_log": "productions/diy_hydraulic_lift/artifacts/decode.log",
+    "loudness": {
+      "integrated_lufs": -15.9,
+      "true_peak_dbfs": -5.2,
+      "lra_lu": 2.6,
+      "log": "productions/diy_hydraulic_lift/artifacts/loudness.log"
+    },
+    "contact_sheet": "productions/diy_hydraulic_lift/artifacts/contact_sheet.jpg",
+    "keyframes_dir": "productions/diy_hydraulic_lift/artifacts/keyframes",
+    "final_asr_words": 123,
+    "final_asr_transcript": "productions/diy_hydraulic_lift/artifacts/final_asr_words.json",
+    "caption_count": 122,
+    "caption_asr_matched_cues": 119,
+    "caption_asr_mean_abs_offset_s": 0.086,
+    "caption_asr_mean_signed_offset_s": 0.077,
+    "caption_asr_max_abs_offset_s": 0.56,
+    "caption_alignment": "productions/diy_hydraulic_lift/artifacts/qa_caption_alignment.json",
+    "report": "productions/diy_hydraulic_lift/artifacts/qa_report.json",
+    "notes": "Verified on the final MP4: metadata, full decode, EBU R128 loudness, 1 fps contact sheet, nine full-res keyframes, final-audio ASR and caption sync. Audio checked by measurement and ASR, not auditioned by ear."
+  }
+}

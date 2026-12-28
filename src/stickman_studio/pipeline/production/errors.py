@@ -31,6 +31,38 @@ class GateError(ProductionError):
 class VideoRenderError(ProductionError):
     code = "video_render_error"
 
+    def __init__(
+        self,
+        message: str,
+        *,
+        code: str | None = None,
+        thermal_report: dict[str, object] | None = None,
+    ) -> None:
+        super().__init__(message, code=code)
+        self.thermal_report = thermal_report
+
+
+class ThermalError(ProductionError):
+    code = "thermal_error"
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        code: str | None = None,
+        report: dict[str, object] | None = None,
+    ) -> None:
+        super().__init__(message, code=code)
+        self.report = report
+
+
+class GraphicsBackendError(ProductionError):
+    code = "graphics_backend_error"
+
+
+class ConcurrencyError(ProductionError):
+    code = "concurrency_error"
+
 
 class AudioEncoderForbiddenError(ProductionError):
     code = "aac_encoder_forbidden"

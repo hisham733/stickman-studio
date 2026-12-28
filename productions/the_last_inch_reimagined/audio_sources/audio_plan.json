@@ -1,0 +1,737 @@
+{
+  "schema_version": "1.0",
+  "timeline": {
+    "duration_seconds": 60.0,
+    "fps": 30.0,
+    "frame_count": 1800
+  },
+  "cues": [
+    {
+      "cue_id": "mine-ambience",
+      "kind": "sfx",
+      "path": "mine_ambience.wav",
+      "start_seconds": 0.0,
+      "duration_seconds": 60.0,
+      "gain_db": -9.0,
+      "loop": false
+    },
+    {
+      "cue_id": "score",
+      "kind": "music",
+      "path": "music.wav",
+      "start_seconds": 0.0,
+      "duration_seconds": 60.0,
+      "gain_db": 0.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-00",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 0.4,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-01",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 0.9,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-00",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 1.1,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-02",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 1.4,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-03",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 1.9,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-01",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 2.0,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-02",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 2.9,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "soil-00",
+      "kind": "sfx",
+      "path": "soil.wav",
+      "start_seconds": 3.6,
+      "duration_seconds": 1.35,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-03",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 4.1,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-04",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 4.8,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-04",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 5.4,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-05",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 5.9,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-05",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 6.0,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "rockfall-00",
+      "kind": "sfx",
+      "path": "rock_fall.wav",
+      "start_seconds": 6.4,
+      "duration_seconds": 2.6,
+      "gain_db": -13.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-06",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 6.4,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-06",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 7.1,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-07",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 7.9,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-07",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 8.2,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-08",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 8.4,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "soil-01",
+      "kind": "sfx",
+      "path": "soil.wav",
+      "start_seconds": 9.4,
+      "duration_seconds": 1.35,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-09",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 9.9,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "transition-00",
+      "kind": "sfx",
+      "path": "transition.wav",
+      "start_seconds": 10.0,
+      "duration_seconds": 1.4,
+      "gain_db": -14.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-08",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 10.8,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-09",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 11.6,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-10",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 12.4,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-11",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 13.8,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "soil-02",
+      "kind": "sfx",
+      "path": "soil.wav",
+      "start_seconds": 14.0,
+      "duration_seconds": 1.35,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-12",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 14.6,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-13",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 15.4,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "rockfall-01",
+      "kind": "sfx",
+      "path": "rock_fall.wav",
+      "start_seconds": 16.4,
+      "duration_seconds": 2.6,
+      "gain_db": -13.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-14",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 16.8,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-15",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 17.6,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-16",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 18.4,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-10",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 18.9,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-11",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 19.4,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-12",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 20.0,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "transition-01",
+      "kind": "sfx",
+      "path": "transition.wav",
+      "start_seconds": 20.0,
+      "duration_seconds": 1.4,
+      "gain_db": -14.0,
+      "loop": false
+    },
+    {
+      "cue_id": "soil-03",
+      "kind": "sfx",
+      "path": "soil.wav",
+      "start_seconds": 21.8,
+      "duration_seconds": 1.35,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-17",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 23.8,
+      "duration_seconds": 0.65,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-18",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 24.7,
+      "duration_seconds": 0.65,
+      "gain_db": -10.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-19",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 25.6,
+      "duration_seconds": 0.65,
+      "gain_db": -10.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-20",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 26.5,
+      "duration_seconds": 0.65,
+      "gain_db": -10.0,
+      "loop": false
+    },
+    {
+      "cue_id": "soil-04",
+      "kind": "sfx",
+      "path": "soil.wav",
+      "start_seconds": 26.8,
+      "duration_seconds": 1.35,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-21",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 27.4,
+      "duration_seconds": 0.65,
+      "gain_db": -10.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-22",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 28.3,
+      "duration_seconds": 0.65,
+      "gain_db": -10.0,
+      "loop": false
+    },
+    {
+      "cue_id": "rockfall-02",
+      "kind": "sfx",
+      "path": "rock_fall.wav",
+      "start_seconds": 28.9,
+      "duration_seconds": 2.6,
+      "gain_db": -13.0,
+      "loop": false
+    },
+    {
+      "cue_id": "transition-02",
+      "kind": "sfx",
+      "path": "transition.wav",
+      "start_seconds": 30.0,
+      "duration_seconds": 1.4,
+      "gain_db": -14.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-23",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 30.8,
+      "duration_seconds": 0.65,
+      "gain_db": -10.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-24",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 31.7,
+      "duration_seconds": 0.65,
+      "gain_db": -10.0,
+      "loop": false
+    },
+    {
+      "cue_id": "soil-05",
+      "kind": "sfx",
+      "path": "soil.wav",
+      "start_seconds": 32.0,
+      "duration_seconds": 1.35,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-25",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 32.6,
+      "duration_seconds": 0.65,
+      "gain_db": -10.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-26",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 33.5,
+      "duration_seconds": 0.65,
+      "gain_db": -10.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-27",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 34.4,
+      "duration_seconds": 0.65,
+      "gain_db": -10.0,
+      "loop": false
+    },
+    {
+      "cue_id": "pick-28",
+      "kind": "sfx",
+      "path": "pick_impact.wav",
+      "start_seconds": 35.3,
+      "duration_seconds": 0.65,
+      "gain_db": -10.0,
+      "loop": false
+    },
+    {
+      "cue_id": "rockfall-03",
+      "kind": "sfx",
+      "path": "rock_fall.wav",
+      "start_seconds": 35.8,
+      "duration_seconds": 2.6,
+      "gain_db": -13.0,
+      "loop": false
+    },
+    {
+      "cue_id": "gold-impact",
+      "kind": "sfx",
+      "path": "gold_impact.wav",
+      "start_seconds": 36.5,
+      "duration_seconds": 3.8,
+      "gain_db": -3.0,
+      "loop": false
+    },
+    {
+      "cue_id": "gold-glint-00",
+      "kind": "sfx",
+      "path": "gold_glint.wav",
+      "start_seconds": 36.9,
+      "duration_seconds": 2.2,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-13",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 37.2,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-14",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 38.0,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "gold-glint-01",
+      "kind": "sfx",
+      "path": "gold_glint.wav",
+      "start_seconds": 38.2,
+      "duration_seconds": 2.2,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-15",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 38.8,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "rockfall-04",
+      "kind": "sfx",
+      "path": "rock_fall.wav",
+      "start_seconds": 39.0,
+      "duration_seconds": 2.6,
+      "gain_db": -13.0,
+      "loop": false
+    },
+    {
+      "cue_id": "gold-glint-02",
+      "kind": "sfx",
+      "path": "gold_glint.wav",
+      "start_seconds": 40.5,
+      "duration_seconds": 2.2,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "transition-03",
+      "kind": "sfx",
+      "path": "transition.wav",
+      "start_seconds": 42.0,
+      "duration_seconds": 1.4,
+      "gain_db": -14.0,
+      "loop": false
+    },
+    {
+      "cue_id": "gold-glint-03",
+      "kind": "sfx",
+      "path": "gold_glint.wav",
+      "start_seconds": 45.8,
+      "duration_seconds": 2.2,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-16",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 46.0,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-17",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 46.8,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-18",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 47.6,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "gold-glint-04",
+      "kind": "sfx",
+      "path": "gold_glint.wav",
+      "start_seconds": 49.0,
+      "duration_seconds": 2.2,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "gold-impact-2",
+      "kind": "sfx",
+      "path": "gold_impact.wav",
+      "start_seconds": 49.5,
+      "duration_seconds": 3.8,
+      "gain_db": -9.0,
+      "loop": false
+    },
+    {
+      "cue_id": "transition-04",
+      "kind": "sfx",
+      "path": "transition.wav",
+      "start_seconds": 52.0,
+      "duration_seconds": 1.4,
+      "gain_db": -14.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-19",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 52.2,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "gold-glint-05",
+      "kind": "sfx",
+      "path": "gold_glint.wav",
+      "start_seconds": 53.0,
+      "duration_seconds": 2.2,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-20",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 53.0,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-21",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 54.6,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "step-22",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 55.4,
+      "duration_seconds": 0.45,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "gold-glint-06",
+      "kind": "sfx",
+      "path": "gold_glint.wav",
+      "start_seconds": 55.8,
+      "duration_seconds": 2.2,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "gold-glint-07",
+      "kind": "sfx",
+      "path": "gold_glint.wav",
+      "start_seconds": 58.0,
+      "duration_seconds": 2.0,
+      "gain_db": -12.0,
+      "loop": false
+    }
+  ],
+  "allowed_silence_windows": [],
+  "voice_overlap_policy": {
+    "mode": "allow",
+    "max_overlap_seconds": 0.0,
+    "allowed_pairs": []
+  },
+  "scene_voice_overlap_policies": {}
+}

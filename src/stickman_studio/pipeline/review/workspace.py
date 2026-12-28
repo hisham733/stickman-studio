@@ -115,6 +115,7 @@ class ReviewWorkspace:
         self.ledger_lock_path = root / "review-ledger.lock"
         self.timing_path = root / "review-timing.json"
         self.sheet_cache_dir = root / "sheet-cache" / "entries"
+        self.page_cache_dir = root / "page-cache" / "entries"
         self.reports_dir = root / "reports"
         self.tmp_dir = root / "tmp"
 
@@ -181,6 +182,9 @@ class ReviewWorkspace:
             atomic_write_json(self.marker_path, marker)
         for directory in (
             self.root / "sheet-cache" / "entries",
+            self.root / "page-cache" / "entries",
+            self.root / "page-cache" / "locks",
+            self.root / "page-cache" / "tmp",
             self.reports_dir,
             self.tmp_dir,
         ):
@@ -206,6 +210,10 @@ class ReviewWorkspace:
     def fallback_sheet_dir(self, invocation_id: str) -> Path:
         ensure_dir(self.root / "sheet-cache" / "fallback")
         return self.root / "sheet-cache" / "fallback" / invocation_id
+
+    def fallback_page_dir(self, invocation_id: str) -> Path:
+        ensure_dir(self.root / "page-cache" / "fallback")
+        return self.root / "page-cache" / "fallback" / invocation_id
 
     def new_invocation_id(self) -> str:
         timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S")

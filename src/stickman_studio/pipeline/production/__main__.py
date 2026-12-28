@@ -9,7 +9,18 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from ..audio.models import AudioToolConfig
+from .concurrency import (
+    DEFAULT_CONCURRENCY_PROFILE,
+    VALID_CONCURRENCY_PROFILES,
+)
 from .errors import ProductionError
+from .graphics import (
+    DEFAULT_GRAPHICS_OUTPUT_POLICY,
+    DEFAULT_GRAPHICS_PROFILE,
+    VALID_GRAPHICS_OUTPUT_POLICIES,
+    VALID_GRAPHICS_PROFILES,
+    GraphicsSettings,
+)
 from .models import ProductionRequest, RenderSettings
 from .service import (
     gate_production,
@@ -17,6 +28,15 @@ from .service import (
     production_status,
     resume_production,
     run_production,
+)
+from .thermal import (
+    DEFAULT_POLL_SECONDS,
+    DEFAULT_PREFLIGHT_MAX_C,
+    DEFAULT_SENSOR_FAILURE_LIMIT,
+    DEFAULT_STOP_C,
+    DEFAULT_THERMALD_POLL_SECONDS,
+    VALID_MISSING_SENSOR_POLICIES,
+    ThermalSettings,
 )
 
 
@@ -42,14 +62,77 @@ def _add_common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--remotion-entry-root", type=Path, default=None)
     parser.add_argument("--node-binary", default="node")
     parser.add_argument("--crf", type=int, default=20)
-    parser.add_argument("--concurrency", type=int, default=1)
+    parser.add_argument("--concurrency", type=int, default=None)
+    parser.add_argument(
+        "--concurrency-profile",
+        choices=VALID_CONCURRENCY_PROFILES,
+        default=DEFAULT_CONCURRENCY_PROFILE,
+    )
+    parser.add_argument("--concurrency-history", type=Path, default=None)
+    parser.add_argument(
+        "--graphics-profile",
+        choices=VALID_GRAPHICS_PROFILES,
+        default=DEFAULT_GRAPHICS_PROFILE,
+    )
+    parser.add_argument(
+        "--graphics-output-policy",
+        choices=VALID_GRAPHICS_OUTPUT_POLICIES,
+        default=DEFAULT_GRAPHICS_OUTPUT_POLICY,
+    )
     parser.add_argument("--timeout-seconds", type=float, default=900.0)
+    parser.add_argument("--thermal-disabled", action="store_true")
+    parser.add_argument(
+        "--thermal-preflight-max-c", type=float, default=DEFAULT_PREFLIGHT_MAX_C
+    )
+    parser.add_argument("--thermal-stop-c", type=float, default=DEFAULT_STOP_C)
+    parser.add_argument("--thermal-poll-seconds", type=float, default=DEFAULT_POLL_SECONDS)
+    parser.add_argument("--thermal-monitor-gpu", action="store_true")
+    parser.add_argument("--thermal-cpu-sensor", type=Path, default=None)
+    parser.add_argument("--thermal-gpu-sensor", type=Path, default=None)
+    parser.add_argument(
+        "--thermal-missing-sensor-policy",
+        choices=VALID_MISSING_SENSOR_POLICIES,
+        default="fail",
+    )
+    parser.add_argument(
+        "--thermal-sensor-failure-limit",
+        type=int,
+        default=DEFAULT_SENSOR_FAILURE_LIMIT,
+    )
+    parser.add_argument("--thermal-no-thermald", action="store_true")
+    parser.add_argument(
+        "--thermal-thermald-poll-seconds",
+        type=float,
+        default=DEFAULT_THERMALD_POLL_SECONDS,
+    )
     parser.add_argument("--ffmpeg-binary", default="ffmpeg")
     parser.add_argument("--ffprobe-binary", default="ffprobe")
     parser.add_argument("--prerequisite-timing", action="append", type=Path, default=[])
     parser.add_argument("--authoring-seconds", type=float, default=None)
     parser.add_argument("--review-seconds", type=float, default=None)
     parser.add_argument("--workflow-total-seconds", type=float, default=None)
+    parser.add_argument("--no-bundle-cache", action="store_true")
+    parser.add_argument("--bundle-cache-dir", type=Path, default=None)
+    parser.add_argument("--serve-url", default=None)
+    parser.add_argument("--no-capability-cache", action="store_true")
+    parser.add_argument("--capability-cache-dir", type=Path, default=None)
+    parser.add_argument(
+        "--no-video-cache", "--disable-video-cache", dest="no_video_cache", action="store_true"
+    )
+    parser.add_argument("--video-cache-dir", type=Path, default=None)
+    parser.add_argument(
+        "--no-final-mux-cache",
+        "--disable-final-mux-cache",
+        dest="no_final_mux_cache",
+        action="store_true",
+    )
+    parser.add_argument("--final-mux-cache-dir", type=Path, default=None)
+    parser.add_argument(
+        "--external-composition-source", action="append", type=Path, default=[]
+    )
+    parser.add_argument("--public-dir", action="append", type=Path, default=[])
+    parser.add_argument("--font-path", action="append", type=Path, default=[])
+    parser.add_argument("--system-font-dir", action="append", type=Path, default=None)
     parser.add_argument("--json", action="store_true")
 
 
@@ -73,8 +156,43 @@ def _request(args: argparse.Namespace) -> ProductionRequest:
             remotion_entry=args.remotion_entry,
             remotion_entry_root=args.remotion_entry_root,
             crf=args.crf,
-            concurrency=args.concurrency,
+            concurrency=args.concurrency if args.concurrency is not None else 1,
+            concurrency_profile=args.concurrency_profile,
+            concurrency_history_path=args.concurrency_history,
+            concurrency_explicit=args.concurrency is not None,
             timeout_seconds=args.timeout_seconds,
+            graphics=GraphicsSettings(
+                profile=args.graphics_profile,
+                output_policy=args.graphics_output_policy,
+            ),
+            thermal=ThermalSettings(
+                enabled=not args.thermal_disabled,
+                preflight_max_c=args.thermal_preflight_max_c,
+                stop_c=args.thermal_stop_c,
+                poll_seconds=args.thermal_poll_seconds,
+                monitor_gpu=args.thermal_monitor_gpu,
+                cpu_sensor_path=args.thermal_cpu_sensor,
+                gpu_sensor_path=args.thermal_gpu_sensor,
+                missing_sensor_policy=args.thermal_missing_sensor_policy,
+                sensor_failure_limit=args.thermal_sensor_failure_limit,
+                thermald_enabled=not args.thermal_no_thermald,
+                thermald_poll_seconds=args.thermal_thermald_poll_seconds,
+            ),
+            bundle_cache_enabled=not args.no_bundle_cache,
+            bundle_cache_dir=args.bundle_cache_dir,
+            serve_url=args.serve_url,
+            video_cache_enabled=not args.no_video_cache,
+            video_cache_dir=args.video_cache_dir,
+            final_mux_cache_enabled=not args.no_final_mux_cache,
+            final_mux_cache_dir=args.final_mux_cache_dir,
+            external_composition_sources=tuple(args.external_composition_source),
+            public_dirs=tuple(args.public_dir),
+            font_paths=tuple(args.font_path),
+            system_font_dirs=(
+                tuple(args.system_font_dir)
+                if args.system_font_dir is not None
+                else None
+            ),
         ),
         audio_tools=AudioToolConfig(
             ffmpeg_binary=args.ffmpeg_binary, ffprobe_binary=args.ffprobe_binary
@@ -85,6 +203,8 @@ def _request(args: argparse.Namespace) -> ProductionRequest:
         authoring_seconds=args.authoring_seconds,
         review_seconds=args.review_seconds,
         workflow_total_seconds=args.workflow_total_seconds,
+        capability_cache_enabled=not args.no_capability_cache,
+        capability_cache_dir=args.capability_cache_dir,
     )
 
 

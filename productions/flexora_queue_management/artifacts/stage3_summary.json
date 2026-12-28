@@ -1,0 +1,212 @@
+{
+  "elapsed_seconds": 214.651315,
+  "status": "completed",
+  "counts": {
+    "total": 16,
+    "succeeded": 16,
+    "cache_hit": 0,
+    "adopted_existing": 0,
+    "failed": 0,
+    "cancelled": 0
+  },
+  "cache_hits": 0,
+  "run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final",
+  "manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/manifest.json",
+  "report_json_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/reports/stills-report.json",
+  "timing_json_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/reports/20261226T062550-2043f5dc/timing.json",
+  "jobs": [
+    {
+      "job_id": "d0cd7a9f2f5b08e2",
+      "frame": 150,
+      "shot_id": "s1-different-businesses",
+      "local_frame": 150,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-00-s1-different-businesses/frame-000150-d0cd7a9f2f5b08e2.png",
+      "output_sha256": "10c98b4d07450100987a1f29ae08d24e85199f089c55ca5c2243bf81c21b5465",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "ce9729228a4dc46e",
+      "frame": 470,
+      "shot_id": "s2-queue-problem",
+      "local_frame": 110,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-01-s2-queue-problem/frame-000470-ce9729228a4dc46e.png",
+      "output_sha256": "4f6fc03dc46902f1259e5b2e2e831474a1311f7c730693fd0be0a854d7c00ca9",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "7dab5c2f7a49b81d",
+      "frame": 640,
+      "shot_id": "s2-queue-problem",
+      "local_frame": 280,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-01-s2-queue-problem/frame-000640-7dab5c2f7a49b81d.png",
+      "output_sha256": "d95b4dff374c53dea84083f532565435ad263099fba853775cb43635bc49626b",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "3382c74827a65261",
+      "frame": 730,
+      "shot_id": "s3-flexora-reveal",
+      "local_frame": 70,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-02-s3-flexora-reveal/frame-000730-3382c74827a65261.png",
+      "output_sha256": "2b5c426be2ba5aef8c831878dd604c22dd4fb3cff8e885866f5f51d89c7c61e7",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "88503c8241408e3a",
+      "frame": 960,
+      "shot_id": "s3-flexora-reveal",
+      "local_frame": 300,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-02-s3-flexora-reveal/frame-000960-88503c8241408e3a.png",
+      "output_sha256": "2b31db7756176a6ccda202365eff8c5bc46acc31678277f112f507633d67e3cb",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "739e31a45638d080",
+      "frame": 1140,
+      "shot_id": "s4-any-business-workflows",
+      "local_frame": 120,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-03-s4-any-business-workflows/frame-001140-739e31a45638d080.png",
+      "output_sha256": "0ffff58e836f93a3365a80df62370dd7c0b7e74a5e8fcb5ea7a9cff8341ae23c",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "07caa3f955ce1175",
+      "frame": 1540,
+      "shot_id": "s4-any-business-workflows",
+      "local_frame": 520,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-03-s4-any-business-workflows/frame-001540-07caa3f955ce1175.png",
+      "output_sha256": "11778a3eb763fd0d900c5e7521dda1d7d3a6f35f75b2b4c2af4a1809bd3f3353",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "ff568ed3a63bdeec",
+      "frame": 1800,
+      "shot_id": "s4-any-business-workflows",
+      "local_frame": 780,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-03-s4-any-business-workflows/frame-001800-ff568ed3a63bdeec.png",
+      "output_sha256": "6897ca54022ed9ce69cb48cfcdbbc0e78e3bccea5e7659a2ffb8abfc1fb40e60",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "b35bbcdd4a2097f3",
+      "frame": 2220,
+      "shot_id": "s5-one-branch-multiple-workflows",
+      "local_frame": 300,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-04-s5-one-branch-multiple-workflows/frame-002220-b35bbcdd4a2097f3.png",
+      "output_sha256": "898f1dc4aed9f2388b3041954f9a42de266f7e6e49e83470cd8e0f4833d01640",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "5f29cf301186f2e0",
+      "frame": 2620,
+      "shot_id": "s6-duplicate-customize",
+      "local_frame": 280,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-05-s6-duplicate-customize/frame-002620-5f29cf301186f2e0.png",
+      "output_sha256": "7fdaa46ab215568ae05cefc061c6fbc4a75b445442725ea3145c619be806cde7",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "0c9257d5968bf6db",
+      "frame": 2930,
+      "shot_id": "s7-scan-join-track",
+      "local_frame": 260,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-06-s7-scan-join-track/frame-002930-0c9257d5968bf6db.png",
+      "output_sha256": "751eb62e2aedbbb6fa74923f3abb7c975ccbc9194e8c721d4ade25a47d6243e5",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "a3cb080660cd8487",
+      "frame": 3090,
+      "shot_id": "s7-scan-join-track",
+      "local_frame": 420,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-06-s7-scan-join-track/frame-003090-a3cb080660cd8487.png",
+      "output_sha256": "907f651d78278fdcc26e7049f8339b6581340f6b1f5d2aa373bcde00313e1d64",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "f190dd1bca11a115",
+      "frame": 3420,
+      "shot_id": "s8-staff-control",
+      "local_frame": 300,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-07-s8-staff-control/frame-003420-f190dd1bca11a115.png",
+      "output_sha256": "b7789029e8ed0ac8ae5aaae4414f54d6728c2083f8b4fd8fc865e8fd6e4de611",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "3b570ec22ea26918",
+      "frame": 3790,
+      "shot_id": "s9-one-customer-journey",
+      "local_frame": 280,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-08-s9-one-customer-journey/frame-003790-3b570ec22ea26918.png",
+      "output_sha256": "30b10b859ca8afe65734cc9274ed96520cbfb00f6e891c3ff044d9d645fc1421",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "d9bb87f60c96f534",
+      "frame": 3930,
+      "shot_id": "s10-brand",
+      "local_frame": 90,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-09-s10-brand/frame-003930-d9bb87f60c96f534.png",
+      "output_sha256": "4309c3c666df2bae4925a50f7685707a56d79c0ad707a08e032e14aca2f26e55",
+      "attempts": [
+        null
+      ]
+    },
+    {
+      "job_id": "c165ebeb2061de69",
+      "frame": 4230,
+      "shot_id": "s10-brand",
+      "local_frame": 390,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/review_stills_final/stills/shot-09-s10-brand/frame-004230-c165ebeb2061de69.png",
+      "output_sha256": "83a46f6ddb64ce16a61ded9fc2c0bf68dcb3cb9addc966d0ed76e6c5a0bfe53f",
+      "attempts": [
+        null
+      ]
+    }
+  ],
+  "warnings": []
+}

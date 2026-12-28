@@ -1,0 +1,4 @@
+command: ffmpeg -hide_banner -nostats -v error -i /home/hisham/Desktop/new_div/stickman-studio/productions/diy_hydraulic_lift/deliverables/diy_hydraulic_lift.mp4 -f null -
+returncode: 0
+error_bytes: 0
+stderr:

@@ -50,6 +50,103 @@ def render_stills_markdown(report: BatchStillsReport) -> str:
     for key in sorted(report.counts):
         lines.append(f"| {_md_cell(key)} | {report.counts[key]} |")
 
+    if report.concurrency is not None or report.thermal is not None:
+        lines.extend(["", "## Concurrency & Thermal", ""])
+        if report.concurrency is not None:
+            concurrency = report.concurrency
+            lines.extend(
+                [
+                    f"- Requested concurrency profile: `{concurrency.get('requested_profile')}`",
+                    f"- Requested concurrency: `{concurrency.get('requested_concurrency')}`",
+                    f"- Selected concurrency: `{concurrency.get('selected_concurrency')}`",
+                    f"- Fallback used: **{'yes' if concurrency.get('fallback_used') else 'no'}**",
+                    "- Fallback reasons: "
+                    + ", ".join(concurrency.get("fallback_reasons") or [])
+                    if concurrency.get("fallback_reasons")
+                    else "- Fallback reasons: -",
+                    "- Reasons: "
+                    + ", ".join(concurrency.get("reasons") or [])
+                    if concurrency.get("reasons")
+                    else "- Reasons: -",
+                ]
+            )
+        if report.thermal is not None:
+            thermal = report.thermal
+            lines.append(f"- Thermal status: **{thermal.get('status')}**")
+            lines.append(
+                f"- Thermal max / end: **{thermal.get('max_temp_c')} / "
+                f"{thermal.get('end_temp_c')}** C"
+            )
+
+    if report.incremental is not None:
+        inc = report.incremental
+        raw_coverage = inc.get("dependency_coverage")
+        coverage: dict[str, Any] = raw_coverage if isinstance(raw_coverage, dict) else {}
+        lines.extend(
+            [
+                "",
+                "## Incremental Reuse",
+                "",
+                f"- Identity version: `{inc.get('identity_version')}`",
+                f"- Identity mode: `{inc.get('identity_mode')}`",
+                f"- Dependency coverage complete: "
+                f"**{coverage.get('dependency_complete')}**",
+                f"- Missing dependencies: "
+                f"`{', '.join(coverage.get('missing_dependencies') or []) or '-'}`",
+                f"- Requested still count: **{inc.get('requested_still_count')}**",
+                f"- Reused still count: **{inc.get('reused_still_count')}**",
+                f"- Newly rendered still count: **{inc.get('newly_rendered_still_count')}**",
+                f"- Invalidated still count: **{inc.get('invalidated_still_count')}**",
+                f"- Cache lookup / verification ms: **{inc.get('cache_lookup_ms')} / "
+                f"{inc.get('cache_verification_ms')}**",
+                f"- Bytes read / reused / written: **{inc.get('bytes_read')} / "
+                f"{inc.get('bytes_reused')} / {inc.get('bytes_written')}**",
+                f"- Removed shots: "
+                f"`{', '.join(inc.get('removed_shots') or []) or '-'}`",
+            ]
+        )
+        if inc.get("per_shot_invalidation_reasons"):
+            lines.extend(["", "### Per-Shot Invalidation Reasons", ""])
+            for shot_id, reasons in sorted(
+                inc["per_shot_invalidation_reasons"].items()
+            ):
+                lines.append(f"- `{_md_cell(shot_id)}`: {', '.join(reasons)}")
+
+    if report.cache_metrics is not None:
+        cache = report.cache_metrics
+        lines.extend(["", "## Cache & Resource Reuse", ""])
+        for key in (
+            "batch_path",
+            "batch_rounds",
+            "still_cache_hits",
+            "total_requested_frames",
+            "reused_frames",
+            "newly_rendered_frames",
+            "failed_frames",
+            "cancelled_frames",
+            "bundle_cache_hit",
+            "bundle_cache_reason",
+            "bundle_lookup_ms",
+            "bundle_verification_ms",
+            "bundle_build_ms",
+            "browser_launch_count",
+            "browser_startup_ms",
+            "composition_selection_count",
+            "composition_selection_ms",
+            "cleanup_ms",
+            "cache_bytes_read",
+            "cache_bytes_written",
+            "still_cache_lookup_count",
+            "still_cache_lookup_ms",
+            "still_cache_verification_ms",
+            "still_cache_store_ms",
+            "still_cache_bytes_read",
+            "still_cache_bytes_reused",
+            "still_cache_bytes_written",
+            "estimated_savings_ms",
+        ):
+            lines.append(f"- {key}: `{_md_cell(cache.get(key))}`")
+
     toolchain = report.toolchain
     lines.extend(
         [

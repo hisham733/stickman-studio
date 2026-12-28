@@ -11,9 +11,10 @@ from pathlib import Path
 from typing import Any, cast
 
 from ..manifest import FileFingerprint, canonical_sha256, fingerprint_file
+from .identity import build_still_identity, still_cache_key_for_identity
 from .models import (
     COMPOSITION_NAMES,
-    STILLS_SCHEMA_VERSION,
+    STILLS_IDENTITY_VERSION,
     SUPPORTED_STILL_FORMATS,
     StillImageFormat,
     StillJob,
@@ -281,6 +282,8 @@ def prepare_production(
         height=timeline.height,
         total_frames=timeline.duration_in_frames,
         targets=targets,
+        production_payload=payload,
+        identity_version=STILLS_IDENTITY_VERSION,
     )
     return PreparedProduction(payload=payload, source_fingerprint=source_fp, plan=plan)
 
@@ -317,18 +320,8 @@ def materialize_jobs(
     jobs: list[StillJob] = []
     extension = output_extension(plan.image_format)
     for target in plan.targets:
-        digest = canonical_sha256(
-            {
-                "schema_version": STILLS_SCHEMA_VERSION,
-                "production_sha256": plan.production_sha256,
-                "composition": plan.composition,
-                "frame": target.frame,
-                "image_format": plan.image_format,
-                "expected_width": target.expected_width,
-                "expected_height": target.expected_height,
-                "toolchain": toolchain.to_dict(),
-            }
-        )
+        identity = build_still_identity(plan, target, toolchain)
+        digest = still_cache_key_for_identity(identity)
         job_id = digest[:16]
         slug = safe_slug(target.shot_id, f"shot-{target.shot_index:02d}")
         relative = (
@@ -348,6 +341,11 @@ def materialize_jobs(
                 expected_width=target.expected_width,
                 expected_height=target.expected_height,
                 image_format=plan.image_format,
+                identity_version=STILLS_IDENTITY_VERSION,
+                identity_mode=identity.mode,
+                still_identity_sha256=identity.still_identity_sha256,
+                shot_identity_sha256=identity.shot_identity_sha256,
+                dependency_identity_sha256=identity.dependency_identity_sha256,
             )
         )
     return tuple(

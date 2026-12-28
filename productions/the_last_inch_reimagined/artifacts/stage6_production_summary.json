@@ -1,0 +1,631 @@
+{
+  "schema_version": "1.0",
+  "invocation_id": "20261225T134542-08ba1f94",
+  "run_id": "run",
+  "project_id": "the-last-inch-reimagined",
+  "status": "completed",
+  "review_policy": "required_for_selected",
+  "production_sha256": "c13aa1965942fab9ae2b021635bbc5dc607df8f10f3bd474c879cc7a86586b68",
+  "production_canonical_sha256": "1b51436d232f7dfb1ad6b0a5b024efcb71a0128084c25abb6a7c7fd78bf6205f",
+  "timeline": {
+    "durationInFrames": 1800,
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "shotCount": 24
+  },
+  "gate_results": [
+    {
+      "gate": "G1-capabilities",
+      "status": "passed",
+      "issues": [],
+      "metadata": {
+        "node_version": "v20.19.6",
+        "remotion_version": "4.0.534",
+        "remotion_cli_version": "4.0.534",
+        "compositions": [
+          "StickmanStudioScene",
+          "StudioFilm",
+          "StudioPreview"
+        ],
+        "templates": [
+          "action",
+          "dialogue",
+          "establishing",
+          "insert",
+          "reaction",
+          "reveal",
+          "transition"
+        ],
+        "characters": [
+          "hero",
+          "partner",
+          "rival",
+          "wanderer",
+          "worker"
+        ],
+        "props": [
+          "crate",
+          "dirt-pile",
+          "door",
+          "lantern",
+          "rock",
+          "sign"
+        ],
+        "backdrops": [
+          "desert",
+          "forest",
+          "street",
+          "studio",
+          "void",
+          "warehouse"
+        ],
+        "studio_preview_is_studio_film": true,
+        "shared_shot_renderer_path": true,
+        "muted_supported": true,
+        "stage2_source_tree_sha256": "2cd04817aa499c91451413812c2324cfd441764a8e68dc1482fb1cd09b3d7208",
+        "toolchain_fingerprint": "69f13fb484d7e6af95580e8da44874e7199ee08a5d5bdbbb50546e0386b85be8",
+        "audio_toolchain": {
+          "ffmpeg_version": "ffmpeg version 8.0.1-3ubuntu2+esm5 Copyright (c) 2000-2025 the FFmpeg developers",
+          "ffprobe_version": "ffprobe version 8.0.1-3ubuntu2+esm5 Copyright (c) 2007-2025 the FFmpeg developers",
+          "filters": [
+            "ebur128",
+            "loudnorm",
+            "astats",
+            "silencedetect"
+          ],
+          "encoders": [
+            "aac",
+            "pcm_s16le"
+          ],
+          "muxers": [
+            "framemd5",
+            "mp4",
+            "ipod"
+          ],
+          "fingerprint": "9fa73e796bc67fc95445dac7b0ae30cd6c85562d38698c648e97e4e0286e4115",
+          "missing": []
+        },
+        "timeline": {
+          "durationInFrames": 1800,
+          "fps": 30,
+          "width": 1080,
+          "height": 1920,
+          "shotCount": 24
+        },
+        "missing_capabilities": [],
+        "ok": true
+      }
+    },
+    {
+      "gate": "G2-production",
+      "status": "passed",
+      "issues": [],
+      "metadata": {}
+    },
+    {
+      "gate": "G3-stage3",
+      "status": "passed",
+      "issues": [],
+      "metadata": {
+        "stage3_run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run",
+        "selected_frames": [
+          45,
+          220,
+          340,
+          520,
+          650,
+          830,
+          960,
+          1140,
+          1320,
+          1480,
+          1610,
+          1780
+        ]
+      }
+    },
+    {
+      "gate": "G4-review",
+      "status": "passed",
+      "issues": [],
+      "metadata": {
+        "selected_approved": [
+          "2d6541d3c3ed4d69",
+          "a02bba2648ff7fe2",
+          "681fbda00a60a1b2",
+          "c5c98fe1941ecd2e",
+          "dac27765b55f968c",
+          "430411a534935d56",
+          "d200d8d9996a85e1",
+          "3d49f7e8e1a64c1f",
+          "480917b95303612c",
+          "ff9add965df35169",
+          "88834e58cbe8f55f",
+          "d894ec7cd66bce65"
+        ]
+      }
+    },
+    {
+      "gate": "G5-audio",
+      "status": "passed",
+      "issues": [],
+      "metadata": {
+        "handoff_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/audio_master/audio-handoff.json",
+        "handoff_profile": {
+          "name": "streaming",
+          "sample_rate": 48000,
+          "channels": 2,
+          "fps": 30.0,
+          "duration_tolerance_seconds": null,
+          "av_start_tolerance_seconds": null,
+          "cue_timing_tolerance_seconds": null,
+          "loudness_target_lufs": -16.0,
+          "loudness_tolerance_lu": 1.0,
+          "lra_max_lu": 12.0,
+          "lra_severity": "warning",
+          "true_peak_max_dbtp": -1.0,
+          "clipping_threshold_dbfs": -0.1,
+          "silence_threshold_db": -50.0,
+          "silence_min_duration_seconds": 0.5,
+          "min_loudness_measurement_seconds": 0.4,
+          "voice_overlap_policy": {
+            "mode": "allow",
+            "max_overlap_seconds": 0.0,
+            "allowed_pairs": []
+          },
+          "delivery_codec": "aac",
+          "delivery_aac_bitrate": "160k",
+          "delivery_container": "m4a",
+          "encode_headroom_db": 0.5,
+          "master_wav_codec": "pcm_s16le"
+        },
+        "handoff_aac_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/audio-cache/masters/entries/81/81735d9137005d1ce0c277a4ce5b14b7a322ba6aa9262057186d72320521d6b5/delivery.m4a",
+        "handoff_aac_sha256": "e2411cecebb595044c3b4c8a4729ffa072679b887de70b3a300a358fe5935e9d"
+      }
+    },
+    {
+      "gate": "G6-stale-input",
+      "status": "passed",
+      "issues": [],
+      "metadata": {}
+    },
+    {
+      "gate": "G7-video-reuse",
+      "status": "not_applicable",
+      "issues": [],
+      "metadata": {
+        "reason": "no reuse video candidate"
+      }
+    },
+    {
+      "gate": "G8-publish",
+      "status": "passed",
+      "issues": [],
+      "metadata": {
+        "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/deliverables/the_last_inch_reimagined.mp4"
+      }
+    }
+  ],
+  "gate_ok": true,
+  "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/deliverables/the_last_inch_reimagined.mp4",
+  "output_sha256": "1d21e95029007e255ccda2760a82b35dbbddb5adfb971ccd6241bf2b1b1d968b",
+  "output_size_bytes": 7098685,
+  "video": {
+    "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/media/video-only.mp4",
+    "sha256": "98d0469319196342c6dbd54515c1f3609238e350acd9ea9e09ad05da632460ff",
+    "size_bytes": 5834170,
+    "command": [
+      "node",
+      "/home/hisham/Desktop/new_div/stickman-studio/remotion-entry/node_modules/@remotion/cli/remotion-cli.js",
+      "render",
+      "/home/hisham/Desktop/new_div/stickman-studio/remotion-entry/src/index.ts",
+      "StudioFilm",
+      "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/media/video-only.mp4",
+      "--props=/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/inputs/render-props.json",
+      "--muted",
+      "--codec=h264",
+      "--crf=20",
+      "--concurrency=1",
+      "--overwrite",
+      "--log=error"
+    ],
+    "elapsed_seconds": 317.490762,
+    "reused": false,
+    "decoded_frame_fingerprint": "77d8449d623f094653fd0cb5e11008d3362a31e826acfbacdecfdc921d123765",
+    "frame_count": 1800
+  },
+  "video_reused": false,
+  "audio_handoff_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/audio_master/audio-handoff.json",
+  "audio_aac_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/audio-cache/masters/entries/81/81735d9137005d1ce0c277a4ce5b14b7a322ba6aa9262057186d72320521d6b5/delivery.m4a",
+  "remux": {
+    "status": "passed",
+    "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/media/final-staged-20261225T134542-08ba1f94.mp4",
+    "command": [
+      "ffmpeg",
+      "-y",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-i",
+      "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/media/video-only.mp4",
+      "-i",
+      "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/audio-cache/masters/entries/81/81735d9137005d1ce0c277a4ce5b14b7a322ba6aa9262057186d72320521d6b5/delivery.m4a",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-c:v",
+      "copy",
+      "-c:a",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "-f",
+      "mp4",
+      "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/media/final-staged-20261225T134542-08ba1f94.mp4"
+    ],
+    "command_validated_copy_only": true,
+    "video_fingerprint_before": "77d8449d623f094653fd0cb5e11008d3362a31e826acfbacdecfdc921d123765",
+    "video_fingerprint_after": "77d8449d623f094653fd0cb5e11008d3362a31e826acfbacdecfdc921d123765",
+    "frame_count_before": 1800,
+    "frame_count_after": 1800,
+    "metrics": {
+      "codec": "aac",
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "duration_seconds": 60.0,
+      "start_time_seconds": 0.0,
+      "bit_rate": 162541,
+      "integrated_lufs": -15.9,
+      "loudness_range_lu": 6.1,
+      "true_peak_dbtp": -2.3,
+      "peak_dbfs": -2.2708022903055443,
+      "clipping_sample_count": 0,
+      "silence_intervals": [],
+      "silence_total_seconds": 0,
+      "silence_ratio": 0.0,
+      "analysis_passes": 2
+    },
+    "issues": [],
+    "remux_elapsed_seconds": 0.272717,
+    "post_validation_seconds": 3.380465,
+    "integrity_seconds": 50.404362
+  },
+  "final_qa": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "exists",
+        "ok": true,
+        "detail": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/media/final-staged-20261225T134542-08ba1f94.mp4"
+      },
+      {
+        "name": "video_stream",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "audio_stream",
+        "ok": true,
+        "detail": "aac"
+      },
+      {
+        "name": "audio_codec_aac",
+        "ok": true,
+        "detail": "aac"
+      },
+      {
+        "name": "audio_format",
+        "ok": true,
+        "detail": {
+          "actual": [
+            48000,
+            2
+          ],
+          "expected": [
+            48000,
+            2
+          ]
+        }
+      },
+      {
+        "name": "dimensions",
+        "ok": true,
+        "detail": {
+          "actual": [
+            1080,
+            1920
+          ],
+          "expected": [
+            1080,
+            1920
+          ]
+        }
+      },
+      {
+        "name": "fps",
+        "ok": true,
+        "detail": {
+          "actual": 30.0,
+          "expected": 30
+        }
+      },
+      {
+        "name": "duration",
+        "ok": true,
+        "detail": {
+          "actual": 60.0,
+          "expected": 60.0,
+          "tolerance": 0.03333333333333333
+        }
+      },
+      {
+        "name": "remux_passed",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "video_integrity",
+        "ok": true,
+        "detail": {
+          "before": "77d8449d623f094653fd0cb5e11008d3362a31e826acfbacdecfdc921d123765",
+          "after": "77d8449d623f094653fd0cb5e11008d3362a31e826acfbacdecfdc921d123765"
+        }
+      },
+      {
+        "name": "frame_count",
+        "ok": true,
+        "detail": {
+          "actual": 1800,
+          "expected": 1800
+        }
+      },
+      {
+        "name": "stage1_qa",
+        "ok": true,
+        "detail": {
+          "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/media/final-staged-20261225T134542-08ba1f94.mp4",
+          "ok": true,
+          "checks": [
+            {
+              "name": "video_stream",
+              "passed": true,
+              "detail": "width=1080 height=1920"
+            },
+            {
+              "name": "width",
+              "passed": true,
+              "detail": "expected 1080, got 1080"
+            },
+            {
+              "name": "height",
+              "passed": true,
+              "detail": "expected 1920, got 1920"
+            },
+            {
+              "name": "fps",
+              "passed": true,
+              "detail": "expected 30.0, got 30.0"
+            },
+            {
+              "name": "duration",
+              "passed": true,
+              "detail": "duration=60.0"
+            },
+            {
+              "name": "audio_stream",
+              "passed": true,
+              "detail": "audio_codec=aac"
+            }
+          ],
+          "media": {
+            "duration_seconds": 60.0,
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "has_audio": true,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+          }
+        }
+      }
+    ],
+    "issues": [],
+    "media": {
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration_seconds": 60.0,
+      "video": {
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "duration_seconds": 60.0,
+        "start_time_seconds": 0.0,
+        "frame_rate": 30.0
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 48000,
+        "channels": 2,
+        "channel_layout": "stereo",
+        "duration_seconds": 60.0,
+        "start_time_seconds": 0.0,
+        "bit_rate": 162541
+      }
+    },
+    "stage1_qa": {
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/media/final-staged-20261225T134542-08ba1f94.mp4",
+      "ok": true,
+      "checks": [
+        {
+          "name": "video_stream",
+          "passed": true,
+          "detail": "width=1080 height=1920"
+        },
+        {
+          "name": "width",
+          "passed": true,
+          "detail": "expected 1080, got 1080"
+        },
+        {
+          "name": "height",
+          "passed": true,
+          "detail": "expected 1920, got 1920"
+        },
+        {
+          "name": "fps",
+          "passed": true,
+          "detail": "expected 30.0, got 30.0"
+        },
+        {
+          "name": "duration",
+          "passed": true,
+          "detail": "duration=60.0"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "audio_codec=aac"
+        }
+      ],
+      "media": {
+        "duration_seconds": 60.0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+      }
+    }
+  },
+  "issues": [],
+  "timing": {
+    "stage6_seconds": 435.837266,
+    "stage6_stages": [
+      {
+        "stage": "plan",
+        "status": "ok",
+        "elapsed_seconds": 12.09571,
+        "started_at": "2026-12-25T13:45:42.575+00:00",
+        "ended_at": "2026-12-25T13:45:54.670+00:00",
+        "metadata": {
+          "review_policy": "required_for_selected",
+          "project_id": "the-last-inch-reimagined"
+        }
+      },
+      {
+        "stage": "gate",
+        "status": "ok",
+        "elapsed_seconds": 0.339767,
+        "started_at": "2026-12-25T13:45:54.671+00:00",
+        "ended_at": "2026-12-25T13:45:55.011+00:00",
+        "metadata": {}
+      },
+      {
+        "stage": "policy_resolution",
+        "status": "ok",
+        "elapsed_seconds": 4.6e-05,
+        "started_at": "2026-12-25T13:45:54.671+00:00",
+        "ended_at": "2026-12-25T13:45:54.671+00:00",
+        "metadata": {
+          "review_policy": "required_for_selected",
+          "g3_g4_status": "active"
+        }
+      },
+      {
+        "stage": "video_reuse_check",
+        "status": "ok",
+        "elapsed_seconds": 5.1e-05,
+        "started_at": "2026-12-25T13:45:55.011+00:00",
+        "ended_at": "2026-12-25T13:45:55.011+00:00",
+        "metadata": {
+          "reused": false
+        }
+      },
+      {
+        "stage": "video_render",
+        "status": "ok",
+        "elapsed_seconds": 317.548316,
+        "started_at": "2026-12-25T13:45:55.017+00:00",
+        "ended_at": "2026-12-25T13:51:12.565+00:00",
+        "metadata": {}
+      },
+      {
+        "stage": "video_only_qa",
+        "status": "ok",
+        "elapsed_seconds": 25.5954,
+        "started_at": "2026-12-25T13:51:38.263+00:00",
+        "ended_at": "2026-12-25T13:52:03.858+00:00",
+        "metadata": {}
+      },
+      {
+        "stage": "audio_remux",
+        "status": "ok",
+        "elapsed_seconds": 54.05802,
+        "started_at": "2026-12-25T13:52:03.859+00:00",
+        "ended_at": "2026-12-25T13:52:57.917+00:00",
+        "metadata": {
+          "status": "passed",
+          "command_validated_copy_only": true,
+          "remux_seconds": 0.272717,
+          "post_validation_seconds": 3.380465
+        }
+      },
+      {
+        "stage": "audio_post_validation",
+        "status": "ok",
+        "elapsed_seconds": 4.7e-05,
+        "started_at": "2026-12-25T13:52:57.917+00:00",
+        "ended_at": "2026-12-25T13:52:57.917+00:00",
+        "metadata": {
+          "post_validation_seconds": 3.380465
+        }
+      },
+      {
+        "stage": "final_qa",
+        "status": "ok",
+        "elapsed_seconds": 0.427856,
+        "started_at": "2026-12-25T13:52:57.917+00:00",
+        "ended_at": "2026-12-25T13:52:58.345+00:00",
+        "metadata": {}
+      },
+      {
+        "stage": "publish",
+        "status": "ok",
+        "elapsed_seconds": 0.064526,
+        "started_at": "2026-12-25T13:52:58.346+00:00",
+        "ended_at": "2026-12-25T13:52:58.411+00:00",
+        "metadata": {}
+      },
+      {
+        "stage": "report",
+        "status": "ok",
+        "elapsed_seconds": 3.4e-05,
+        "started_at": "2026-12-25T13:52:58.412+00:00",
+        "ended_at": "2026-12-25T13:52:58.412+00:00",
+        "metadata": {}
+      }
+    ],
+    "prerequisite_references": [],
+    "human_authoring_seconds": null,
+    "human_review_seconds": null,
+    "human_measured": false,
+    "automated_processing_seconds": 435.837266,
+    "total_production_seconds": null,
+    "notes": [
+      "total production time not reported: explicit human authoring/review timing absent"
+    ],
+    "video_render_measured": true
+  },
+  "manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/manifest.json",
+  "report_json_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/reports/production-report.json",
+  "report_markdown_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/reports/production-report.md",
+  "workspace_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run",
+  "warnings": [],
+  "wall_elapsed_seconds": 435.993
+}

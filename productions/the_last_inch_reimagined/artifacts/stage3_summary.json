@@ -1,0 +1,164 @@
+{
+  "elapsed_seconds": 78.009,
+  "status": "completed",
+  "counts": {
+    "total": 12,
+    "succeeded": 12,
+    "cache_hit": 0,
+    "adopted_existing": 0,
+    "failed": 0,
+    "cancelled": 0
+  },
+  "cache_hits": 0,
+  "run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run",
+  "manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/manifest.json",
+  "report_json_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/reports/stills-report.json",
+  "timing_json_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/reports/20261225T134247-d4ba932a/timing.json",
+  "jobs": [
+    {
+      "job_id": "2d6541d3c3ed4d69",
+      "frame": 45,
+      "shot_id": "search-arrival",
+      "local_frame": 45,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/stills/shot-00-search-arrival/frame-000045-2d6541d3c3ed4d69.png",
+      "output_sha256": "80c42be6ff4566e5e1dddd28fc1516c9d782cd3831013aa145c7e08e7a09e493",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "a02bba2648ff7fe2",
+      "frame": 220,
+      "shot_id": "search-contrast",
+      "local_frame": 55,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/stills/shot-02-search-contrast/frame-000220-a02bba2648ff7fe2.png",
+      "output_sha256": "3dd610245457edc3ea38ddb932e3e09e4f3d6cb051c6c6f2ffc66b58f946c831",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "681fbda00a60a1b2",
+      "frame": 340,
+      "shot_id": "difference-two-holes",
+      "local_frame": 40,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/stills/shot-04-difference-two-holes/frame-000340-681fbda00a60a1b2.png",
+      "output_sha256": "12b318aa641384aa1713228f782f735f0782daaba911efabee1329cef815d2e4",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "c5c98fe1941ecd2e",
+      "frame": 520,
+      "shot_id": "difference-impatient",
+      "local_frame": 65,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/stills/shot-06-difference-impatient/frame-000520-c5c98fe1941ecd2e.png",
+      "output_sha256": "fb28f74af6bd9f055025e31f178fcc0a16dc4baacc720c6bb6e5c9584e022b42",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "dac27765b55f968c",
+      "frame": 650,
+      "shot_id": "giving-up-leaves",
+      "local_frame": 50,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/stills/shot-08-giving-up-leaves/frame-000650-dac27765b55f968c.png",
+      "output_sha256": "a521ee846f2610be3edfcfcfb6d8dd42c279d4ad82388b55c522b6fd70836afa",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "430411a534935d56",
+      "frame": 830,
+      "shot_id": "giving-up-time",
+      "local_frame": 5,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/stills/shot-11-giving-up-time/frame-000830-430411a534935d56.png",
+      "output_sha256": "a7bfdaa82a89f01b3aa6a09ba12a3f93ec7e5907beebaf5b0828cdf98f3521b3",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "d200d8d9996a85e1",
+      "frame": 960,
+      "shot_id": "breakthrough-last-swing",
+      "local_frame": 60,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/stills/shot-12-breakthrough-last-swing/frame-000960-d200d8d9996a85e1.png",
+      "output_sha256": "d3aa8fb080e790b5552a893e1e5134c4a714ce18d380647b899776078fe1ebbd",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "3d49f7e8e1a64c1f",
+      "frame": 1140,
+      "shot_id": "breakthrough-vein",
+      "local_frame": 70,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/stills/shot-14-breakthrough-vein/frame-001140-3d49f7e8e1a64c1f.png",
+      "output_sha256": "737d32cd3e995ba93b9e67542c02d1c838fe5a0e75ba1030e4a56b96ab000b25",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "480917b95303612c",
+      "frame": 1320,
+      "shot_id": "return-arrives",
+      "local_frame": 60,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/stills/shot-16-return-arrives/frame-001320-480917b95303612c.png",
+      "output_sha256": "45af23d4e1e2498b0dbc32e2e53c3f32c872c328477d081b31b583528d588a6f",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "ff9add965df35169",
+      "frame": 1480,
+      "shot_id": "return-vein-below",
+      "local_frame": 70,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/stills/shot-18-return-vein-below/frame-001480-ff9add965df35169.png",
+      "output_sha256": "5817027185efcaa1eb8e9d6f6536c346bb8e28688c8754d73d238083fd985c3e",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "88834e58cbe8f55f",
+      "frame": 1610,
+      "shot_id": "ending-contrast",
+      "local_frame": 50,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/stills/shot-20-ending-contrast/frame-001610-88834e58cbe8f55f.png",
+      "output_sha256": "b461af15325b617ab4a4918ab070f7242cb0eb26ddcb517de92d6b81e81b352e",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "d894ec7cd66bce65",
+      "frame": 1780,
+      "shot_id": "ending-message",
+      "local_frame": 60,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage3-run/stills/shot-23-ending-message/frame-001780-d894ec7cd66bce65.png",
+      "output_sha256": "abe84f8542ca9983bd73f0691c33682fcd3115f1b2c0bb4335009f58069a7900",
+      "attempts": [
+        "ok"
+      ]
+    }
+  ],
+  "warnings": []
+}

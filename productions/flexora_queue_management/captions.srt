@@ -1,0 +1,159 @@
+1
+00:00:00,500 --> 00:00:02,945
+Every business serves customers in its own way.
+
+2
+00:00:03,700 --> 00:00:05,590
+Restaurants. Salons. Retail stores.
+
+3
+00:00:05,630 --> 00:00:07,345
+Clinics. Banks. Service centers.
+
+4
+00:00:07,700 --> 00:00:09,547
+Different businesses. Different operations.
+
+5
+00:00:09,627 --> 00:00:11,660
+And one shared challenge: managing the queue.
+
+6
+00:00:12,400 --> 00:00:15,078
+But your operations shouldn't be limited by your queue system.
+
+7
+00:00:15,500 --> 00:00:17,288
+Tangled workflows. Overlapping queues.
+
+8
+00:00:17,328 --> 00:00:18,843
+Confused customers. Stressed staff.
+
+9
+00:00:19,000 --> 00:00:20,424
+There has to be a better way.
+
+10
+00:00:22,500 --> 00:00:24,516
+Meet Flexora Queue Management System.
+
+11
+00:00:25,600 --> 00:00:28,951
+One intelligent platform that adapts to the way your business works.
+
+12
+00:00:29,300 --> 00:00:32,976
+So every customer moves smoothly, from arrival to completion.
+
+13
+00:00:34,500 --> 00:00:39,504
+A restaurant can run in-store, drive-through, and online pickup workflows side by side.
+
+14
+00:00:40,300 --> 00:00:44,452
+A salon can guide customers through hair, nails, and other services.
+
+15
+00:00:45,300 --> 00:00:49,452
+A retail store can separate customer assistance, returns, and collection.
+
+16
+00:00:50,300 --> 00:00:54,603
+A clinic can organize reception, consultation, and laboratory visits.
+
+17
+00:00:55,300 --> 00:00:59,705
+A bank, a government office, a pharmacy, a car service center, a school, a telecom shop.
+
+18
+00:00:59,800 --> 00:01:03,702
+If you serve customers, Flexora shapes itself to your operations.
+
+19
+00:01:04,500 --> 00:01:07,595
+One branch. Multiple workflows. Independent queues.
+
+20
+00:01:08,200 --> 00:01:11,504
+In-store queues stay in-store, and drive-through stays in drive-through.
+
+21
+00:01:12,000 --> 00:01:13,609
+Online pickup stays separate.
+
+22
+00:01:15,200 --> 00:01:17,814
+Each workflow runs independently, under one branch.
+
+23
+00:01:18,500 --> 00:01:20,330
+Need a new workflow? Duplicate it.
+
+24
+00:01:21,600 --> 00:01:23,453
+Customize the name and its queues.
+
+25
+00:01:24,900 --> 00:01:28,497
+Then operate independently, while the original stays untouched.
+
+26
+00:01:29,400 --> 00:01:31,590
+Scan the QR code for the queue you need.
+
+27
+00:01:32,400 --> 00:01:35,194
+Join in seconds and get your ticket with your position.
+
+28
+00:01:35,600 --> 00:01:38,637
+As the queue moves, your position updates in real time.
+
+29
+00:01:40,000 --> 00:01:42,410
+So you always know exactly where you stand.
+
+30
+00:01:44,400 --> 00:01:46,381
+Staff see every queue at a glance.
+
+31
+00:01:47,500 --> 00:01:50,085
+Move tickets up, and update status instantly.
+
+32
+00:01:50,900 --> 00:01:53,186
+Track waiting and service time, live.
+
+33
+00:01:54,100 --> 00:01:55,744
+And keep the whole branch moving.
+
+34
+00:01:57,400 --> 00:01:59,543
+One customer journey. Multiple queues.
+
+35
+00:02:00,400 --> 00:02:03,802
+Ticket A-104 finishes payment and moves straight to pickup, same ticket.
+
+36
+00:02:04,000 --> 00:02:07,602
+When the order is ready, they collect it, and the journey is complete.
+
+37
+00:02:08,300 --> 00:02:12,998
+One platform for every customer-serving business, from restaurants to clinics, banks to service centers.
+
+38
+00:02:13,800 --> 00:02:15,607
+Flexora Queue Management System.
+
+39
+00:02:17,000 --> 00:02:19,248
+Your workflows. Your queues. Your way.
+
+40
+00:02:19,800 --> 00:02:21,351
+Move every customer forward.

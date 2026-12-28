@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0",
+  "timeline": {
+    "duration_seconds": 10.0,
+    "fps": 30.0,
+    "frame_count": 300
+  },
+  "cues": [
+    {
+      "cue_id": "machine-hum",
+      "kind": "sfx",
+      "path": "machine_hum.wav",
+      "start_seconds": 0.0,
+      "duration_seconds": 10.0,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "night-ambience",
+      "kind": "sfx",
+      "path": "night_ambience.wav",
+      "start_seconds": 0.0,
+      "duration_seconds": 10.0,
+      "gain_db": -9.0,
+      "loop": false
+    },
+    {
+      "cue_id": "coin-pocket-00",
+      "kind": "sfx",
+      "path": "coin_move.wav",
+      "start_seconds": 1.86,
+      "duration_seconds": 0.42,
+      "gain_db": -8.0,
+      "loop": false
+    },
+    {
+      "cue_id": "coin-clink-00",
+      "kind": "sfx",
+      "path": "coin_clink.wav",
+      "start_seconds": 1.98,
+      "duration_seconds": 0.55,
+      "gain_db": -8.0,
+      "loop": false
+    },
+    {
+      "cue_id": "coin-clink-01",
+      "kind": "sfx",
+      "path": "coin_clink.wav",
+      "start_seconds": 2.2,
+      "duration_seconds": 0.4,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "coin-slot-clink",
+      "kind": "sfx",
+      "path": "coin_clink.wav",
+      "start_seconds": 3.14,
+      "duration_seconds": 0.35,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "coin-insert",
+      "kind": "sfx",
+      "path": "coin_insert.wav",
+      "start_seconds": 3.15,
+      "duration_seconds": 0.9,
+      "gain_db": -5.0,
+      "loop": false
+    },
+    {
+      "cue_id": "button-click",
+      "kind": "sfx",
+      "path": "button_click.wav",
+      "start_seconds": 3.73,
+      "duration_seconds": 0.26,
+      "gain_db": -4.0,
+      "loop": false
+    },
+    {
+      "cue_id": "button-beep",
+      "kind": "sfx",
+      "path": "button_beep.wav",
+      "start_seconds": 3.76,
+      "duration_seconds": 0.32,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "dispenser-motor",
+      "kind": "sfx",
+      "path": "dispenser_motor.wav",
+      "start_seconds": 4.05,
+      "duration_seconds": 1.05,
+      "gain_db": -6.0,
+      "loop": false
+    },
+    {
+      "cue_id": "can-stuck",
+      "kind": "sfx",
+      "path": "can_stuck.wav",
+      "start_seconds": 4.78,
+      "duration_seconds": 0.5,
+      "gain_db": -5.0,
+      "loop": false
+    },
+    {
+      "cue_id": "machine-rattle",
+      "kind": "sfx",
+      "path": "machine_rattle.wav",
+      "start_seconds": 5.66,
+      "duration_seconds": 1.35,
+      "gain_db": -7.0,
+      "loop": false
+    },
+    {
+      "cue_id": "shake-thump-00",
+      "kind": "sfx",
+      "path": "shake_thump.wav",
+      "start_seconds": 5.72,
+      "duration_seconds": 0.42,
+      "gain_db": -6.0,
+      "loop": false
+    },
+    {
+      "cue_id": "shake-thump-01",
+      "kind": "sfx",
+      "path": "shake_thump.wav",
+      "start_seconds": 5.88,
+      "duration_seconds": 0.42,
+      "gain_db": -6.0,
+      "loop": false
+    },
+    {
+      "cue_id": "shake-thump-02",
+      "kind": "sfx",
+      "path": "shake_thump.wav",
+      "start_seconds": 6.32,
+      "duration_seconds": 0.42,
+      "gain_db": -6.0,
+      "loop": false
+    },
+    {
+      "cue_id": "shake-thump-03",
+      "kind": "sfx",
+      "path": "shake_thump.wav",
+      "start_seconds": 6.48,
+      "duration_seconds": 0.42,
+      "gain_db": -6.0,
+      "loop": false
+    },
+    {
+      "cue_id": "shake-thump-04",
+      "kind": "sfx",
+      "path": "shake_thump.wav",
+      "start_seconds": 6.84,
+      "duration_seconds": 0.42,
+      "gain_db": -6.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-00",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 7.18,
+      "duration_seconds": 0.36,
+      "gain_db": -10.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-01",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 7.42,
+      "duration_seconds": 0.36,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sigh",
+      "kind": "sfx",
+      "path": "sigh.wav",
+      "start_seconds": 7.58,
+      "duration_seconds": 0.72,
+      "gain_db": -13.0,
+      "loop": false
+    },
+    {
+      "cue_id": "can-tray-drop",
+      "kind": "sfx",
+      "path": "can_tray_drop.wav",
+      "start_seconds": 8.16,
+      "duration_seconds": 1.15,
+      "gain_db": -4.0,
+      "loop": false
+    },
+    {
+      "cue_id": "can-grab",
+      "kind": "sfx",
+      "path": "can_grab.wav",
+      "start_seconds": 8.6,
+      "duration_seconds": 0.38,
+      "gain_db": -9.0,
+      "loop": false
+    },
+    {
+      "cue_id": "can-slip",
+      "kind": "sfx",
+      "path": "coin_clink.wav",
+      "start_seconds": 9.07,
+      "duration_seconds": 0.55,
+      "gain_db": -16.0,
+      "loop": false
+    },
+    {
+      "cue_id": "can-pavement",
+      "kind": "sfx",
+      "path": "can_fall_pavement.wav",
+      "start_seconds": 9.31,
+      "duration_seconds": 0.68,
+      "gain_db": -4.0,
+      "loop": false
+    },
+    {
+      "cue_id": "can-roll",
+      "kind": "sfx",
+      "path": "can_roll.wav",
+      "start_seconds": 9.43,
+      "duration_seconds": 0.28,
+      "gain_db": -7.0,
+      "loop": false
+    },
+    {
+      "cue_id": "drain-swallow",
+      "kind": "sfx",
+      "path": "drain_swallow.wav",
+      "start_seconds": 9.65,
+      "duration_seconds": 0.35,
+      "gain_db": -4.0,
+      "loop": false
+    },
+    {
+      "cue_id": "comedic-sting",
+      "kind": "sfx",
+      "path": "comedic_sting.wav",
+      "start_seconds": 9.73,
+      "duration_seconds": 0.27,
+      "gain_db": -10.0,
+      "loop": false
+    }
+  ],
+  "allowed_silence_windows": [],
+  "voice_overlap_policy": {
+    "mode": "allow",
+    "max_overlap_seconds": 0.0,
+    "allowed_pairs": []
+  },
+  "scene_voice_overlap_policies": {}
+}

@@ -4,12 +4,17 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import sys
+import time
 from pathlib import Path
 from typing import Any
 
+from ...utils.files import sha256_file
 from ...utils.subprocess import ProcessRunner
 from ..audio.toolchain import inspect_audio_toolchain
-from ..manifest import canonical_sha256, fingerprint_tree
+from ..capability_cache import CapabilityCache
+from ..manifest import canonical_sha256, fingerprint_file, fingerprint_tree
 from .errors import CapabilityError
 from .models import CapabilityReport, ProductionRequest, RenderSettings
 from .workspace import ProductionWorkspace
@@ -43,7 +48,23 @@ def resolved_render_settings(request: ProductionRequest) -> RenderSettings:
         crf=settings.crf,
         preset=settings.preset,
         concurrency=settings.concurrency,
+        concurrency_profile=settings.concurrency_profile,
+        concurrency_history_path=settings.concurrency_history_path,
+        concurrency_explicit=settings.concurrency_explicit,
         timeout_seconds=settings.timeout_seconds,
+        graphics=settings.graphics,
+        thermal=settings.thermal,
+        bundle_cache_enabled=settings.bundle_cache_enabled,
+        bundle_cache_dir=settings.bundle_cache_dir,
+        serve_url=settings.serve_url,
+        video_cache_enabled=settings.video_cache_enabled,
+        video_cache_dir=settings.video_cache_dir,
+        final_mux_cache_enabled=settings.final_mux_cache_enabled,
+        final_mux_cache_dir=settings.final_mux_cache_dir,
+        external_composition_sources=settings.external_composition_sources,
+        public_dirs=settings.public_dirs,
+        font_paths=settings.font_paths,
+        system_font_dirs=settings.system_font_dirs,
     )
 
 
@@ -121,6 +142,145 @@ def _package_version(path: Path) -> str | None:
     return str(raw["version"]) if isinstance(raw, dict) and raw.get("version") else None
 
 
+def _resolve_binary(binary: str) -> Path | None:
+    candidate = Path(binary).expanduser()
+    if candidate.is_file():
+        return candidate.resolve()
+    found = shutil.which(binary)
+    return Path(found).resolve() if found else None
+
+
+def _binary_fingerprint(binary: str) -> dict[str, Any] | None:
+    resolved = _resolve_binary(binary)
+    if resolved is None:
+        return None
+    try:
+        stat = resolved.stat()
+        return {
+            "name": resolved.name,
+            "size_bytes": stat.st_size,
+            "sha256": sha256_file(resolved),
+        }
+    except OSError:
+        return None
+
+
+def _stable_capability_identity(
+    request: ProductionRequest,
+    *,
+    entry_root: Path,
+    production: Path,
+    node_version: str,
+    remotion_version: str | None,
+    cli_version: str | None,
+) -> dict[str, Any] | None:
+    """Complete stable build-capability fingerprint; None fails cache closed."""
+    required_files: dict[str, Path] = {
+        "package_json": entry_root / "package.json",
+        "parsed_cli": entry_root / "node_modules" / "@remotion" / "cli" / "dist" / "parsed-cli.js",
+        "remotion_package": entry_root / "node_modules" / "remotion" / "package.json",
+        "cli_package": entry_root / "node_modules" / "@remotion" / "cli" / "package.json",
+        "esbuild": entry_root / "node_modules" / ".bin" / "esbuild",
+        "productions_input": production,
+    }
+    file_hashes: dict[str, str] = {}
+    for label, path in required_files.items():
+        if not path.is_file():
+            return None
+        try:
+            file_hashes[label] = fingerprint_file(path).sha256
+        except OSError:
+            return None
+    lock_candidates = [entry_root / "package-lock.json", entry_root / "npm-shrinkwrap.json"]
+    node_modules = entry_root / "node_modules"
+    if node_modules.exists():
+        try:
+            lock_candidates.append(node_modules.resolve().parent / "package-lock.json")
+        except OSError:
+            return None
+    lock_hash = None
+    for candidate in lock_candidates:
+        if candidate.is_file():
+            try:
+                lock_hash = fingerprint_file(candidate).sha256
+            except OSError:
+                return None
+            break
+    if lock_hash is None:
+        return None
+    try:
+        source_tree_sha = fingerprint_tree(entry_root / "src").sha256
+    except Exception:
+        return None
+    ffmpeg_fp = _binary_fingerprint(request.audio_tools.ffmpeg_binary)
+    ffprobe_fp = _binary_fingerprint(request.audio_tools.ffprobe_binary)
+    if ffmpeg_fp is None or ffprobe_fp is None:
+        return None
+    if node_version == "unknown" or not remotion_version or not cli_version:
+        return None
+    return {
+        "schema_version": "2.0",
+        "namespace": "stage6-stable-capabilities",
+        "node_version": node_version,
+        "remotion_version": remotion_version,
+        "remotion_cli_version": cli_version,
+        "stage2_source_tree_sha256": source_tree_sha,
+        "files": file_hashes,
+        "package_lock_sha256": lock_hash,
+        "audio_tools": {
+            "ffmpeg": ffmpeg_fp,
+            "ffprobe": ffprobe_fp,
+            "config": {
+                "ffmpeg_binary": request.audio_tools.ffmpeg_binary,
+                "ffprobe_binary": request.audio_tools.ffprobe_binary,
+            },
+        },
+        "platform": sys.platform,
+    }
+
+
+def _capability_from_payload(payload: dict[str, Any]) -> CapabilityReport | None:
+    try:
+        return CapabilityReport(
+            node_version=str(payload["node_version"]),
+            remotion_version=(
+                str(payload["remotion_version"])
+                if payload.get("remotion_version") is not None
+                else None
+            ),
+            remotion_cli_version=(
+                str(payload["remotion_cli_version"])
+                if payload.get("remotion_cli_version") is not None
+                else None
+            ),
+            compositions=tuple(str(v) for v in payload.get("compositions", [])),
+            templates=tuple(str(v) for v in payload.get("templates", [])),
+            characters=tuple(str(v) for v in payload.get("characters", [])),
+            props=tuple(str(v) for v in payload.get("props", [])),
+            backdrops=tuple(str(v) for v in payload.get("backdrops", [])),
+            studio_preview_is_studio_film=bool(
+                payload.get("studio_preview_is_studio_film")
+            ),
+            shared_shot_renderer_path=bool(payload.get("shared_shot_renderer_path")),
+            muted_supported=bool(payload.get("muted_supported")),
+            stage2_source_tree_sha256=str(payload["stage2_source_tree_sha256"]),
+            toolchain_fingerprint=str(payload["toolchain_fingerprint"]),
+            audio_toolchain=dict(payload.get("audio_toolchain") or {}),
+            timeline=dict(payload.get("timeline") or {}),
+            missing_capabilities=tuple(
+                str(v) for v in payload.get("missing_capabilities", [])
+            ),
+        )
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _report_payload(report: CapabilityReport) -> dict[str, Any]:
+    payload = report.to_dict()
+    payload.pop("cache", None)
+    return payload
+
+
 def inspect_capabilities(
     request: ProductionRequest,
     workspace: ProductionWorkspace,
@@ -172,6 +332,55 @@ def inspect_capabilities(
     if cli_version is None:
         missing.append("@remotion/cli package version")
 
+    default_project_root = (
+        Path(request.project_root).expanduser().resolve()
+        if request.project_root
+        else REPO_ROOT
+    )
+    cache_dir = (
+        Path(request.capability_cache_dir).expanduser().resolve()
+        if request.capability_cache_dir is not None
+        else default_project_root
+        / ".cache"
+        / "stickman-studio"
+        / "capabilities"
+    )
+    cache = CapabilityCache(cache_dir, enabled=request.capability_cache_enabled)
+    cache_metrics: dict[str, Any] = {
+        "cache_hit": False,
+        "reason": "identity_incomplete",
+        "lookup_ms": 0.0,
+        "verification_ms": 0.0,
+        "build_ms": 0.0,
+        "store_ms": 0.0,
+        "bytes_read": 0,
+        "bytes_written": 0,
+        "measured": True,
+    }
+    identity = None
+    if not missing:
+        identity = _stable_capability_identity(
+            request,
+            entry_root=entry_root,
+            production=production,
+            node_version=node_version,
+            remotion_version=remotion_version,
+            cli_version=cli_version,
+        )
+    if identity is not None:
+        lookup = cache.lookup("stage6-stable-capabilities", identity)
+        if lookup.metrics is not None:
+            cache_metrics.update(lookup.metrics)
+        if lookup.hit and lookup.payload is not None:
+            cached = _capability_from_payload(lookup.payload)
+            if cached is not None and cached.ok:
+                cached = CapabilityReport(**{**cached.__dict__, "cache": cache_metrics})
+                return cached
+            cache_metrics["reason"] = "invalid_payload"
+        elif lookup.reason:
+            cache_metrics["reason"] = lookup.reason
+
+    probe_started = time.monotonic()
     runtime_info: dict[str, Any] = {}
     compositions: tuple[str, ...] = ()
     if not missing:
@@ -301,7 +510,8 @@ def inspect_capabilities(
             "audio_toolchain_fingerprint": audio_toolchain_payload.get("fingerprint"),
         }
     )
-    return CapabilityReport(
+    cache_metrics["build_ms"] = round((time.monotonic() - probe_started) * 1000, 3)
+    report = CapabilityReport(
         node_version=node_version,
         remotion_version=remotion_version,
         remotion_cli_version=cli_version,
@@ -319,3 +529,17 @@ def inspect_capabilities(
         timeline=dict(runtime_info.get("timeline", {})),
         missing_capabilities=tuple(dict.fromkeys(missing)),
     )
+    if (
+        identity is not None
+        and report.ok
+        and report.missing_capabilities == ()
+    ):
+        stored = cache.store(
+            "stage6-stable-capabilities", identity, _report_payload(report)
+        )
+        if stored.metrics is not None:
+            cache_metrics["store_ms"] = stored.metrics.get("store_ms", 0.0)
+            cache_metrics["bytes_written"] = stored.metrics.get("bytes_written", 0)
+            if stored.stored:
+                cache_metrics["stored"] = True
+    return CapabilityReport(**{**report.__dict__, "cache": cache_metrics})

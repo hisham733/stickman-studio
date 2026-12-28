@@ -1,0 +1,431 @@
+{
+  "duration": 51.5,
+  "fps": 30,
+  "voice": "en_US-ryan-high",
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "What if you could build a working lift using nothing but cardboard, syringes, and water?",
+      "start": 0.2,
+      "end": 5.25,
+      "raw_duration": 4.47,
+      "tempo": 0.885,
+      "duration": 5.039
+    },
+    {
+      "id": "s2",
+      "text": "First, cut a strong cardboard base and prepare a small platform.",
+      "start": 5.65,
+      "end": 10.55,
+      "raw_duration": 3.655,
+      "tempo": 0.746,
+      "duration": 4.891
+    },
+    {
+      "id": "s3",
+      "text": "Connect wooden strips into an X-shaped mechanism that can open and close.",
+      "start": 11.4,
+      "end": 16.45,
+      "raw_duration": 3.913,
+      "tempo": 0.775,
+      "duration": 5.031
+    },
+    {
+      "id": "s4",
+      "text": "Fill two syringes and a transparent tube with water, removing all the air bubbles.",
+      "start": 17.2,
+      "end": 22.3,
+      "raw_duration": 4.57,
+      "tempo": 0.896,
+      "duration": 5.082
+    },
+    {
+      "id": "s5",
+      "text": "Attach one syringe to the mechanism so its movement can push the lift upward.",
+      "start": 23.2,
+      "end": 28.3,
+      "raw_duration": 4.029,
+      "tempo": 0.79,
+      "duration": 5.082
+    },
+    {
+      "id": "s6",
+      "text": "Add the top platform, and your homemade hydraulic lift is ready for testing.",
+      "start": 29.2,
+      "end": 33.7,
+      "raw_duration": 3.831,
+      "tempo": 0.851,
+      "duration": 4.488
+    },
+    {
+      "id": "s7",
+      "text": "Press the first syringe, and watch the water push the second one, lifting the platform!",
+      "start": 34.2,
+      "end": 39.85,
+      "raw_duration": 4.783,
+      "tempo": 0.847,
+      "duration": 5.635
+    },
+    {
+      "id": "s8",
+      "text": "This works because of Pascal's Law. Pressure applied to a confined liquid is transmitted throughout the liquid.",
+      "start": 40.2,
+      "end": 45.8,
+      "raw_duration": 5.472,
+      "tempo": 0.977,
+      "duration": 5.589
+    },
+    {
+      "id": "s9",
+      "text": "And just like that, you've built your very own hydraulic lift!",
+      "start": 46.2,
+      "end": 50.5,
+      "raw_duration": 3.158,
+      "tempo": 0.734,
+      "duration": 4.274
+    }
+  ],
+  "music": {
+    "bpm": 104,
+    "style": "marimba plucks, warm pad, soft bass, shaker",
+    "seed": 20261226
+  },
+  "sfx": {
+    "events": 64,
+    "seed": 20261227,
+    "cues": [
+      {
+        "name": "material_pop_1",
+        "start": 0.62,
+        "amp": 1.0
+      },
+      {
+        "name": "material_pop_2",
+        "start": 0.87,
+        "amp": 1.0
+      },
+      {
+        "name": "material_pop_3",
+        "start": 1.22,
+        "amp": 1.0
+      },
+      {
+        "name": "material_pop_4",
+        "start": 1.66,
+        "amp": 1.0
+      },
+      {
+        "name": "material_pop_5",
+        "start": 2.1,
+        "amp": 1.0
+      },
+      {
+        "name": "material_pop_6",
+        "start": 2.55,
+        "amp": 1.0
+      },
+      {
+        "name": "material_pop_7",
+        "start": 3.02,
+        "amp": 1.0
+      },
+      {
+        "name": "cardboard_cut",
+        "start": 7.82,
+        "amp": 1.0
+      },
+      {
+        "name": "cardboard_cut",
+        "start": 8.18,
+        "amp": 1.0
+      },
+      {
+        "name": "cardboard_cut",
+        "start": 8.52,
+        "amp": 1.0
+      },
+      {
+        "name": "cardboard_cut",
+        "start": 9.02,
+        "amp": 1.0
+      },
+      {
+        "name": "cardboard_cut",
+        "start": 9.32,
+        "amp": 1.0
+      },
+      {
+        "name": "base_settle",
+        "start": 9.72,
+        "amp": 1.0
+      },
+      {
+        "name": "platform_tap",
+        "start": 9.86,
+        "amp": 1.0
+      },
+      {
+        "name": "pivot_click_1",
+        "start": 11.74,
+        "amp": 1.0
+      },
+      {
+        "name": "pivot_thunk_1",
+        "start": 11.755,
+        "amp": 1.0
+      },
+      {
+        "name": "pivot_click_2",
+        "start": 11.98,
+        "amp": 1.0
+      },
+      {
+        "name": "pivot_thunk_2",
+        "start": 11.995,
+        "amp": 1.0
+      },
+      {
+        "name": "pivot_click_3",
+        "start": 12.18,
+        "amp": 1.0
+      },
+      {
+        "name": "pivot_thunk_3",
+        "start": 12.195,
+        "amp": 1.0
+      },
+      {
+        "name": "pivot_click_4",
+        "start": 12.36,
+        "amp": 1.0
+      },
+      {
+        "name": "pivot_thunk_4",
+        "start": 12.375,
+        "amp": 1.0
+      },
+      {
+        "name": "wood_slide_open",
+        "start": 12.55,
+        "amp": 1.0
+      },
+      {
+        "name": "wood_settle_open",
+        "start": 14.25,
+        "amp": 1.0
+      },
+      {
+        "name": "wood_slide_close",
+        "start": 14.55,
+        "amp": 1.0
+      },
+      {
+        "name": "wood_settle_final",
+        "start": 16.52,
+        "amp": 1.0
+      },
+      {
+        "name": "syringe_pull_1",
+        "start": 17.35,
+        "amp": 1.0
+      },
+      {
+        "name": "water_fill",
+        "start": 17.6,
+        "amp": 1.0
+      },
+      {
+        "name": "syringe_pull_2",
+        "start": 19.58,
+        "amp": 1.0
+      },
+      {
+        "name": "bubble_pop_1",
+        "start": 20.78,
+        "amp": 1.0
+      },
+      {
+        "name": "bubble_pop_2",
+        "start": 21.05,
+        "amp": 1.0
+      },
+      {
+        "name": "bubble_pop_3",
+        "start": 21.3,
+        "amp": 1.0
+      },
+      {
+        "name": "bubble_pop_4",
+        "start": 21.56,
+        "amp": 1.0
+      },
+      {
+        "name": "bubble_pop_5",
+        "start": 21.82,
+        "amp": 1.0
+      },
+      {
+        "name": "bubble_pop_6",
+        "start": 22.06,
+        "amp": 1.0
+      },
+      {
+        "name": "water_ready",
+        "start": 22.32,
+        "amp": 1.0
+      },
+      {
+        "name": "actuator_slide",
+        "start": 23.15,
+        "amp": 1.0
+      },
+      {
+        "name": "actuator_connect",
+        "start": 23.72,
+        "amp": 1.0
+      },
+      {
+        "name": "hydraulic_pulse",
+        "start": 24.85,
+        "amp": 1.0
+      },
+      {
+        "name": "lift_ratchet_1",
+        "start": 24.95,
+        "amp": 1.0
+      },
+      {
+        "name": "lift_settle_1",
+        "start": 27.74,
+        "amp": 1.0
+      },
+      {
+        "name": "platform_lower",
+        "start": 29.7,
+        "amp": 1.0
+      },
+      {
+        "name": "platform_lock",
+        "start": 31.86,
+        "amp": 1.0
+      },
+      {
+        "name": "platform_thunk",
+        "start": 31.9,
+        "amp": 1.0
+      },
+      {
+        "name": "car_roll_in",
+        "start": 32.62,
+        "amp": 1.0
+      },
+      {
+        "name": "car_settle",
+        "start": 33.5,
+        "amp": 1.0
+      },
+      {
+        "name": "ready_chime",
+        "start": 33.64,
+        "amp": 1.0
+      },
+      {
+        "name": "finger_tap",
+        "start": 34.94,
+        "amp": 1.0
+      },
+      {
+        "name": "hydraulic_press",
+        "start": 35.0,
+        "amp": 1.0
+      },
+      {
+        "name": "transfer_flow",
+        "start": 35.05,
+        "amp": 1.0
+      },
+      {
+        "name": "lift_ratchet_2",
+        "start": 35.15,
+        "amp": 1.0
+      },
+      {
+        "name": "lift_rise_whoosh",
+        "start": 36.85,
+        "amp": 1.0
+      },
+      {
+        "name": "lift_settle_2",
+        "start": 38.05,
+        "amp": 1.0
+      },
+      {
+        "name": "car_rise_ding",
+        "start": 38.3,
+        "amp": 1.0
+      },
+      {
+        "name": "diagram_in",
+        "start": 40.3,
+        "amp": 1.0
+      },
+      {
+        "name": "pressure_press",
+        "start": 41.62,
+        "amp": 1.0
+      },
+      {
+        "name": "pressure_pulse",
+        "start": 41.68,
+        "amp": 1.0
+      },
+      {
+        "name": "piston_response",
+        "start": 42.7,
+        "amp": 1.0
+      },
+      {
+        "name": "formula_ping",
+        "start": 43.55,
+        "amp": 1.0
+      },
+      {
+        "name": "diagram_resolve",
+        "start": 44.85,
+        "amp": 1.0
+      },
+      {
+        "name": "hero_rise",
+        "start": 46.95,
+        "amp": 1.0
+      },
+      {
+        "name": "hero_success",
+        "start": 46.55,
+        "amp": 1.0
+      },
+      {
+        "name": "hero_settle",
+        "start": 48.55,
+        "amp": 1.0
+      },
+      {
+        "name": "final_sparkle",
+        "start": 49.48,
+        "amp": 1.0
+      }
+    ]
+  },
+  "mix": {
+    "target_lufs": -15,
+    "target_tp": -2.0,
+    "lra": 9,
+    "master": "/home/hisham/Desktop/new_div/stickman-studio/remotion_public/hydraulic_lift/audio/master.mp3"
+  },
+  "master_validation": {
+    "duration": 51.5,
+    "codec": "mp3",
+    "sample_rate": 44100,
+    "channels": 2
+  }
+}

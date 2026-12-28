@@ -1,5 +1,57 @@
 # Architecture
 
+## Current Studio production pipeline (Stage 1–7)
+
+```mermaid
+flowchart LR
+    S[ProductionSpec / StudioProduction / shot manifest] --> P[Stage 6 plan + gates]
+    S --> T[Stage 3 selected stills + cache v3]
+    T --> R[Stage 4 contact sheets + approval ledger v2]
+    A[Audio plan / sources] --> V[Stage 5 validate + AAC master handoff]
+    R --> P
+    V --> P
+    P --> G[Thermal guard + deterministic SwiftShader video]
+    P --> C[Video / final-mux / bundle caches]
+    P --> Q[Video QA + copy-only AAC remux + final QA]
+    Q --> D[Exclusive publish + manifest + delivery]
+    W[workflow CLI / status / resume] -.-> T
+    W -.-> R
+    W -.-> V
+    W -.-> P
+```
+
+- **Entrypoint:** `python -m stickman_studio.pipeline.workflow`
+  (`status`, `next`, `preflight`, `stills`, `review`, `audio`, `finalize`,
+  `resume`, `report`) is a thin read-only-by-default wrapper over the existing
+  Stage 3–6 APIs and CLIs. Expensive operations require `--execute`.
+- **Stage boundaries:** Stage 3 `pipeline/stills` owns still identity/cache,
+  receipts, runs and reports; Stage 4 `pipeline/review` owns contact sheets,
+  page cache and the v2 additive approval ledger; Stage 5 `pipeline/audio`
+  owns validation, validated masters/handoffs, remux and timing; Stage 6
+  `pipeline/production` owns gates G1–G8, immutable run workspace, capabilities,
+  graphics/thermal policy, concurrency selection, bundle/video/final-mux caches,
+  QA, publishing and manifest. Stage 6 never modifies Stage 3–5 state or
+  renderer code.
+- **Derived status and resume:** `pipeline/workflow` discovers per-production
+  artifacts, validates markers/manifests/receipts/ledger/handoffs/reports and
+  derives `workflow-status.json` in memory. Persisted status is integrity-wrapped
+  and always treated as summary only. Resume refuses corrupt/stale evidence,
+  never auto-approves review, never retries thermal-aborted renders, and starts
+  new runs after production edits while preserving old runs and caches.
+- **Evidence locations:** `productions/<id>/work/` (Stage 3–6 workspaces,
+  reports, caches), `audio_master/audio-handoff.json`, and
+  `productions/<id>/deliverables/`.
+- **Extensibility:** template/registry discovery lives in
+  `remotion-entry/src/studio/` (`runtime.ts`, `templateRegistry.ts`,
+  `shotTemplates.tsx`); production-local custom templates can extend
+  `defaultStudioRuntime` (see `remotion-entry/src/flexora/register.tsx`).
+  Standalone compositions remain an explicit documented escape hatch.
+- **Detail docs:** `docs/PRODUCTION_QUICKSTART.md`,
+  `docs/STAGE6_ORCHESTRATION.md`, `docs/AUDIO_HANDOFF.md`,
+  `docs/OPTIMIZATION_LIBRARY.md`.
+
+## Legacy Stage 1–2 control plane
+
 ```mermaid
 flowchart LR
     P[Project JSON] --> M[Pydantic models]
@@ -11,6 +63,9 @@ flowchart LR
     N --> F
     F --> Q[QA report]
 ```
+
+The following describes the original comedy/cinematic/hybrid project control
+plane; it remains supported and unchanged.
 
 ## Layers
 

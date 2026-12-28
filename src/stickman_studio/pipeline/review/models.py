@@ -138,6 +138,11 @@ class Stage3StillRecord:
     relative_output: str | None = None
     cache_key: str | None = None
     receipt_status: str | None = None
+    identity_version: str | None = None
+    identity_mode: str | None = None
+    still_identity_sha256: str | None = None
+    shot_identity_sha256: str | None = None
+    dependency_identity_sha256: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -159,6 +164,11 @@ class Stage3StillRecord:
             "relative_output": self.relative_output,
             "cache_key": self.cache_key,
             "receipt_status": self.receipt_status,
+            "identity_version": self.identity_version,
+            "identity_mode": self.identity_mode,
+            "still_identity_sha256": self.still_identity_sha256,
+            "shot_identity_sha256": self.shot_identity_sha256,
+            "dependency_identity_sha256": self.dependency_identity_sha256,
         }
 
 
@@ -178,6 +188,9 @@ class Stage3RunSnapshot:
     plan_path: str
     records: tuple[Stage3StillRecord, ...]
     warnings: tuple[str, ...] = ()
+    identity_version: str | None = None
+    identity_mode: str | None = None
+    dependency_coverage: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -196,6 +209,9 @@ class Stage3RunSnapshot:
             "plan_path": self.plan_path,
             "records": [record.to_dict() for record in self.records],
             "warnings": list(self.warnings),
+            "identity_version": self.identity_version,
+            "identity_mode": self.identity_mode,
+            "dependency_coverage": self.dependency_coverage,
         }
 
 
@@ -224,9 +240,15 @@ class ReviewLedgerEntry:
     run_id: str | None = None
     reviewed_at: str | None = None
     review_elapsed_seconds: float | None = None
+    subject_version: str | None = None
+    approval_policy_version: str | None = None
+    subject_identity: dict[str, Any] | None = None
+    shot_identity_sha256: str | None = None
+    dependency_identity_sha256: str | None = None
+    still_identity_sha256: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "approval_key": self.approval_key,
             "logical_key": self.logical_key,
             "decision": self.decision,
@@ -251,6 +273,19 @@ class ReviewLedgerEntry:
             "reviewed_at": self.reviewed_at,
             "review_elapsed_seconds": self.review_elapsed_seconds,
         }
+        if self.subject_version is not None:
+            payload["subject_version"] = self.subject_version
+        if self.approval_policy_version is not None:
+            payload["approval_policy_version"] = self.approval_policy_version
+        if self.subject_identity is not None:
+            payload["subject_identity"] = self.subject_identity
+        if self.shot_identity_sha256 is not None:
+            payload["shot_identity_sha256"] = self.shot_identity_sha256
+        if self.dependency_identity_sha256 is not None:
+            payload["dependency_identity_sha256"] = self.dependency_identity_sha256
+        if self.still_identity_sha256 is not None:
+            payload["still_identity_sha256"] = self.still_identity_sha256
+        return payload
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> ReviewLedgerEntry:
@@ -285,6 +320,36 @@ class ReviewLedgerEntry:
             review_elapsed_seconds=(
                 float(data["review_elapsed_seconds"])
                 if data.get("review_elapsed_seconds") is not None
+                else None
+            ),
+            subject_version=(
+                str(data["subject_version"])
+                if data.get("subject_version") is not None
+                else None
+            ),
+            approval_policy_version=(
+                str(data["approval_policy_version"])
+                if data.get("approval_policy_version") is not None
+                else None
+            ),
+            subject_identity=(
+                dict(data["subject_identity"])
+                if isinstance(data.get("subject_identity"), dict)
+                else None
+            ),
+            shot_identity_sha256=(
+                str(data["shot_identity_sha256"])
+                if data.get("shot_identity_sha256") is not None
+                else None
+            ),
+            dependency_identity_sha256=(
+                str(data["dependency_identity_sha256"])
+                if data.get("dependency_identity_sha256") is not None
+                else None
+            ),
+            still_identity_sha256=(
+                str(data["still_identity_sha256"])
+                if data.get("still_identity_sha256") is not None
                 else None
             ),
         )
@@ -415,9 +480,14 @@ class ContactSheetReport:
     stats: CompositionStats
     elapsed_seconds: float = 0.0
     warnings: tuple[str, ...] = ()
+    pages_reused: int = 0
+    pages_rebuilt: int = 0
+    page_cache: dict[str, Any] | None = None
+    approvals: dict[str, Any] | None = None
+    dependency_coverage: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "schema_version": REVIEW_SCHEMA_VERSION,
             "invocation_id": self.invocation_id,
             "run_id": self.run_id,
@@ -445,7 +515,16 @@ class ContactSheetReport:
             "timing_markdown_path": self.timing_markdown_path,
             "elapsed_seconds": self.elapsed_seconds,
             "warnings": list(self.warnings),
+            "pages_reused": self.pages_reused,
+            "pages_rebuilt": self.pages_rebuilt,
         }
+        if self.page_cache is not None:
+            payload["page_cache"] = self.page_cache
+        if self.approvals is not None:
+            payload["approvals"] = self.approvals
+        if self.dependency_coverage is not None:
+            payload["dependency_coverage"] = self.dependency_coverage
+        return payload
 
 
 @dataclass(frozen=True)
@@ -534,9 +613,10 @@ class ReviewStatusReport:
     action: str | None = None
     action_elapsed_seconds: float | None = None
     timing_event: ReviewTimingEvent | None = None
+    approval_summary: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "schema_version": REVIEW_SCHEMA_VERSION,
             "invocation_id": self.invocation_id,
             "run_id": self.run_id,
@@ -555,3 +635,6 @@ class ReviewStatusReport:
                 self.timing_event.to_dict() if self.timing_event is not None else None
             ),
         }
+        if self.approval_summary is not None:
+            payload["approvals"] = self.approval_summary
+        return payload

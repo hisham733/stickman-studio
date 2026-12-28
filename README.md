@@ -1,6 +1,33 @@
 # Stickman Studio
 
-A Python-controlled hybrid animation studio with two real rendering backends:
+A Python-controlled animation studio. The current production workflow is the
+Stage 3–6 Studio pipeline driven by `production_spec.json` /
+`studio_production.json`: representative stills → contact-sheet visual review →
+validated AAC audio handoff → gated final render with thermal protection, caches,
+copy-only AAC remux, QA and exclusive delivery. Start with
+[AGENTS.md](AGENTS.md) and [Production Quick Start](docs/PRODUCTION_QUICKSTART.md).
+
+## Current workflow quick start
+
+```bash
+cd /home/hisham/Desktop/new_div/stickman-studio
+export PYTHONPATH=src
+.venv/bin/python -m stickman_studio.pipeline.workflow preflight productions/the_last_light --json
+.venv/bin/python -m stickman_studio.pipeline.workflow status productions/the_last_light --json
+.venv/bin/python -m stickman_studio.pipeline.workflow next productions/the_last_light --json
+.venv/bin/python -m stickman_studio.pipeline.workflow resume productions/<id> --json
+```
+
+Status/next/preflight/report and dry-run are read-only; expensive stage
+operations require explicit `--execute`. Standalone stage CLIs
+(`python -m stickman_studio.pipeline.{stills,review,audio,production}`) remain
+supported. `workflow status --write` atomically writes the derived
+`productions/<id>/workflow-status.json`.
+
+## Legacy Stage 1–2 control plane
+
+The original control plane remains available for canonical JSON projects with two
+real rendering backends:
 
 - **Pillow comedy backend** — wraps the vendored
   `stickman-comedy-skit-video-skill` generator (procedural 1080×1920 skit videos).
@@ -12,8 +39,6 @@ The control plane validates canonical JSON projects, routes each scene to its
 declared backend without silent fallbacks, renders clips, assembles them with
 FFmpeg, and produces FFprobe-based technical QA reports. No cloud services are
 required for the default offline workflows.
-
-## Quick start
 
 ```bash
 cd /home/hisham/Desktop/new_div/stickman-studio
@@ -85,9 +110,14 @@ the original Remotion project is modified.
 
 ## Documentation
 
+- [Agent guide](AGENTS.md)
+- [Production quick start](docs/PRODUCTION_QUICKSTART.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Project schema](docs/PROJECT_SCHEMA.md)
 - [Backend integration](docs/BACKEND_INTEGRATION.md)
+- [Stage 6 orchestration](docs/STAGE6_ORCHESTRATION.md)
+- [Audio handoff](docs/AUDIO_HANDOFF.md)
+- [Optimization library](docs/OPTIMIZATION_LIBRARY.md)
 - [Existing project audit](docs/EXISTING_PROJECT_AUDIT.md)
 - [Development roadmap](docs/DEVELOPMENT_ROADMAP.md)
 - [Vendored skill provenance](third_party/README.md)

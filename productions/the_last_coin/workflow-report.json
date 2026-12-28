@@ -1,0 +1,695 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-28T15:24:12.031+00:00",
+  "ok": true,
+  "derived_not_authoritative": true,
+  "production": {
+    "id": "the_last_coin",
+    "title": "THE LAST COIN",
+    "root": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin",
+    "canonical_sha256": "1857f917b8d0eeb951c8c802d2fea55072d837eff7280af289ec55b7f486166b",
+    "raw_sha256": "14a479e52754ba3d28d0b98112a339e2e4c87a2d04aec307a23fb2fb27a8bb6c",
+    "production_spec_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/production_spec.json",
+    "studio_production_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/studio_production.json",
+    "shot_manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/shot_manifest.json",
+    "duration_seconds": 10.0,
+    "duration_frames": 300,
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fps": 30,
+    "shot_count": 8,
+    "scene_count": 1,
+    "counts": {
+      "scenes": 1,
+      "shots": 8,
+      "frames": 300,
+      "selected_stills": 8
+    },
+    "delivery_artifacts": [
+      {
+        "kind": "audio_handoff",
+        "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/audio_master/audio-handoff.json",
+        "exists": true,
+        "verified": true,
+        "sha256": "f62b003d1201c9540129176bb53d8761cb11f40b020eed00f44e57f40249f5b3",
+        "source": "workflow_status.audio_status"
+      },
+      {
+        "kind": "review_ledger",
+        "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/review-ledger.json",
+        "exists": false,
+        "verified": false,
+        "source": "workflow_status.review_status.ledger_path"
+      },
+      {
+        "kind": "contact_sheet_report",
+        "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/reports/stage3-run-2-20261228T152304-a8b9d70f/contact-sheet.json",
+        "exists": true,
+        "verified": false,
+        "source": "workflow_status.review_status.contact_sheet_report"
+      },
+      {
+        "kind": "stage3_run_dir",
+        "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2",
+        "exists": true,
+        "verified": true,
+        "source": "workflow_status.stages.stills.run_dir"
+      },
+      {
+        "kind": "stage3_report",
+        "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2/reports/stills-report.json",
+        "exists": true,
+        "verified": true,
+        "source": "workflow_status.stages.stills.report_path"
+      }
+    ]
+  },
+  "current_stage": "review",
+  "completed_stages": [
+    "spec",
+    "stills",
+    "audio"
+  ],
+  "pending_operations": [
+    "review_approvals",
+    "finalize",
+    "verify_delivery"
+  ],
+  "blockers": [
+    {
+      "stage": "review",
+      "code": "review_pending",
+      "message": "8 frame(s) still require visual review and approval",
+      "severity": "error"
+    }
+  ],
+  "review": {
+    "status": "needs_review",
+    "counts": {
+      "approved": 0,
+      "rejected": 0,
+      "needs_review": 8,
+      "approval_stale": 0,
+      "unavailable": 0,
+      "total": 8
+    },
+    "approved_frames": [],
+    "pending_frames": [
+      22,
+      68,
+      112,
+      138,
+      186,
+      226,
+      256,
+      299
+    ],
+    "stale_frames": [],
+    "rejected_frames": [],
+    "review_root": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review",
+    "ledger_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/review-ledger.json",
+    "contact_sheet_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/reports/stage3-run-2-20261228T152304-a8b9d70f/contact-sheet.json",
+    "stale": false,
+    "requested_stills": 8,
+    "newly_rendered_stills": 8,
+    "reused_stills": 0,
+    "stills_metrics_source": "stage3 report incremental",
+    "rebuilt_review_pages": 1,
+    "reused_review_pages": 0,
+    "approvals": {
+      "approved": 0,
+      "rejected": 0,
+      "pending": 8,
+      "stale": 0,
+      "needs_review": 8,
+      "unavailable": 0,
+      "total": 8
+    },
+    "preview_ranges": [],
+    "review_coverage": {
+      "approved_fraction": 0.0,
+      "selected_frames": 8,
+      "approved_frames": 0,
+      "planned_selected_frames": 9,
+      "motion_coverage_fraction": 0.0,
+      "stills_do_not_verify_motion": true
+    },
+    "planning": {
+      "available": true,
+      "selected_frames": [
+        0,
+        22,
+        68,
+        112,
+        138,
+        186,
+        226,
+        256,
+        299
+      ],
+      "selected_count": 9,
+      "explicit_frames_preserved": [
+        22,
+        68,
+        112,
+        138,
+        186,
+        226,
+        256,
+        299
+      ],
+      "duplicates_eliminated": 9,
+      "category_counts": {
+        "establishing_shots": 0,
+        "character_introductions": 0,
+        "important_actions": 0,
+        "key_poses": 0,
+        "camera_movement": 0,
+        "scene_transitions": 0,
+        "caption_readability": 0,
+        "reveal_moments": 0,
+        "high_complexity_scenes": 0,
+        "first_and_final_states": 2
+      },
+      "initial_contact_sheets": {
+        "needed": true,
+        "present": true,
+        "reused": false,
+        "page_count": 1,
+        "priority": "existing_verified_artifacts_then_contact_sheet_before_motion_preview"
+      },
+      "missing_or_stale_reviews": {
+        "review_status": "needs_review",
+        "pending_frames": [
+          22,
+          68,
+          112,
+          138,
+          186,
+          226,
+          256,
+          299
+        ],
+        "stale_frames": [],
+        "rejected_frames": [],
+        "missing_selected_frames": [
+          0
+        ],
+        "stale_review": false,
+        "counts": {
+          "approved": 0,
+          "rejected": 0,
+          "needs_review": 8,
+          "approval_stale": 0,
+          "unavailable": 0,
+          "total": 8
+        }
+      },
+      "incremental_changed_frame_regeneration": {
+        "frames_requiring_stills": [
+          0
+        ],
+        "existing_stage3_frames": [
+          22,
+          68,
+          112,
+          138,
+          186,
+          226,
+          256,
+          299
+        ],
+        "changed_or_pending_review_frames": [
+          22,
+          68,
+          112,
+          138,
+          186,
+          226,
+          256,
+          299
+        ],
+        "preserve_existing_stills": true,
+        "reuse_incremental_still_cache": true,
+        "reuse_review_page_cache": true
+      },
+      "targeted_affected_pages": {
+        "affected_pages": [
+          {
+            "page_index": 1,
+            "frames": [
+              22,
+              68,
+              112,
+              138,
+              186,
+              226,
+              256,
+              299
+            ],
+            "reason": "pending_or_stale_review_frames",
+            "targeted_rebuild_only_if_page_content_changes": true
+          }
+        ],
+        "rebuild_scope": "only pages whose tile inputs changed"
+      },
+      "preserved_approvals": {
+        "approved_frames": [],
+        "approved_count": 0,
+        "preserve_valid_approvals": true,
+        "approval_identity_version": "2.0"
+      },
+      "motion_review": {
+        "merged_range_count": 0,
+        "ranges": [],
+        "coverage_fraction": 0.0,
+        "targeted_previews": {
+          "supported": false,
+          "commands": [],
+          "reason": "No partial-range preview command is wired in the existing renderer."
+        },
+        "full_preview": {
+          "recommended": false,
+          "reasons": [],
+          "supported": false,
+          "command": null,
+          "note": "Full final rendering remains Stage 6 workflow finalize after still approval and validated audio handoff; no separate full preview CLI is wired."
+        },
+        "suggested_static_check_frames": [],
+        "stills_do_not_verify_motion": true,
+        "motion_quality_claimed": false
+      },
+      "automatic_approval": false,
+      "requires_human_decision": true
+    }
+  },
+  "audio": {
+    "status": "completed",
+    "handoff_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/audio_master/audio-handoff.json",
+    "handoff_sha256": "f62b003d1201c9540129176bb53d8761cb11f40b020eed00f44e57f40249f5b3",
+    "validation_status": "passed",
+    "delivery_codec": "aac",
+    "aac_ready": true,
+    "aac_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/audio-cache/masters/entries/de/de3b4fed365b19e815ea0914a08326f69cfa1154fc162cb4ff4ecd53b2de18a7/delivery.m4a",
+    "aac_sha256": "6962dcc6f945f426b1dc218163ae19fa9cc4b8f616a193189737d7b8542b1deb",
+    "plan_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/audio_sources/audio_plan.json",
+    "issues": []
+  },
+  "video": {
+    "status": "pending",
+    "delivery_verified": false,
+    "delivery_status": "pending",
+    "output_path": null,
+    "output_sha256": null,
+    "output_size_bytes": null,
+    "verification_source": null,
+    "production_run_dir": null,
+    "production_report_path": null,
+    "production_manifest_path": null,
+    "video_reused": null,
+    "thermal_aborted": false,
+    "stale": false,
+    "video_cache": null,
+    "remux_cache": null
+  },
+  "timing": {
+    "stage6_seconds": null,
+    "automated_processing_seconds": null,
+    "human_authoring_seconds": null,
+    "human_review_seconds": null,
+    "total_production_seconds": null,
+    "video_render_measured": null
+  },
+  "performance": {
+    "production_wall_seconds": {
+      "value": null,
+      "unit": "seconds",
+      "kind": "unavailable",
+      "source": "stage6 production-report timing",
+      "note": "no completed or partial Stage 6 timing report"
+    },
+    "stage6_wall_seconds": {
+      "value": null,
+      "unit": "seconds",
+      "kind": "unavailable",
+      "source": "stage6 production-report timing.stage6_seconds",
+      "note": "evidence unavailable"
+    },
+    "automated_processing_seconds": {
+      "value": null,
+      "unit": "seconds",
+      "kind": "unavailable",
+      "source": "stage6 production-report timing.automated_processing_seconds",
+      "note": "evidence unavailable"
+    },
+    "authoring_seconds": {
+      "value": null,
+      "unit": "seconds",
+      "kind": "unavailable",
+      "source": "stage6 production-report timing.human_authoring_seconds",
+      "note": "human authoring duration was not recorded"
+    },
+    "review_seconds": {
+      "value": null,
+      "unit": "seconds",
+      "kind": "unavailable",
+      "source": "review-timing / stage6 timing",
+      "note": "human review duration was not recorded"
+    },
+    "review_action_seconds": {
+      "value": null,
+      "unit": "seconds",
+      "kind": "unavailable",
+      "source": "review-timing.json",
+      "note": "no recorded review action timing events"
+    },
+    "bundling_seconds": {
+      "value": 0.0,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "stage3 report cache.bundle_build_ms",
+      "note": "Stage 3 measured bundle build time; Stage 6 bundle timing is not persisted in its production report"
+    },
+    "browser_startup_seconds": {
+      "value": 0.0,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "stage3 report cache.browser_startup_ms",
+      "note": "measured Stage 3 batch browser startup time when batch path was used"
+    },
+    "frame_rendering_seconds": {
+      "value": null,
+      "unit": "seconds",
+      "kind": "unavailable",
+      "source": "stage6 production-report video_render",
+      "note": "no measured final video rendering timing"
+    },
+    "video_render_stage_seconds": {
+      "value": null,
+      "unit": "seconds",
+      "kind": "unavailable",
+      "source": "stage6 production-report timing.video_render.elapsed_seconds",
+      "note": "includes bundle preparation/browser startup nested inside Stage 6 render stage"
+    },
+    "still_rendering_seconds": {
+      "value": 28.769187,
+      "unit": "seconds",
+      "kind": "derived",
+      "source": "stage3 render_still attempts/stages (sum; may overlap under concurrency)",
+      "note": "measured per-attempt sum; overlapping concurrent attempts are not wall time"
+    },
+    "audio_processing_seconds": {
+      "value": 2.593144,
+      "unit": "seconds",
+      "kind": "derived",
+      "source": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage5-report/audio-master-report.json:timing.validation+mixing+master_generation+post_encode_validation",
+      "note": "sum of measured, non-overlapping Stage 5 top-level timing blocks"
+    },
+    "remux_seconds": {
+      "value": null,
+      "unit": "seconds",
+      "kind": "unavailable",
+      "source": "stage6 production-report remux",
+      "note": "no remux timing evidence"
+    },
+    "validation_qa_seconds": {
+      "value": null,
+      "unit": "seconds",
+      "kind": "unavailable",
+      "source": "stage6 production-report QA stages",
+      "note": "no measured Stage 6 validation/QA timing"
+    },
+    "cache_lookup_verification_seconds": {
+      "value": 0.0035,
+      "unit": "seconds",
+      "kind": "derived",
+      "source": "stage3 incremental cache lookup/verification; stage4 page cache lookup/verification",
+      "note": "sum of non-overlapping cache lookup/verification measurements"
+    },
+    "cache_hits": {
+      "value": 0,
+      "unit": "count",
+      "kind": "measured",
+      "source": "stage3 still cache hits; stage4 reuse page cache",
+      "note": null
+    },
+    "cache_misses": {
+      "value": 9,
+      "unit": "count",
+      "kind": "measured",
+      "source": "stage3 newly rendered stills; stage4 rebuilt pages",
+      "note": null
+    },
+    "cache_components_ms": {
+      "stage3_still_cache_lookup": 3.061,
+      "stage3_still_cache_verification": 0.0,
+      "stage3_bundle_lookup": 0.0,
+      "stage3_bundle_verification": 0.0,
+      "stage4_page_cache_lookup": 0.439,
+      "stage4_page_cache_verification": 0.0
+    },
+    "graphics_backend": {
+      "requested_profile": null,
+      "requested_output_policy": null,
+      "resolved_profile": null,
+      "backend": null,
+      "vendor": null,
+      "gl_renderer": null,
+      "hardware_accelerated": null,
+      "fallback_reason": null,
+      "source": null,
+      "available": false
+    },
+    "effective_concurrency": {
+      "value": null,
+      "unit": "workers",
+      "kind": "unavailable",
+      "source": "stage6 concurrency evidence",
+      "note": "evidence unavailable"
+    },
+    "thermal": {
+      "status": null,
+      "start_temp_c": {
+        "value": null,
+        "unit": "degrees_c",
+        "kind": "unavailable",
+        "source": "stage6 thermal report",
+        "note": "no thermal report"
+      },
+      "max_temp_c": {
+        "value": null,
+        "unit": "degrees_c",
+        "kind": "unavailable",
+        "source": "stage6 thermal report",
+        "note": "no thermal report"
+      },
+      "end_temp_c": {
+        "value": null,
+        "unit": "degrees_c",
+        "kind": "unavailable",
+        "source": "stage6 thermal report",
+        "note": "no thermal report"
+      },
+      "interruptions": {
+        "value": null,
+        "unit": "count",
+        "kind": "unavailable",
+        "source": "stage6 thermal report",
+        "note": "evidence unavailable"
+      },
+      "aborted": null,
+      "source": null,
+      "available": false
+    },
+    "measurement_notes": [
+      "Nested Stage 6 video_render stage time is not added to frame_rendering_seconds.",
+      "Still rendering attempt sums may overlap under concurrency and are not wall time.",
+      "Audio processing uses Stage 5 non-overlapping top-level measured blocks.",
+      "Validation/QA time sums Stage 6 gate, video QA, final QA and remux validation components without adding the enclosing audio_remux stage.",
+      "Missing or unmeasured values are null/unavailable; no estimate is fabricated."
+    ]
+  },
+  "agent_usage": {
+    "available": false,
+    "source": null,
+    "model_identifier": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "request_count": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "input_tokens": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "cache_read_tokens": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "cache_write_tokens": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "output_tokens": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "reasoning_tokens": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "tool_call_count": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "unattributed_elapsed_seconds": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "billing_note": "Recorded token counts are cumulative usage evidence only; they are not subscription quota usage or provider billing.",
+    "external_access": false
+  },
+  "summary": {
+    "schema_version": "1.0",
+    "derived_not_authoritative": true,
+    "production": {
+      "id": "the_last_coin",
+      "title": "THE LAST COIN",
+      "current_stage": "review",
+      "completed_stages": [
+        "spec",
+        "stills",
+        "audio"
+      ],
+      "evidence_verification": "partial"
+    },
+    "remaining_actions": [
+      "review_approvals",
+      "finalize",
+      "verify_delivery"
+    ],
+    "review_blockers": [
+      {
+        "code": "review_pending",
+        "message": "8 frame(s) still require visual review and approval"
+      }
+    ],
+    "failed_validations": [],
+    "next_action": "Inspect contact sheets and approve or reject selected frames; approval is a human decision and is never automatic. Pending review frames: 22, 68, 112, 138, 186, 226, 256, 299",
+    "next_command": "python -m stickman_studio.pipeline.workflow review /home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin --action status --json",
+    "artifacts": {
+      "review_ledger": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/review-ledger.json",
+      "contact_sheet_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/reports/stage3-run-2-20261228T152304-a8b9d70f/contact-sheet.json",
+      "stage3_run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2",
+      "stage3_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2/reports/stills-report.json",
+      "audio_handoff": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/audio_master/audio-handoff.json"
+    },
+    "review": {
+      "status": "needs_review",
+      "counts": {
+        "approved": 0,
+        "rejected": 0,
+        "needs_review": 8,
+        "approval_stale": 0,
+        "unavailable": 0,
+        "total": 8
+      },
+      "pending_frames": [
+        22,
+        68,
+        112,
+        138,
+        186,
+        226,
+        256,
+        299
+      ],
+      "stale_frames": [],
+      "rejected_frames": [],
+      "planned_selected_frames": 9,
+      "motion_ranges": 0,
+      "initial_contact_sheet_needed": true,
+      "affected_pages": [
+        {
+          "page_index": 1,
+          "frames": [
+            22,
+            68,
+            112,
+            138,
+            186,
+            226,
+            256,
+            299
+          ],
+          "reason": "pending_or_stale_review_frames",
+          "targeted_rebuild_only_if_page_content_changes": true
+        }
+      ],
+      "automatic_approval": false
+    }
+  },
+  "next_recommended_action": "Inspect contact sheets and approve or reject selected frames; approval is a human decision and is never automatic. Pending review frames: 22, 68, 112, 138, 186, 226, 256, 299",
+  "next_valid_command": "python -m stickman_studio.pipeline.workflow review /home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin --action status --json",
+  "evidence_verification": {
+    "state": "partial",
+    "verified_at": "2026-12-28T15:24:12.031+00:00",
+    "failures": [],
+    "checks": {
+      "spec": {
+        "status": "completed",
+        "verified": true
+      },
+      "stills": {
+        "status": "completed",
+        "verified": true
+      },
+      "review": {
+        "status": "needs_review",
+        "verified": false
+      },
+      "audio": {
+        "status": "completed",
+        "verified": true
+      },
+      "production": {
+        "status": "pending",
+        "verified": false
+      },
+      "delivery": {
+        "status": "pending",
+        "verified": false
+      }
+    }
+  },
+  "persisted_status": {
+    "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/workflow-status.json",
+    "present": true,
+    "state": "valid",
+    "trusted": true,
+    "generated_at": "2026-12-28T15:24:11.204+00:00",
+    "derived_not_authoritative": true
+  }
+}

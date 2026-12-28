@@ -1,0 +1,1499 @@
+{
+  "backgroundColor": "#050a12",
+  "characters": {
+    "child": {
+      "accessory": "scarf",
+      "defaultExpression": "afraid",
+      "defaultMotion": "reaction-cower",
+      "defaultPose": "crouch",
+      "headShape": "round",
+      "libraryId": "worker",
+      "name": "The Child",
+      "palette": {
+        "accent": "#f2c94c",
+        "body": "#3c4c5c",
+        "outline": "#070b11",
+        "skin": "#e4be94"
+      },
+      "scale": 0.62
+    },
+    "man": {
+      "accessory": "scarf",
+      "defaultExpression": "sad",
+      "defaultMotion": "idle",
+      "defaultPose": "stand",
+      "headShape": "round",
+      "libraryId": "hero",
+      "name": "The Man",
+      "palette": {
+        "accent": "#a61e2a",
+        "body": "#243548",
+        "outline": "#060a10",
+        "skin": "#d4aa80"
+      },
+      "scale": 1.08
+    },
+    "neighbor": {
+      "accessory": "scarf",
+      "defaultExpression": "neutral",
+      "defaultMotion": "idle",
+      "defaultPose": "stand",
+      "headShape": "round",
+      "libraryId": "partner",
+      "name": "Neighbor",
+      "palette": {
+        "accent": "#dfa659",
+        "body": "#344556",
+        "outline": "#070a10",
+        "skin": "#d5ad86"
+      },
+      "scale": 0.98
+    },
+    "neighbor2": {
+      "accessory": "scarf",
+      "defaultExpression": "neutral",
+      "defaultMotion": "idle",
+      "defaultPose": "stand",
+      "headShape": "round",
+      "libraryId": "wanderer",
+      "name": "Second Neighbor",
+      "palette": {
+        "accent": "#f0c36a",
+        "body": "#314357",
+        "outline": "#070a10",
+        "skin": "#dfb68e"
+      },
+      "scale": 0.96
+    },
+    "neighbor3": {
+      "accessory": "scarf",
+      "defaultExpression": "neutral",
+      "defaultMotion": "idle",
+      "defaultPose": "stand",
+      "headShape": "square",
+      "libraryId": "rival",
+      "name": "Third Neighbor",
+      "palette": {
+        "accent": "#d98552",
+        "body": "#2f3f51",
+        "outline": "#070a10",
+        "skin": "#d3a77f"
+      },
+      "scale": 0.98
+    }
+  },
+  "fps": 30,
+  "height": 1920,
+  "id": "the-last-light",
+  "schemaVersion": "1.0",
+  "shots": [
+    {
+      "accent": "#39657f",
+      "backdrop": "street",
+      "caption": "A city without light. One man carries the last lantern.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "sad",
+          "facing": "right",
+          "motion": "walk",
+          "pose": "stand",
+          "scale": 1.0,
+          "x": 430,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 120,
+      "id": "s1-city-darkness",
+      "props": [
+        {
+          "layer": "back",
+          "opacity": 0.65,
+          "propId": "door",
+          "scale": 0.9,
+          "x": 170,
+          "y": 1498
+        },
+        {
+          "layer": "back",
+          "opacity": 0.7,
+          "propId": "rock",
+          "scale": 0.7,
+          "x": 850,
+          "y": 1508
+        },
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.82,
+          "x": 505,
+          "y": 1500
+        }
+      ],
+      "subtitle": "THE LAST LIGHT · SCENE I",
+      "template": "establishing",
+      "title": "THE DARKNESS"
+    },
+    {
+      "accent": "#2d526b",
+      "backdrop": "street",
+      "caption": "The lantern is small. The night is vast.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "sad",
+          "facing": "right",
+          "motion": "walk",
+          "motionDurationInFrames": 75,
+          "pose": "stand",
+          "scale": 1.02,
+          "x": 330,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 75,
+      "id": "s1-slow-walk",
+      "props": [
+        {
+          "layer": "back",
+          "propId": "crate",
+          "scale": 0.8,
+          "x": 830,
+          "y": 1508
+        },
+        {
+          "layer": "back",
+          "propId": "rock",
+          "scale": 0.62,
+          "x": 190,
+          "y": 1510
+        },
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.8,
+          "x": 402,
+          "y": 1500
+        }
+      ],
+      "subtitle": "THE DARKNESS",
+      "template": "action",
+      "title": "One Step at a Time"
+    },
+    {
+      "accent": "#39657f",
+      "backdrop": "street",
+      "caption": "He has carried it longer than he remembers.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "sad",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "look",
+          "scale": 1.0,
+          "x": 520,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 55,
+      "focusCharacterId": "man",
+      "id": "s1-alone",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.86,
+          "x": 600,
+          "y": 1500
+        },
+        {
+          "layer": "back",
+          "opacity": 0.55,
+          "propId": "door",
+          "scale": 0.78,
+          "x": 230,
+          "y": 1498
+        }
+      ],
+      "subtitle": "The Darkness",
+      "template": "reaction",
+      "title": "So Tired"
+    },
+    {
+      "accent": "#ffb347",
+      "backdrop": "warehouse",
+      "caption": "Still burning. Barely.",
+      "durationInFrames": 50,
+      "id": "s1-lantern-detail",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 2.0,
+          "x": 540,
+          "y": 1420
+        },
+        {
+          "layer": "back",
+          "opacity": 0.7,
+          "propId": "rock",
+          "scale": 0.9,
+          "x": 770,
+          "y": 1510
+        }
+      ],
+      "subtitle": "Detail",
+      "template": "insert",
+      "title": "The Last Lantern"
+    },
+    {
+      "accent": "#39657f",
+      "backdrop": "street",
+      "caption": "Then — across the ruins — a flicker.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "thinking",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "look",
+          "scale": 1.0,
+          "x": 260,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 90,
+      "id": "s2-distant-light",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.76,
+          "x": 190,
+          "y": 1500
+        },
+        {
+          "layer": "back",
+          "opacity": 0.55,
+          "propId": "door",
+          "scale": 0.88,
+          "x": 800,
+          "y": 1498
+        },
+        {
+          "layer": "front",
+          "opacity": 0.92,
+          "propId": "lantern",
+          "scale": 0.34,
+          "x": 875,
+          "y": 1410
+        }
+      ],
+      "subtitle": "THE LAST LIGHT · SCENE II",
+      "template": "establishing",
+      "title": "THE SIGNAL"
+    },
+    {
+      "accent": "#2d526b",
+      "backdrop": "street",
+      "caption": "He follows the light into the silence.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "determined",
+          "facing": "right",
+          "motion": "walk",
+          "pose": "stand",
+          "scale": 1.02,
+          "x": 400,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 90,
+      "id": "s2-approach",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.8,
+          "x": 472,
+          "y": 1500
+        },
+        {
+          "layer": "back",
+          "propId": "crate",
+          "scale": 0.7,
+          "x": 170,
+          "y": 1508
+        },
+        {
+          "layer": "front",
+          "opacity": 0.7,
+          "propId": "lantern",
+          "scale": 0.3,
+          "x": 865,
+          "y": 1400
+        }
+      ],
+      "subtitle": "THE SIGNAL",
+      "template": "action",
+      "title": "A Flicker in the Ruins"
+    },
+    {
+      "accent": "#39657f",
+      "backdrop": "street",
+      "caption": "It disappears.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "shock",
+          "facing": "right",
+          "motion": "reaction-shock",
+          "pose": "look",
+          "scale": 1.05,
+          "x": 540,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 60,
+      "focusCharacterId": "man",
+      "id": "s2-vanished",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.72,
+          "x": 475,
+          "y": 1500
+        },
+        {
+          "layer": "back",
+          "propId": "rock",
+          "scale": 0.68,
+          "x": 800,
+          "y": 1508
+        }
+      ],
+      "subtitle": "The Signal",
+      "template": "reaction",
+      "title": "Gone"
+    },
+    {
+      "accent": "#2d526b",
+      "backdrop": "void",
+      "caption": "Only the dark answers.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "sad",
+          "facing": "right",
+          "motion": "idle",
+          "opacity": 0.7,
+          "pose": "look",
+          "scale": 0.85,
+          "x": 540,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 60,
+      "id": "s2-into-shadow",
+      "params": {
+        "toColor": "#08121d"
+      },
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 0.7,
+          "propId": "lantern",
+          "scale": 0.62,
+          "x": 610,
+          "y": 1500
+        }
+      ],
+      "subtitle": "SCENE II",
+      "template": "transition",
+      "title": "The Signal Fades"
+    },
+    {
+      "accent": "#b48b5e",
+      "backdrop": "warehouse",
+      "caption": "A child. A candle. Almost gone.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "thinking",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "look",
+          "scale": 1.0,
+          "x": 260,
+          "y": 1500
+        },
+        {
+          "characterId": "child",
+          "expression": "afraid",
+          "facing": "left",
+          "motion": "reaction-cower",
+          "pose": "crouch",
+          "scale": 1.0,
+          "x": 630,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 90,
+      "id": "s3-child-found",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.72,
+          "x": 190,
+          "y": 1500
+        },
+        {
+          "layer": "back",
+          "opacity": 0.6,
+          "propId": "door",
+          "scale": 0.9,
+          "x": 860,
+          "y": 1498
+        },
+        {
+          "layer": "front",
+          "opacity": 0.8,
+          "propId": "lantern",
+          "scale": 0.31,
+          "x": 675,
+          "y": 1485
+        }
+      ],
+      "subtitle": "THE LAST LIGHT · SCENE III",
+      "template": "establishing",
+      "title": "THE CHILD"
+    },
+    {
+      "accent": "#c49a61",
+      "backdrop": "warehouse",
+      "caption": "She shields the tiny flame with her hands.",
+      "characters": [
+        {
+          "characterId": "child",
+          "expression": "afraid",
+          "facing": "right",
+          "motion": "reaction-cower",
+          "pose": "crouch",
+          "scale": 0.95,
+          "x": 560,
+          "y": 1500
+        },
+        {
+          "characterId": "man",
+          "expression": "sad",
+          "facing": "left",
+          "motion": "idle",
+          "pose": "look",
+          "scale": 0.95,
+          "x": 830,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 75,
+      "focusCharacterId": "child",
+      "id": "s3-protect-candle",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.35,
+          "x": 612,
+          "y": 1480
+        },
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.68,
+          "x": 895,
+          "y": 1500
+        },
+        {
+          "layer": "back",
+          "opacity": 0.65,
+          "propId": "crate",
+          "scale": 0.75,
+          "x": 180,
+          "y": 1508
+        }
+      ],
+      "subtitle": "The Child",
+      "template": "reaction",
+      "title": "Hold On"
+    },
+    {
+      "accent": "#ba8d5c",
+      "backdrop": "warehouse",
+      "caption": "He understands what she is protecting.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "sad",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "crouch",
+          "scale": 1.0,
+          "x": 320,
+          "y": 1500
+        },
+        {
+          "characterId": "child",
+          "expression": "afraid",
+          "facing": "left",
+          "motion": "reaction-cower",
+          "pose": "crouch",
+          "scale": 1.0,
+          "x": 720,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 75,
+      "id": "s3-understanding",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.76,
+          "x": 390,
+          "y": 1500
+        },
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.31,
+          "x": 766,
+          "y": 1482
+        },
+        {
+          "layer": "back",
+          "opacity": 0.6,
+          "propId": "rock",
+          "scale": 0.55,
+          "x": 520,
+          "y": 1510
+        }
+      ],
+      "subtitle": "THE CHILD",
+      "template": "action",
+      "title": "A Small Light"
+    },
+    {
+      "accent": "#ffb347",
+      "backdrop": "warehouse",
+      "caption": "A flame no bigger than a breath.",
+      "characters": [
+        {
+          "characterId": "child",
+          "expression": "afraid",
+          "facing": "right",
+          "motion": "reaction-cower",
+          "opacity": 0.8,
+          "pose": "crouch",
+          "scale": 0.94,
+          "x": 390,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 60,
+      "id": "s3-candle-insert",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 1.45,
+          "x": 560,
+          "y": 1430
+        },
+        {
+          "layer": "back",
+          "opacity": 0.55,
+          "propId": "crate",
+          "scale": 0.8,
+          "x": 850,
+          "y": 1510
+        }
+      ],
+      "subtitle": "Detail",
+      "template": "insert",
+      "title": "The Last Candle"
+    },
+    {
+      "accent": "#b07a4a",
+      "backdrop": "warehouse",
+      "caption": "He looks at the last light he owns.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "thinking",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "look",
+          "scale": 1.05,
+          "x": 470,
+          "y": 1500
+        },
+        {
+          "characterId": "child",
+          "expression": "afraid",
+          "facing": "left",
+          "motion": "reaction-cower",
+          "pose": "crouch",
+          "scale": 0.9,
+          "x": 810,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 80,
+      "focusCharacterId": "man",
+      "id": "s4-man-lantern",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.95,
+          "x": 555,
+          "y": 1500
+        },
+        {
+          "layer": "front",
+          "opacity": 0.65,
+          "propId": "lantern",
+          "scale": 0.27,
+          "x": 850,
+          "y": 1485
+        }
+      ],
+      "subtitle": "THE LAST LIGHT · SCENE IV",
+      "template": "reaction",
+      "title": "THE CHOICE"
+    },
+    {
+      "accent": "#a36b4a",
+      "backdrop": "warehouse",
+      "caption": "He hesitates.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "sad",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "reach",
+          "scale": 1.05,
+          "x": 410,
+          "y": 1500
+        },
+        {
+          "characterId": "child",
+          "expression": "afraid",
+          "facing": "left",
+          "motion": "reaction-cower",
+          "pose": "crouch",
+          "scale": 0.95,
+          "x": 740,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 70,
+      "id": "s4-hesitation",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.9,
+          "x": 492,
+          "y": 1500
+        },
+        {
+          "layer": "front",
+          "opacity": 0.7,
+          "propId": "lantern",
+          "scale": 0.28,
+          "x": 786,
+          "y": 1485
+        },
+        {
+          "layer": "back",
+          "opacity": 0.55,
+          "propId": "door",
+          "scale": 0.85,
+          "x": 170,
+          "y": 1498
+        }
+      ],
+      "subtitle": "The Choice",
+      "template": "action",
+      "title": "A Moment"
+    },
+    {
+      "accent": "#f2b85c",
+      "backdrop": "warehouse",
+      "caption": "He gives the child his lantern.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "determined",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "reach",
+          "scale": 1.05,
+          "x": 350,
+          "y": 1500
+        },
+        {
+          "characterId": "child",
+          "expression": "shock",
+          "facing": "left",
+          "motion": "reaction-shock",
+          "pose": "reach",
+          "scale": 0.95,
+          "x": 680,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 75,
+      "id": "s4-give-lantern",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 1.0,
+          "x": 520,
+          "y": 1500
+        },
+        {
+          "layer": "front",
+          "opacity": 0.5,
+          "propId": "lantern",
+          "scale": 0.26,
+          "x": 720,
+          "y": 1485
+        }
+      ],
+      "subtitle": "THE CHOICE",
+      "template": "reveal",
+      "title": "The Gift"
+    },
+    {
+      "accent": "#d09a56",
+      "backdrop": "warehouse",
+      "caption": "The dark takes his light. He lets it go.",
+      "characters": [
+        {
+          "characterId": "child",
+          "expression": "shock",
+          "facing": "left",
+          "motion": "reaction-shock",
+          "pose": "reach",
+          "scale": 1.0,
+          "x": 560,
+          "y": 1500
+        },
+        {
+          "characterId": "man",
+          "expression": "sad",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "stand",
+          "scale": 1.0,
+          "x": 250,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 75,
+      "focusCharacterId": "child",
+      "id": "s4-receiving",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.95,
+          "x": 635,
+          "y": 1500
+        },
+        {
+          "layer": "front",
+          "opacity": 0.5,
+          "propId": "lantern",
+          "scale": 0.26,
+          "x": 505,
+          "y": 1485
+        }
+      ],
+      "subtitle": "The Choice",
+      "template": "reaction",
+      "title": "For Her"
+    },
+    {
+      "accent": "#f2b85c",
+      "backdrop": "warehouse",
+      "caption": "The child touches her candle to the lantern.",
+      "characters": [
+        {
+          "characterId": "child",
+          "expression": "determined",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "reach",
+          "scale": 1.0,
+          "x": 500,
+          "y": 1500
+        },
+        {
+          "characterId": "man",
+          "expression": "sad",
+          "facing": "left",
+          "motion": "idle",
+          "pose": "look",
+          "scale": 1.0,
+          "x": 830,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 80,
+      "id": "s5-ignite-candle",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 1.0,
+          "x": 610,
+          "y": 1500
+        },
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.4,
+          "x": 540,
+          "y": 1465
+        },
+        {
+          "layer": "back",
+          "opacity": 0.65,
+          "propId": "crate",
+          "scale": 0.7,
+          "x": 200,
+          "y": 1508
+        }
+      ],
+      "subtitle": "THE LAST LIGHT · SCENE V",
+      "template": "action",
+      "title": "THE AWAKENING"
+    },
+    {
+      "accent": "#f2b85c",
+      "backdrop": "street",
+      "caption": "One flame becomes two. Then more.",
+      "characters": [
+        {
+          "characterId": "neighbor",
+          "expression": "happy",
+          "facing": "right",
+          "motion": "walk",
+          "pose": "reach",
+          "scale": 1.0,
+          "x": 280,
+          "y": 1500
+        },
+        {
+          "characterId": "child",
+          "expression": "happy",
+          "facing": "left",
+          "motion": "idle",
+          "pose": "reach",
+          "scale": 0.86,
+          "x": 500,
+          "y": 1500
+        },
+        {
+          "characterId": "neighbor2",
+          "expression": "happy",
+          "facing": "left",
+          "motion": "idle",
+          "pose": "stand",
+          "scale": 1.0,
+          "x": 720,
+          "y": 1500
+        },
+        {
+          "characterId": "man",
+          "expression": "thinking",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "look",
+          "scale": 0.95,
+          "x": 900,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 75,
+      "id": "s5-share-flame",
+      "props": [
+        {
+          "layer": "back",
+          "opacity": 0.55,
+          "propId": "door",
+          "scale": 0.85,
+          "x": 130,
+          "y": 1498
+        },
+        {
+          "layer": "front",
+          "opacity": 0.9,
+          "propId": "lantern",
+          "scale": 0.46,
+          "x": 350,
+          "y": 1495
+        },
+        {
+          "layer": "front",
+          "opacity": 0.95,
+          "propId": "lantern",
+          "scale": 0.35,
+          "x": 560,
+          "y": 1485
+        },
+        {
+          "layer": "front",
+          "opacity": 0.9,
+          "propId": "lantern",
+          "scale": 0.45,
+          "x": 790,
+          "y": 1495
+        }
+      ],
+      "subtitle": "The Awakening",
+      "template": "establishing",
+      "title": "The Flame Spreads"
+    },
+    {
+      "accent": "#ffd27a",
+      "backdrop": "street",
+      "caption": "Windows wake. The street remembers color.",
+      "characters": [
+        {
+          "characterId": "neighbor3",
+          "expression": "happy",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "point",
+          "scale": 1.0,
+          "x": 230,
+          "y": 1500
+        },
+        {
+          "characterId": "neighbor2",
+          "expression": "happy",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "stand",
+          "scale": 0.98,
+          "x": 470,
+          "y": 1500
+        },
+        {
+          "characterId": "neighbor",
+          "expression": "happy",
+          "facing": "left",
+          "motion": "walk",
+          "pose": "reach",
+          "scale": 0.98,
+          "x": 760,
+          "y": 1500
+        },
+        {
+          "characterId": "child",
+          "expression": "happy",
+          "facing": "left",
+          "motion": "idle",
+          "pose": "stand",
+          "scale": 0.82,
+          "x": 570,
+          "y": 1500
+        },
+        {
+          "characterId": "man",
+          "expression": "sad",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "stand",
+          "scale": 0.92,
+          "x": 920,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 75,
+      "id": "s5-city-lights",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 0.88,
+          "propId": "lantern",
+          "scale": 0.43,
+          "x": 310,
+          "y": 1495
+        },
+        {
+          "layer": "front",
+          "opacity": 0.9,
+          "propId": "lantern",
+          "scale": 0.4,
+          "x": 660,
+          "y": 1490
+        },
+        {
+          "layer": "front",
+          "opacity": 0.95,
+          "propId": "lantern",
+          "scale": 0.5,
+          "x": 850,
+          "y": 1498
+        },
+        {
+          "label": "LIGHT",
+          "layer": "back",
+          "propId": "sign",
+          "scale": 0.72,
+          "x": 140,
+          "y": 1500
+        }
+      ],
+      "subtitle": "The Awakening",
+      "template": "action",
+      "title": "City of Small Lights"
+    },
+    {
+      "accent": "#ffd27a",
+      "backdrop": "street",
+      "caption": "Cold blue gives way to gold.",
+      "characters": [
+        {
+          "characterId": "neighbor",
+          "expression": "happy",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "reach",
+          "scale": 0.92,
+          "x": 240,
+          "y": 1500
+        },
+        {
+          "characterId": "neighbor2",
+          "expression": "happy",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "stand",
+          "scale": 0.9,
+          "x": 430,
+          "y": 1500
+        },
+        {
+          "characterId": "neighbor3",
+          "expression": "happy",
+          "facing": "left",
+          "motion": "idle",
+          "pose": "reach",
+          "scale": 0.92,
+          "x": 760,
+          "y": 1500
+        },
+        {
+          "characterId": "child",
+          "expression": "happy",
+          "facing": "left",
+          "motion": "idle",
+          "pose": "stand",
+          "scale": 0.8,
+          "x": 600,
+          "y": 1500
+        },
+        {
+          "characterId": "man",
+          "expression": "thinking",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "stand",
+          "scale": 0.88,
+          "x": 900,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 70,
+      "id": "s5-awakening-wide",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 0.92,
+          "propId": "lantern",
+          "scale": 0.44,
+          "x": 310,
+          "y": 1495
+        },
+        {
+          "layer": "front",
+          "opacity": 0.9,
+          "propId": "lantern",
+          "scale": 0.38,
+          "x": 540,
+          "y": 1490
+        },
+        {
+          "layer": "front",
+          "opacity": 0.92,
+          "propId": "lantern",
+          "scale": 0.44,
+          "x": 685,
+          "y": 1495
+        },
+        {
+          "layer": "front",
+          "opacity": 0.88,
+          "propId": "lantern",
+          "scale": 0.4,
+          "x": 840,
+          "y": 1498
+        }
+      ],
+      "subtitle": "THE AWAKENING",
+      "template": "reveal",
+      "title": "The Awakening"
+    },
+    {
+      "accent": "#e8b563",
+      "backdrop": "street",
+      "caption": "He stands alone in the light he gave away.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "thinking",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "look",
+          "scale": 1.04,
+          "x": 560,
+          "y": 1500
+        },
+        {
+          "characterId": "neighbor",
+          "expression": "happy",
+          "facing": "right",
+          "motion": "idle",
+          "opacity": 0.7,
+          "pose": "stand",
+          "scale": 0.68,
+          "x": 220,
+          "y": 1500
+        },
+        {
+          "characterId": "neighbor2",
+          "expression": "happy",
+          "facing": "left",
+          "motion": "idle",
+          "opacity": 0.7,
+          "pose": "stand",
+          "scale": 0.68,
+          "x": 820,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 75,
+      "id": "s6-man-watches",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 0.75,
+          "propId": "lantern",
+          "scale": 0.34,
+          "x": 260,
+          "y": 1495
+        },
+        {
+          "layer": "front",
+          "opacity": 0.75,
+          "propId": "lantern",
+          "scale": 0.34,
+          "x": 860,
+          "y": 1495
+        },
+        {
+          "label": "HOPE",
+          "layer": "back",
+          "propId": "sign",
+          "scale": 0.62,
+          "x": 120,
+          "y": 1500
+        }
+      ],
+      "subtitle": "THE LAST LIGHT · SCENE VI",
+      "template": "establishing",
+      "title": "THE LAST LIGHT"
+    },
+    {
+      "accent": "#ffd27a",
+      "backdrop": "street",
+      "caption": "The child returns — carrying a small light.",
+      "characters": [
+        {
+          "characterId": "child",
+          "expression": "happy",
+          "facing": "left",
+          "motion": "idle",
+          "pose": "reach",
+          "scale": 1.0,
+          "x": 570,
+          "y": 1500
+        },
+        {
+          "characterId": "man",
+          "expression": "shock",
+          "facing": "right",
+          "motion": "reaction-shock",
+          "pose": "look",
+          "scale": 1.0,
+          "x": 250,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 65,
+      "focusCharacterId": "child",
+      "id": "s6-child-returns",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 0.95,
+          "propId": "lantern",
+          "scale": 0.26,
+          "x": 640,
+          "y": 1490
+        },
+        {
+          "layer": "back",
+          "opacity": 0.55,
+          "propId": "door",
+          "scale": 0.8,
+          "x": 850,
+          "y": 1498
+        }
+      ],
+      "subtitle": "The Last Light",
+      "template": "reaction",
+      "title": "A Light for Him"
+    },
+    {
+      "accent": "#ffd27a",
+      "backdrop": "street",
+      "caption": "She shares it with him.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "happy",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "reach",
+          "scale": 1.02,
+          "x": 370,
+          "y": 1500
+        },
+        {
+          "characterId": "child",
+          "expression": "happy",
+          "facing": "left",
+          "motion": "idle",
+          "pose": "reach",
+          "scale": 0.9,
+          "x": 650,
+          "y": 1500
+        },
+        {
+          "characterId": "neighbor",
+          "expression": "happy",
+          "facing": "right",
+          "motion": "idle",
+          "opacity": 0.8,
+          "pose": "stand",
+          "scale": 0.75,
+          "x": 150,
+          "y": 1500
+        },
+        {
+          "characterId": "neighbor2",
+          "expression": "happy",
+          "facing": "left",
+          "motion": "idle",
+          "opacity": 0.8,
+          "pose": "stand",
+          "scale": 0.75,
+          "x": 890,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 70,
+      "id": "s6-shared-light",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.5,
+          "x": 520,
+          "y": 1490
+        },
+        {
+          "layer": "front",
+          "opacity": 0.85,
+          "propId": "lantern",
+          "scale": 0.35,
+          "x": 230,
+          "y": 1498
+        },
+        {
+          "layer": "front",
+          "opacity": 0.85,
+          "propId": "lantern",
+          "scale": 0.35,
+          "x": 810,
+          "y": 1498
+        }
+      ],
+      "subtitle": "The Last Light",
+      "template": "establishing",
+      "title": "Neither Alone"
+    },
+    {
+      "accent": "#ffe0a0",
+      "backdrop": "street",
+      "caption": "SOMETIMES, GIVING YOUR LIGHT IS HOW YOU LIGHT THE WORLD.",
+      "characters": [
+        {
+          "characterId": "man",
+          "expression": "happy",
+          "facing": "right",
+          "motion": "idle",
+          "pose": "stand",
+          "scale": 0.95,
+          "x": 400,
+          "y": 1500
+        },
+        {
+          "characterId": "child",
+          "expression": "happy",
+          "facing": "left",
+          "motion": "idle",
+          "pose": "stand",
+          "scale": 0.86,
+          "x": 600,
+          "y": 1500
+        },
+        {
+          "characterId": "neighbor",
+          "expression": "happy",
+          "facing": "right",
+          "motion": "idle",
+          "opacity": 0.85,
+          "pose": "stand",
+          "scale": 0.72,
+          "x": 170,
+          "y": 1500
+        },
+        {
+          "characterId": "neighbor2",
+          "expression": "happy",
+          "facing": "left",
+          "motion": "idle",
+          "opacity": 0.85,
+          "pose": "stand",
+          "scale": 0.72,
+          "x": 870,
+          "y": 1500
+        },
+        {
+          "characterId": "neighbor3",
+          "expression": "happy",
+          "facing": "left",
+          "motion": "idle",
+          "opacity": 0.72,
+          "pose": "stand",
+          "scale": 0.66,
+          "x": 760,
+          "y": 1500
+        }
+      ],
+      "durationInFrames": 90,
+      "id": "s6-final-message",
+      "props": [
+        {
+          "layer": "front",
+          "opacity": 1.0,
+          "propId": "lantern",
+          "scale": 0.52,
+          "x": 520,
+          "y": 1490
+        },
+        {
+          "layer": "front",
+          "opacity": 0.8,
+          "propId": "lantern",
+          "scale": 0.32,
+          "x": 110,
+          "y": 1498
+        },
+        {
+          "layer": "front",
+          "opacity": 0.85,
+          "propId": "lantern",
+          "scale": 0.34,
+          "x": 280,
+          "y": 1498
+        },
+        {
+          "layer": "front",
+          "opacity": 0.85,
+          "propId": "lantern",
+          "scale": 0.34,
+          "x": 710,
+          "y": 1498
+        },
+        {
+          "layer": "front",
+          "opacity": 0.8,
+          "propId": "lantern",
+          "scale": 0.32,
+          "x": 940,
+          "y": 1498
+        }
+      ],
+      "subtitle": "THE LAST LIGHT",
+      "template": "reveal",
+      "title": "THE LAST LIGHT"
+    }
+  ],
+  "subtitle": "A Stickman Studio production",
+  "title": "THE LAST LIGHT",
+  "width": 1080
+}

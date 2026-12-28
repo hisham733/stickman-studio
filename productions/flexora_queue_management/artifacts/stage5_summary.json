@@ -1,0 +1,160 @@
+{
+  "elapsed_seconds": 107.711,
+  "status": "passed",
+  "cache_hit": false,
+  "wav_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/audio_cache/masters/entries/10/107b2ffbe7640ec7d53642414f0d06d4592cc1e845997a8bc6a21cbde6fd321b/master.wav",
+  "aac_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/audio_cache/masters/entries/10/107b2ffbe7640ec7d53642414f0d06d4592cc1e845997a8bc6a21cbde6fd321b/delivery.m4a",
+  "handoff_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/audio_master/audio-handoff.json",
+  "wav_validation_status": "passed",
+  "aac_validation_status": "passed",
+  "wav_issues": 0,
+  "aac_issues": 0,
+  "wav_metrics": {
+    "codec": "pcm_s16le",
+    "container": "wav",
+    "sample_rate": 48000,
+    "channels": 2,
+    "channel_layout": null,
+    "duration_seconds": 142.0,
+    "start_time_seconds": null,
+    "bit_rate": 1536000,
+    "integrated_lufs": -16.0,
+    "loudness_range_lu": 1.6,
+    "true_peak_dbtp": -1.5,
+    "peak_dbfs": -1.4990032741261357,
+    "clipping_sample_count": 0,
+    "silence_intervals": [],
+    "silence_total_seconds": 0,
+    "silence_ratio": 0.0,
+    "analysis_passes": 2
+  },
+  "aac_metrics": {
+    "codec": "aac",
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "sample_rate": 48000,
+    "channels": 2,
+    "channel_layout": "stereo",
+    "duration_seconds": 142.0,
+    "start_time_seconds": 0.0,
+    "bit_rate": 170598,
+    "integrated_lufs": -16.0,
+    "loudness_range_lu": 1.6,
+    "true_peak_dbtp": -1.5,
+    "peak_dbfs": -1.4929059252273855,
+    "clipping_sample_count": 0,
+    "silence_intervals": [],
+    "silence_total_seconds": 0,
+    "silence_ratio": 0.0,
+    "analysis_passes": 2
+  },
+  "timing": {
+    "validation": {
+      "measured": true,
+      "seconds": 6.653369,
+      "stages": [
+        {
+          "stage": "probe",
+          "status": "ok",
+          "elapsed_seconds": 0.289309,
+          "metadata": {}
+        },
+        {
+          "stage": "analysis",
+          "status": "ok",
+          "elapsed_seconds": 6.361922,
+          "metadata": {}
+        },
+        {
+          "stage": "rules",
+          "status": "ok",
+          "elapsed_seconds": 0.002138,
+          "metadata": {}
+        }
+      ],
+      "source": null,
+      "note": null
+    },
+    "master_generation": {
+      "measured": true,
+      "seconds": 66.343018,
+      "stages": [
+        {
+          "stage": "normalize_wav",
+          "status": "ok",
+          "elapsed_seconds": 41.725456,
+          "metadata": {}
+        },
+        {
+          "stage": "encode_aac",
+          "status": "ok",
+          "elapsed_seconds": 24.617562,
+          "metadata": {}
+        }
+      ],
+      "source": "stage5_master",
+      "note": null
+    },
+    "mixing": {
+      "measured": true,
+      "seconds": 27.695381,
+      "stages": [
+        {
+          "stage": "mix_cues",
+          "status": "ok",
+          "elapsed_seconds": 27.695381,
+          "metadata": {}
+        }
+      ],
+      "source": "stage5_mix",
+      "note": null
+    },
+    "post_encode_validation": {
+      "measured": true,
+      "seconds": 7.019594,
+      "stages": [
+        {
+          "stage": "probe",
+          "status": "ok",
+          "elapsed_seconds": 0.181781,
+          "metadata": {}
+        },
+        {
+          "stage": "analysis",
+          "status": "ok",
+          "elapsed_seconds": 6.83483,
+          "metadata": {}
+        },
+        {
+          "stage": "rules",
+          "status": "ok",
+          "elapsed_seconds": 0.002983,
+          "metadata": {}
+        }
+      ],
+      "source": null,
+      "note": null
+    },
+    "remux": {
+      "measured": false,
+      "seconds": null,
+      "stages": [],
+      "source": "not_measured",
+      "note": "not performed"
+    },
+    "video_integrity": {
+      "measured": false,
+      "seconds": null,
+      "stages": [],
+      "source": "not_measured",
+      "note": "not performed"
+    },
+    "video_render": {
+      "measured": false,
+      "seconds": null,
+      "stages": [],
+      "source": null,
+      "note": "owned by previous-stage renderer; never invoked/measured by Stage 5"
+    }
+  },
+  "report_json_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/artifacts/audio-master-report.json"
+}

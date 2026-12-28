@@ -1,0 +1,381 @@
+{
+  "schema_version": "1.0",
+  "production_id": "flexora-queue-management",
+  "title": "FLEXORA",
+  "subtitle": "Queue Management System",
+  "duration_seconds": 142.0,
+  "resolution": "1920x1080",
+  "aspect_ratio": "16:9",
+  "fps": 30,
+  "total_frames": 4260,
+  "scenes": [
+    {
+      "scene": 1,
+      "id": "s1-different-businesses",
+      "name": "Different Businesses",
+      "headline": "Different businesses. Different operations.",
+      "start_seconds": 0.0,
+      "end_seconds": 12.0,
+      "shots": [
+        1
+      ]
+    },
+    {
+      "scene": 2,
+      "id": "s2-queue-problem",
+      "name": "The Queue Problem",
+      "headline": "Your operations shouldn't be limited by your queue system.",
+      "start_seconds": 12.0,
+      "end_seconds": 22.0,
+      "shots": [
+        2
+      ]
+    },
+    {
+      "scene": 3,
+      "id": "s3-flexora-reveal",
+      "name": "Introducing Flexora",
+      "headline": "Flexora Queue Management System",
+      "start_seconds": 22.0,
+      "end_seconds": 34.0,
+      "shots": [
+        3
+      ]
+    },
+    {
+      "scene": 4,
+      "id": "s4-any-business-workflows",
+      "name": "Any Business, Your Workflows",
+      "headline": "Any business. Your own Workflows. One system.",
+      "start_seconds": 34.0,
+      "end_seconds": 64.0,
+      "shots": [
+        4
+      ]
+    },
+    {
+      "scene": 5,
+      "id": "s5-one-branch-multiple-workflows",
+      "name": "One Branch, Many Workflows",
+      "headline": "One Branch. Multiple Workflows. Independent Queues.",
+      "start_seconds": 64.0,
+      "end_seconds": 78.0,
+      "shots": [
+        5
+      ]
+    },
+    {
+      "scene": 6,
+      "id": "s6-duplicate-customize",
+      "name": "Duplicate. Customize. Operate.",
+      "headline": "Duplicate. Customize. Operate independently.",
+      "start_seconds": 78.0,
+      "end_seconds": 89.0,
+      "shots": [
+        6
+      ]
+    },
+    {
+      "scene": 7,
+      "id": "s7-scan-join-track",
+      "name": "Scan. Join. Track.",
+      "headline": "Scan. Join. Track your position.",
+      "start_seconds": 89.0,
+      "end_seconds": 104.0,
+      "shots": [
+        7
+      ]
+    },
+    {
+      "scene": 8,
+      "id": "s8-staff-control",
+      "name": "Visibility and Control",
+      "headline": "Complete Queue visibility and control.",
+      "start_seconds": 104.0,
+      "end_seconds": 117.0,
+      "shots": [
+        8
+      ]
+    },
+    {
+      "scene": 9,
+      "id": "s9-one-customer-journey",
+      "name": "One Customer Journey",
+      "headline": "One customer journey. Multiple Queues.",
+      "start_seconds": 117.0,
+      "end_seconds": 128.0,
+      "shots": [
+        9
+      ]
+    },
+    {
+      "scene": 10,
+      "id": "s10-brand",
+      "name": "Flexora Brand",
+      "headline": "Your workflows. Your queues. Your way.",
+      "start_seconds": 128.0,
+      "end_seconds": 142.0,
+      "shots": [
+        10
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "shot_number": 1,
+      "scene": 1,
+      "id": "s1-different-businesses",
+      "name": "Different Businesses",
+      "template": "insert",
+      "headline": "Different businesses. Different operations.",
+      "start_frame": 0,
+      "end_frame": 359,
+      "duration_frames": 360,
+      "start_seconds": 0.0,
+      "end_seconds": 12.0,
+      "duration_seconds": 12.0
+    },
+    {
+      "shot_number": 2,
+      "scene": 2,
+      "id": "s2-queue-problem",
+      "name": "The Queue Problem",
+      "template": "insert",
+      "headline": "Your operations shouldn't be limited by your queue system.",
+      "start_frame": 360,
+      "end_frame": 659,
+      "duration_frames": 300,
+      "start_seconds": 12.0,
+      "end_seconds": 22.0,
+      "duration_seconds": 10.0
+    },
+    {
+      "shot_number": 3,
+      "scene": 3,
+      "id": "s3-flexora-reveal",
+      "name": "Introducing Flexora",
+      "template": "insert",
+      "headline": "Flexora Queue Management System",
+      "start_frame": 660,
+      "end_frame": 1019,
+      "duration_frames": 360,
+      "start_seconds": 22.0,
+      "end_seconds": 34.0,
+      "duration_seconds": 12.0
+    },
+    {
+      "shot_number": 4,
+      "scene": 4,
+      "id": "s4-any-business-workflows",
+      "name": "Any Business, Your Workflows",
+      "template": "insert",
+      "headline": "Any business. Your own Workflows. One system.",
+      "start_frame": 1020,
+      "end_frame": 1919,
+      "duration_frames": 900,
+      "start_seconds": 34.0,
+      "end_seconds": 64.0,
+      "duration_seconds": 30.0
+    },
+    {
+      "shot_number": 5,
+      "scene": 5,
+      "id": "s5-one-branch-multiple-workflows",
+      "name": "One Branch, Many Workflows",
+      "template": "insert",
+      "headline": "One Branch. Multiple Workflows. Independent Queues.",
+      "start_frame": 1920,
+      "end_frame": 2339,
+      "duration_frames": 420,
+      "start_seconds": 64.0,
+      "end_seconds": 78.0,
+      "duration_seconds": 14.0
+    },
+    {
+      "shot_number": 6,
+      "scene": 6,
+      "id": "s6-duplicate-customize",
+      "name": "Duplicate. Customize. Operate.",
+      "template": "insert",
+      "headline": "Duplicate. Customize. Operate independently.",
+      "start_frame": 2340,
+      "end_frame": 2669,
+      "duration_frames": 330,
+      "start_seconds": 78.0,
+      "end_seconds": 89.0,
+      "duration_seconds": 11.0
+    },
+    {
+      "shot_number": 7,
+      "scene": 7,
+      "id": "s7-scan-join-track",
+      "name": "Scan. Join. Track.",
+      "template": "insert",
+      "headline": "Scan. Join. Track your position.",
+      "start_frame": 2670,
+      "end_frame": 3119,
+      "duration_frames": 450,
+      "start_seconds": 89.0,
+      "end_seconds": 104.0,
+      "duration_seconds": 15.0
+    },
+    {
+      "shot_number": 8,
+      "scene": 8,
+      "id": "s8-staff-control",
+      "name": "Visibility and Control",
+      "template": "insert",
+      "headline": "Complete Queue visibility and control.",
+      "start_frame": 3120,
+      "end_frame": 3509,
+      "duration_frames": 390,
+      "start_seconds": 104.0,
+      "end_seconds": 117.0,
+      "duration_seconds": 13.0
+    },
+    {
+      "shot_number": 9,
+      "scene": 9,
+      "id": "s9-one-customer-journey",
+      "name": "One Customer Journey",
+      "template": "insert",
+      "headline": "One customer journey. Multiple Queues.",
+      "start_frame": 3510,
+      "end_frame": 3839,
+      "duration_frames": 330,
+      "start_seconds": 117.0,
+      "end_seconds": 128.0,
+      "duration_seconds": 11.0
+    },
+    {
+      "shot_number": 10,
+      "scene": 10,
+      "id": "s10-brand",
+      "name": "Flexora Brand",
+      "template": "insert",
+      "headline": "Your workflows. Your queues. Your way.",
+      "start_frame": 3840,
+      "end_frame": 4259,
+      "duration_frames": 420,
+      "start_seconds": 128.0,
+      "end_seconds": 142.0,
+      "duration_seconds": 14.0
+    }
+  ],
+  "selected_review_frames": [
+    150,
+    470,
+    640,
+    730,
+    960,
+    1140,
+    1540,
+    1800,
+    2220,
+    2620,
+    2930,
+    3090,
+    3420,
+    3790,
+    3930,
+    4230
+  ],
+  "characters": {
+    "customerA": {
+      "libraryId": "hero",
+      "name": "Aisha (Customer)",
+      "accessory": "scarf",
+      "palette": {
+        "body": "#D9A77E",
+        "skin": "#F2C9A2",
+        "accent": "#19D3C5",
+        "outline": "#06101C"
+      },
+      "headShape": "round",
+      "scale": 1.0,
+      "defaultPose": "stand",
+      "defaultExpression": "happy",
+      "defaultMotion": "idle"
+    },
+    "customerB": {
+      "libraryId": "partner",
+      "name": "Daniel (Customer)",
+      "accessory": "cap",
+      "palette": {
+        "body": "#C99872",
+        "skin": "#E3B48C",
+        "accent": "#5AA9FF",
+        "outline": "#06101C"
+      },
+      "headShape": "round",
+      "scale": 1.0,
+      "defaultPose": "stand",
+      "defaultExpression": "neutral",
+      "defaultMotion": "idle"
+    },
+    "customerC": {
+      "libraryId": "wanderer",
+      "name": "Mira (Customer)",
+      "accessory": "none",
+      "palette": {
+        "body": "#D2A27B",
+        "skin": "#EDC09A",
+        "accent": "#C084FC",
+        "outline": "#06101C"
+      },
+      "headShape": "square",
+      "scale": 1.0,
+      "defaultPose": "stand",
+      "defaultExpression": "neutral",
+      "defaultMotion": "idle"
+    },
+    "staffA": {
+      "libraryId": "worker",
+      "name": "Sam (Team)",
+      "accessory": "cap",
+      "palette": {
+        "body": "#D3A37C",
+        "skin": "#EEC29C",
+        "accent": "#12B8AD",
+        "outline": "#06101C"
+      },
+      "headShape": "round",
+      "scale": 1.0,
+      "defaultPose": "stand",
+      "defaultExpression": "happy",
+      "defaultMotion": "idle"
+    },
+    "staffB": {
+      "libraryId": "partner",
+      "name": "Nadia (Team)",
+      "accessory": "scarf",
+      "palette": {
+        "body": "#D6A67F",
+        "skin": "#F0C6A0",
+        "accent": "#19D3C5",
+        "outline": "#06101C"
+      },
+      "headShape": "round",
+      "scale": 1.0,
+      "defaultPose": "stand",
+      "defaultExpression": "happy",
+      "defaultMotion": "idle"
+    },
+    "staffC": {
+      "libraryId": "rival",
+      "name": "Ravi (Team)",
+      "accessory": "none",
+      "palette": {
+        "body": "#CFA079",
+        "skin": "#E9BC96",
+        "accent": "#0E9F97",
+        "outline": "#06101C"
+      },
+      "headShape": "round",
+      "scale": 1.0,
+      "defaultPose": "stand",
+      "defaultExpression": "happy",
+      "defaultMotion": "idle"
+    }
+  }
+}

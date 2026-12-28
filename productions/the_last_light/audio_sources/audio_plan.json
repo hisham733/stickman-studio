@@ -1,0 +1,476 @@
+{
+  "schema_version": "1.0",
+  "timeline": {
+    "duration_seconds": 60.0,
+    "fps": 30.0,
+    "frame_count": 1800
+  },
+  "cues": [
+    {
+      "cue_id": "music-score",
+      "kind": "music",
+      "path": "music.wav",
+      "start_seconds": 0.0,
+      "duration_seconds": 60.0,
+      "gain_db": 0.0,
+      "loop": false
+    },
+    {
+      "cue_id": "rain-bed",
+      "kind": "sfx",
+      "path": "rain.wav",
+      "start_seconds": 0.0,
+      "duration_seconds": 28.0,
+      "gain_db": -10.0,
+      "loop": false
+    },
+    {
+      "cue_id": "wind-bed",
+      "kind": "sfx",
+      "path": "wind.wav",
+      "start_seconds": 0.0,
+      "duration_seconds": 60.0,
+      "gain_db": -8.0,
+      "loop": false
+    },
+    {
+      "cue_id": "lantern-move-00",
+      "kind": "sfx",
+      "path": "lantern_swing.wav",
+      "start_seconds": 0.4,
+      "duration_seconds": 1.4,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-00",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 1.1,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-01",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 2.7,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-02",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 4.3,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-03",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 5.9,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-04",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 7.5,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "lantern-move-01",
+      "kind": "sfx",
+      "path": "lantern_swing.wav",
+      "start_seconds": 8.2,
+      "duration_seconds": 1.4,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-05",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 9.1,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-06",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 12.8,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "lantern-move-02",
+      "kind": "sfx",
+      "path": "lantern_swing.wav",
+      "start_seconds": 14.0,
+      "duration_seconds": 1.4,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-07",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 14.4,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-08",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 16.0,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-09",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 17.6,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "lantern-move-03",
+      "kind": "sfx",
+      "path": "lantern_swing.wav",
+      "start_seconds": 20.0,
+      "duration_seconds": 1.4,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-10",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 21.4,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-11",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 23.0,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-12",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 25.0,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-13",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 27.0,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "soft-impact-00",
+      "kind": "sfx",
+      "path": "soft_impact.wav",
+      "start_seconds": 30.0,
+      "duration_seconds": 1.8,
+      "gain_db": -7.0,
+      "loop": false
+    },
+    {
+      "cue_id": "lantern-move-04",
+      "kind": "sfx",
+      "path": "lantern_swing.wav",
+      "start_seconds": 30.8,
+      "duration_seconds": 1.4,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-14",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 30.9,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-15",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 32.9,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "lantern-move-05",
+      "kind": "sfx",
+      "path": "lantern_swing.wav",
+      "start_seconds": 33.8,
+      "duration_seconds": 1.4,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-16",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 35.2,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "lantern-move-06",
+      "kind": "sfx",
+      "path": "lantern_swing.wav",
+      "start_seconds": 36.0,
+      "duration_seconds": 1.4,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-17",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 37.2,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "soft-impact-01",
+      "kind": "sfx",
+      "path": "soft_impact.wav",
+      "start_seconds": 40.0,
+      "duration_seconds": 1.8,
+      "gain_db": -7.0,
+      "loop": false
+    },
+    {
+      "cue_id": "candle-ignite",
+      "kind": "sfx",
+      "path": "candle_ignite.wav",
+      "start_seconds": 40.5,
+      "duration_seconds": 1.7,
+      "gain_db": -5.0,
+      "loop": false
+    },
+    {
+      "cue_id": "flame-soft",
+      "kind": "sfx",
+      "path": "flame_soft.wav",
+      "start_seconds": 41.0,
+      "duration_seconds": 18.5,
+      "gain_db": -9.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-18",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 41.6,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "city-chime-00",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 42.8,
+      "duration_seconds": 2.8,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-19",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 43.6,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "city-chime-01",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 44.8,
+      "duration_seconds": 2.8,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-20",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 45.6,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "city-chime-02",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 46.8,
+      "duration_seconds": 2.8,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-21",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 47.6,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "city-chime-03",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 48.8,
+      "duration_seconds": 2.8,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-22",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 49.2,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "soft-impact-02",
+      "kind": "sfx",
+      "path": "soft_impact.wav",
+      "start_seconds": 50.0,
+      "duration_seconds": 1.8,
+      "gain_db": -7.0,
+      "loop": false
+    },
+    {
+      "cue_id": "city-chime-04",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 51.2,
+      "duration_seconds": 2.8,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-23",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 52.2,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "lantern-move-07",
+      "kind": "sfx",
+      "path": "lantern_swing.wav",
+      "start_seconds": 52.5,
+      "duration_seconds": 1.4,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "city-chime-05",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 53.2,
+      "duration_seconds": 2.8,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-24",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 54.2,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "city-chime-06",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 55.2,
+      "duration_seconds": 2.8,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "footstep-25",
+      "kind": "sfx",
+      "path": "footstep.wav",
+      "start_seconds": 56.2,
+      "duration_seconds": 0.5,
+      "gain_db": -11.0,
+      "loop": false
+    },
+    {
+      "cue_id": "city-chime-07",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 57.2,
+      "duration_seconds": 2.8,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "city-chime-08",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 58.6,
+      "duration_seconds": 1.4,
+      "gain_db": -12.0,
+      "loop": false
+    }
+  ],
+  "allowed_silence_windows": [],
+  "voice_overlap_policy": {
+    "mode": "allow",
+    "max_overlap_seconds": 0.0,
+    "allowed_pairs": []
+  },
+  "scene_voice_overlap_policies": {}
+}

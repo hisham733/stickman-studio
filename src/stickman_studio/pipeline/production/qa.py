@@ -9,6 +9,7 @@ from ...utils.subprocess import ProcessRunner
 from ..audio.models import AudioProfile, AudioToolConfig
 from ..audio.probe import decoded_video_frame_fingerprint, probe_media_file
 from .models import GateIssue, RemuxStageResult
+from .video_integrity import VideoVerificationLedger
 
 
 def timeline_seconds(timeline: dict[str, Any]) -> float:
@@ -24,6 +25,8 @@ def video_only_qa(
     timeline: dict[str, Any],
     tools: AudioToolConfig,
     runner: ProcessRunner | None = None,
+    verification_ledger: VideoVerificationLedger | None = None,
+    verification_source: str = "video_only_qa",
 ) -> dict[str, Any]:
     active = runner or ProcessRunner()
     checks: list[dict[str, Any]] = []
@@ -68,7 +71,15 @@ def video_only_qa(
         and abs(probed.duration_seconds - expected_duration) <= tolerance,
         {"actual": probed.duration_seconds, "expected": expected_duration, "tolerance": tolerance},
     )
-    fp = decoded_video_frame_fingerprint(p, tools=tools, runner=active)
+    if verification_ledger is not None:
+        fp = verification_ledger.verify(
+            p,
+            tools=tools,
+            runner=active,
+            source=verification_source,
+        )
+    else:
+        fp = decoded_video_frame_fingerprint(p, tools=tools, runner=active)
     add(
         "frame_count",
         fp.frame_count == int(timeline["durationInFrames"]),

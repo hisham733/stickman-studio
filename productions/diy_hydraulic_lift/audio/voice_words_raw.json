@@ -1,0 +1,622 @@
+[
+  {
+    "w": "What",
+    "start": 0.0,
+    "end": 0.3
+  },
+  {
+    "w": "if",
+    "start": 0.3,
+    "end": 0.42
+  },
+  {
+    "w": "you",
+    "start": 0.42,
+    "end": 0.62
+  },
+  {
+    "w": "could",
+    "start": 0.62,
+    "end": 0.76
+  },
+  {
+    "w": "build",
+    "start": 0.76,
+    "end": 1.06
+  },
+  {
+    "w": "a",
+    "start": 1.06,
+    "end": 1.22
+  },
+  {
+    "w": "working",
+    "start": 1.22,
+    "end": 1.52
+  },
+  {
+    "w": "lift",
+    "start": 1.52,
+    "end": 1.8
+  },
+  {
+    "w": "using",
+    "start": 1.8,
+    "end": 2.12
+  },
+  {
+    "w": "nothing",
+    "start": 2.12,
+    "end": 2.5
+  },
+  {
+    "w": "but",
+    "start": 2.5,
+    "end": 2.82
+  },
+  {
+    "w": "cardboard,",
+    "start": 2.82,
+    "end": 3.14
+  },
+  {
+    "w": "syringes,",
+    "start": 3.76,
+    "end": 4.26
+  },
+  {
+    "w": "and",
+    "start": 4.62,
+    "end": 4.7
+  },
+  {
+    "w": "water?",
+    "start": 4.7,
+    "end": 4.98
+  },
+  {
+    "w": "First,",
+    "start": 5.98,
+    "end": 5.98
+  },
+  {
+    "w": "cut",
+    "start": 6.24,
+    "end": 6.5
+  },
+  {
+    "w": "a",
+    "start": 6.5,
+    "end": 6.66
+  },
+  {
+    "w": "strong",
+    "start": 6.66,
+    "end": 6.98
+  },
+  {
+    "w": "cardboard",
+    "start": 6.98,
+    "end": 7.5
+  },
+  {
+    "w": "base",
+    "start": 7.5,
+    "end": 8.06
+  },
+  {
+    "w": "and",
+    "start": 8.06,
+    "end": 8.42
+  },
+  {
+    "w": "prepare",
+    "start": 8.42,
+    "end": 8.78
+  },
+  {
+    "w": "a",
+    "start": 8.78,
+    "end": 9.24
+  },
+  {
+    "w": "small",
+    "start": 9.24,
+    "end": 9.54
+  },
+  {
+    "w": "platform.",
+    "start": 9.54,
+    "end": 10.12
+  },
+  {
+    "w": "Connect",
+    "start": 11.28,
+    "end": 11.62
+  },
+  {
+    "w": "wooden",
+    "start": 11.62,
+    "end": 11.94
+  },
+  {
+    "w": "strips",
+    "start": 11.94,
+    "end": 12.3
+  },
+  {
+    "w": "into",
+    "start": 12.3,
+    "end": 12.82
+  },
+  {
+    "w": "an",
+    "start": 12.82,
+    "end": 13.1
+  },
+  {
+    "w": "axe",
+    "start": 13.1,
+    "end": 13.36
+  },
+  {
+    "w": "-shaped",
+    "start": 13.36,
+    "end": 13.7
+  },
+  {
+    "w": "mechanism",
+    "start": 13.7,
+    "end": 14.36
+  },
+  {
+    "w": "that",
+    "start": 14.36,
+    "end": 14.76
+  },
+  {
+    "w": "can",
+    "start": 14.76,
+    "end": 14.98
+  },
+  {
+    "w": "open",
+    "start": 14.98,
+    "end": 15.34
+  },
+  {
+    "w": "and",
+    "start": 15.34,
+    "end": 15.68
+  },
+  {
+    "w": "close.",
+    "start": 15.68,
+    "end": 16.04
+  },
+  {
+    "w": "Fill",
+    "start": 17.04,
+    "end": 17.34
+  },
+  {
+    "w": "two",
+    "start": 17.34,
+    "end": 17.54
+  },
+  {
+    "w": "syringes",
+    "start": 17.54,
+    "end": 18.14
+  },
+  {
+    "w": "and",
+    "start": 18.14,
+    "end": 18.36
+  },
+  {
+    "w": "a",
+    "start": 18.36,
+    "end": 18.48
+  },
+  {
+    "w": "transparent",
+    "start": 18.48,
+    "end": 18.84
+  },
+  {
+    "w": "tube",
+    "start": 18.84,
+    "end": 19.4
+  },
+  {
+    "w": "with",
+    "start": 19.4,
+    "end": 19.7
+  },
+  {
+    "w": "water,",
+    "start": 19.7,
+    "end": 20.12
+  },
+  {
+    "w": "removing",
+    "start": 20.36,
+    "end": 20.6
+  },
+  {
+    "w": "all",
+    "start": 20.6,
+    "end": 21.16
+  },
+  {
+    "w": "the",
+    "start": 21.16,
+    "end": 21.38
+  },
+  {
+    "w": "air",
+    "start": 21.38,
+    "end": 21.6
+  },
+  {
+    "w": "bubbles.",
+    "start": 21.6,
+    "end": 21.88
+  },
+  {
+    "w": "Attach",
+    "start": 23.18,
+    "end": 23.52
+  },
+  {
+    "w": "one",
+    "start": 23.52,
+    "end": 23.88
+  },
+  {
+    "w": "syringe",
+    "start": 23.88,
+    "end": 24.36
+  },
+  {
+    "w": "to",
+    "start": 24.36,
+    "end": 24.66
+  },
+  {
+    "w": "the",
+    "start": 24.66,
+    "end": 24.8
+  },
+  {
+    "w": "mechanism",
+    "start": 24.8,
+    "end": 25.18
+  },
+  {
+    "w": "so",
+    "start": 25.18,
+    "end": 25.72
+  },
+  {
+    "w": "its",
+    "start": 25.72,
+    "end": 25.98
+  },
+  {
+    "w": "movement",
+    "start": 25.98,
+    "end": 26.3
+  },
+  {
+    "w": "can",
+    "start": 26.3,
+    "end": 26.76
+  },
+  {
+    "w": "push",
+    "start": 26.76,
+    "end": 27.08
+  },
+  {
+    "w": "the",
+    "start": 27.08,
+    "end": 27.38
+  },
+  {
+    "w": "lift",
+    "start": 27.38,
+    "end": 27.6
+  },
+  {
+    "w": "upward.",
+    "start": 27.6,
+    "end": 27.98
+  },
+  {
+    "w": "At",
+    "start": 27.98,
+    "end": 28.98
+  },
+  {
+    "w": "the",
+    "start": 28.98,
+    "end": 29.42
+  },
+  {
+    "w": "top",
+    "start": 29.42,
+    "end": 29.66
+  },
+  {
+    "w": "platform,",
+    "start": 29.66,
+    "end": 30.06
+  },
+  {
+    "w": "and",
+    "start": 30.68,
+    "end": 30.78
+  },
+  {
+    "w": "your",
+    "start": 30.78,
+    "end": 30.98
+  },
+  {
+    "w": "homemade",
+    "start": 30.98,
+    "end": 31.24
+  },
+  {
+    "w": "hydraulic",
+    "start": 31.24,
+    "end": 31.92
+  },
+  {
+    "w": "lift",
+    "start": 31.92,
+    "end": 32.4
+  },
+  {
+    "w": "is",
+    "start": 32.4,
+    "end": 32.6
+  },
+  {
+    "w": "ready",
+    "start": 32.6,
+    "end": 32.82
+  },
+  {
+    "w": "for",
+    "start": 32.82,
+    "end": 33.04
+  },
+  {
+    "w": "testing.",
+    "start": 33.04,
+    "end": 33.6
+  },
+  {
+    "w": "Press",
+    "start": 34.14,
+    "end": 34.36
+  },
+  {
+    "w": "the",
+    "start": 34.36,
+    "end": 34.6
+  },
+  {
+    "w": "first",
+    "start": 34.6,
+    "end": 34.84
+  },
+  {
+    "w": "syringe,",
+    "start": 34.84,
+    "end": 35.42
+  },
+  {
+    "w": "and",
+    "start": 35.42,
+    "end": 36.02
+  },
+  {
+    "w": "watch",
+    "start": 36.02,
+    "end": 36.22
+  },
+  {
+    "w": "the",
+    "start": 36.22,
+    "end": 36.52
+  },
+  {
+    "w": "water",
+    "start": 36.52,
+    "end": 36.78
+  },
+  {
+    "w": "push",
+    "start": 36.78,
+    "end": 37.18
+  },
+  {
+    "w": "the",
+    "start": 37.18,
+    "end": 37.46
+  },
+  {
+    "w": "second",
+    "start": 37.46,
+    "end": 37.82
+  },
+  {
+    "w": "one,",
+    "start": 37.82,
+    "end": 38.12
+  },
+  {
+    "w": "lifting",
+    "start": 38.42,
+    "end": 38.82
+  },
+  {
+    "w": "the",
+    "start": 38.82,
+    "end": 39.04
+  },
+  {
+    "w": "platform.",
+    "start": 39.04,
+    "end": 39.42
+  },
+  {
+    "w": "This",
+    "start": 40.18,
+    "end": 40.3
+  },
+  {
+    "w": "works",
+    "start": 40.3,
+    "end": 40.6
+  },
+  {
+    "w": "because",
+    "start": 40.6,
+    "end": 40.98
+  },
+  {
+    "w": "of",
+    "start": 40.98,
+    "end": 41.2
+  },
+  {
+    "w": "Pascal's",
+    "start": 41.2,
+    "end": 41.72
+  },
+  {
+    "w": "law.",
+    "start": 41.72,
+    "end": 41.94
+  },
+  {
+    "w": "Pressure",
+    "start": 42.56,
+    "end": 42.56
+  },
+  {
+    "w": "applied",
+    "start": 42.56,
+    "end": 42.86
+  },
+  {
+    "w": "to",
+    "start": 42.86,
+    "end": 43.24
+  },
+  {
+    "w": "a",
+    "start": 43.24,
+    "end": 43.34
+  },
+  {
+    "w": "confined",
+    "start": 43.34,
+    "end": 43.5
+  },
+  {
+    "w": "liquid",
+    "start": 43.5,
+    "end": 44.08
+  },
+  {
+    "w": "is",
+    "start": 44.08,
+    "end": 44.32
+  },
+  {
+    "w": "transmitted",
+    "start": 44.32,
+    "end": 44.86
+  },
+  {
+    "w": "throughout",
+    "start": 44.86,
+    "end": 45.18
+  },
+  {
+    "w": "the",
+    "start": 45.18,
+    "end": 45.36
+  },
+  {
+    "w": "liquid.",
+    "start": 45.36,
+    "end": 45.62
+  },
+  {
+    "w": "And",
+    "start": 46.24,
+    "end": 46.3
+  },
+  {
+    "w": "just",
+    "start": 46.3,
+    "end": 46.56
+  },
+  {
+    "w": "like",
+    "start": 46.56,
+    "end": 46.9
+  },
+  {
+    "w": "that,",
+    "start": 46.9,
+    "end": 47.28
+  },
+  {
+    "w": "you",
+    "start": 47.64,
+    "end": 47.84
+  },
+  {
+    "w": "built",
+    "start": 47.84,
+    "end": 48.04
+  },
+  {
+    "w": "your",
+    "start": 48.04,
+    "end": 48.36
+  },
+  {
+    "w": "very",
+    "start": 48.36,
+    "end": 48.6
+  },
+  {
+    "w": "own",
+    "start": 48.6,
+    "end": 49.08
+  },
+  {
+    "w": "hydraulic",
+    "start": 49.08,
+    "end": 49.54
+  },
+  {
+    "w": "lift.",
+    "start": 49.54,
+    "end": 50.2
+  },
+  {
+    "w": "left.",
+    "start": 50.2,
+    "end": 50.42
+  }
+]

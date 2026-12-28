@@ -8,6 +8,9 @@ from pathlib import Path
 from typing import Any, Literal
 
 from ..audio.models import AudioToolConfig
+from .concurrency import DEFAULT_CONCURRENCY_PROFILE, VALID_CONCURRENCY_PROFILES
+from .graphics import GraphicsSettings
+from .thermal import ThermalSettings
 
 PRODUCTION_SCHEMA_VERSION = "1.0"
 ReviewPolicy = Literal["required_for_selected", "not_required"]
@@ -29,10 +32,48 @@ class RenderSettings:
     crf: int = 20
     preset: str = "medium"
     concurrency: int = 1
+    concurrency_profile: str = DEFAULT_CONCURRENCY_PROFILE
+    concurrency_history_path: Path | None = None
+    concurrency_explicit: bool = False
     timeout_seconds: float = 900.0
+    graphics: GraphicsSettings = field(default_factory=GraphicsSettings)
+    thermal: ThermalSettings = field(default_factory=ThermalSettings)
+    # Stage 7.6.2 execution-only bundle reuse settings (excluded from legacy hash).
+    bundle_cache_enabled: bool = True
+    bundle_cache_dir: Path | None = None
+    serve_url: str | None = None
+    # Stage 7.6.4A execution/cache policy and conservative dependency inputs.
+    # These are excluded from the historical render-settings hash; the versioned
+    # video output contract captures output-affecting dependency configuration.
+    video_cache_enabled: bool = True
+    video_cache_dir: Path | None = None
+    final_mux_cache_enabled: bool = True
+    final_mux_cache_dir: Path | None = None
+    external_composition_sources: tuple[Path, ...] = ()
+    public_dirs: tuple[Path, ...] = ()
+    font_paths: tuple[Path, ...] = ()
+    system_font_dirs: tuple[Path, ...] | None = None
+
+    def __post_init__(self) -> None:
+        if self.concurrency_profile not in VALID_CONCURRENCY_PROFILES:
+            raise ValueError(
+                "concurrency_profile must be one of "
+                f"{VALID_CONCURRENCY_PROFILES}; got {self.concurrency_profile!r}"
+            )
+        if (
+            isinstance(self.concurrency, bool)
+            or not isinstance(self.concurrency, int)
+            or self.concurrency < 1
+        ):
+            raise ValueError("concurrency must be a positive integer")
+        if self.concurrency_explicit and self.concurrency_profile != "manual":
+            raise ValueError(
+                "explicit concurrency conflicts with concurrency_profile "
+                f"{self.concurrency_profile!r}; omit concurrency or use profile 'manual'"
+            )
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "node_binary": self.node_binary,
             "remotion_cli": str(self.remotion_cli) if self.remotion_cli else None,
             "remotion_entry": str(self.remotion_entry) if self.remotion_entry else None,
@@ -45,6 +86,18 @@ class RenderSettings:
             "concurrency": self.concurrency,
             "timeout_seconds": self.timeout_seconds,
         }
+        # Preserve the historical render-settings hash for the default backend so
+        # approved pixel-locked Stage 6 reuse identities stay valid. Non-default
+        # graphics settings are part of the hash and force a new render. Thermal
+        # protection settings do not affect rendered pixels and are never part of
+        # the render identity/hash.
+        if not self.graphics.is_default:
+            payload["graphics"] = self.graphics.to_dict()
+        if self.concurrency_profile != DEFAULT_CONCURRENCY_PROFILE:
+            payload["concurrency_profile"] = self.concurrency_profile
+        if self.serve_url is not None:
+            payload["serve_url"] = self.serve_url
+        return payload
 
 
 @dataclass(frozen=True)
@@ -72,6 +125,8 @@ class ProductionRequest:
     authoring_seconds: float | None = None
     review_seconds: float | None = None
     workflow_total_seconds: float | None = None
+    capability_cache_enabled: bool = True
+    capability_cache_dir: Path | None = None
 
 
 @dataclass(frozen=True)
@@ -93,6 +148,7 @@ class CapabilityReport:
     timeline: dict[str, Any] = field(default_factory=dict)
     missing_capabilities: tuple[str, ...] = ()
     fake: bool = False
+    cache: dict[str, Any] | None = None
 
     @property
     def ok(self) -> bool:
@@ -104,7 +160,7 @@ class CapabilityReport:
         )
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload = {
             "node_version": self.node_version,
             "remotion_version": self.remotion_version,
             "remotion_cli_version": self.remotion_cli_version,
@@ -123,6 +179,9 @@ class CapabilityReport:
             "missing_capabilities": list(self.missing_capabilities),
             "ok": self.ok,
         }
+        if self.cache is not None:
+            payload["cache"] = self.cache
+        return payload
 
 
 @dataclass(frozen=True)
@@ -285,9 +344,13 @@ class VideoRenderResult:
     reused: bool
     decoded_frame_fingerprint: str | None = None
     frame_count: int | None = None
+    graphics: dict[str, Any] | None = None
+    thermal: dict[str, Any] | None = None
+    concurrency: dict[str, Any] | None = None
+    bundle_cache: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "path": self.path,
             "sha256": self.sha256,
             "size_bytes": self.size_bytes,
@@ -297,6 +360,15 @@ class VideoRenderResult:
             "decoded_frame_fingerprint": self.decoded_frame_fingerprint,
             "frame_count": self.frame_count,
         }
+        if self.graphics is not None:
+            payload["graphics"] = self.graphics
+        if self.thermal is not None:
+            payload["thermal"] = self.thermal
+        if self.concurrency is not None:
+            payload["concurrency"] = self.concurrency
+        if self.bundle_cache is not None:
+            payload["bundle_cache"] = self.bundle_cache
+        return payload
 
 
 @dataclass(frozen=True)
@@ -314,9 +386,11 @@ class RemuxStageResult:
     remux_elapsed_seconds: float
     post_validation_seconds: float
     integrity_seconds: float
+    reused: bool = False
+    cache_metrics: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "status": self.status,
             "output_path": self.output_path,
             "command": list(self.command),
@@ -330,7 +404,11 @@ class RemuxStageResult:
             "remux_elapsed_seconds": self.remux_elapsed_seconds,
             "post_validation_seconds": self.post_validation_seconds,
             "integrity_seconds": self.integrity_seconds,
+            "reused": self.reused,
         }
+        if self.cache_metrics is not None:
+            payload["cache_metrics"] = self.cache_metrics
+        return payload
 
 
 @dataclass(frozen=True)
@@ -415,9 +493,14 @@ class ProductionReport:
     report_markdown_path: str | None
     workspace_dir: str
     warnings: tuple[str, ...] = ()
+    thermal: dict[str, Any] | None = None
+    capability_cache: dict[str, Any] | None = None
+    video_cache: dict[str, Any] | None = None
+    remux_cache: dict[str, Any] | None = None
+    verification: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload = {
             "schema_version": PRODUCTION_SCHEMA_VERSION,
             "invocation_id": self.invocation_id,
             "run_id": self.run_id,
@@ -445,4 +528,14 @@ class ProductionReport:
             "report_markdown_path": self.report_markdown_path,
             "workspace_dir": self.workspace_dir,
             "warnings": list(self.warnings),
+            "thermal": self.thermal,
         }
+        if self.capability_cache is not None:
+            payload["capability_cache"] = self.capability_cache
+        if self.video_cache is not None:
+            payload["video_cache"] = self.video_cache
+        if self.remux_cache is not None:
+            payload["remux_cache"] = self.remux_cache
+        if self.verification is not None:
+            payload["verification"] = self.verification
+        return payload

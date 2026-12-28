@@ -4,15 +4,14 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ...utils.files import sha256_file
-from ..review.errors import ReviewError
-from ..review.models import ReviewStatusReport, Stage3RunSnapshot
-from ..review.sheets import review_status
-from ..review.source import load_stage3_run
 from .errors import ProductionError
 from .models import GateIssue, ProductionRequest
+
+if TYPE_CHECKING:
+    from ..review.models import ReviewStatusReport, Stage3RunSnapshot
 
 
 def fingerprint_abs(path: Path) -> tuple[str, int]:
@@ -23,6 +22,12 @@ def fingerprint_abs(path: Path) -> tuple[str, int]:
 
 
 def read_stage3_snapshot(run_dir: Path) -> tuple[Stage3RunSnapshot | None, GateIssue | None]:
+    # Imported lazily: production is imported while stills (and therefore the
+    # review source adapter) may still be initializing. Eager review imports
+    # here create a review -> stills -> production -> review import cycle.
+    from ..review.errors import ReviewError
+    from ..review.source import load_stage3_run
+
     try:
         return load_stage3_run(Path(run_dir), include_incomplete=True), None
     except ReviewError as exc:
@@ -34,6 +39,8 @@ def read_review_status(
     review_root: Path,
     request: ProductionRequest,
 ) -> tuple[ReviewStatusReport | None, GateIssue | None]:
+    from ..review.sheets import review_status
+
     try:
         report = review_status(
             Path(run_dir),

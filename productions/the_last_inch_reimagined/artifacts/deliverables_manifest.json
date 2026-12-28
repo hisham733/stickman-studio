@@ -1,0 +1,98 @@
+{
+  "production": "THE LAST INCH \u2014 THE GOLD WAS RIGHT THERE",
+  "production_id": "the-last-inch-reimagined",
+  "independent_rebuild": true,
+  "status": "completed",
+  "final_mp4": {
+    "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/deliverables/the_last_inch_reimagined.mp4",
+    "sha256": "1d21e95029007e255ccda2760a82b35dbbddb5adfb971ccd6241bf2b1b1d968b",
+    "size_bytes": 7098685
+  },
+  "production_spec": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/production_spec.json",
+  "shot_manifest": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/shot_manifest.json",
+  "studio_production": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/studio_production.json",
+  "selected_review_frames": [
+    45,
+    220,
+    340,
+    520,
+    650,
+    830,
+    960,
+    1140,
+    1320,
+    1480,
+    1610,
+    1780
+  ],
+  "audio": {
+    "handoff": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/audio_master/audio-handoff.json",
+    "audio_master_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/artifacts/audio_master_report.json",
+    "aac_validation_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/artifacts/aac_validation_report.json",
+    "wav_master": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/audio-cache/masters/entries/81/81735d9137005d1ce0c277a4ce5b14b7a322ba6aa9262057186d72320521d6b5/master.wav",
+    "aac_delivery": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/audio-cache/masters/entries/81/81735d9137005d1ce0c277a4ce5b14b7a322ba6aa9262057186d72320521d6b5/delivery.m4a",
+    "source_plan": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/audio_sources/audio_plan.json"
+  },
+  "visual_review": {
+    "contact_sheet_page": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/review/sheet-cache/entries/2e/2ea633d1ec64ad2171aff47e1f81db9ea3b6dcc62b6dbf0b83cbb0cff1879ca6/page-0001.jpg",
+    "contact_sheet_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/review/reports/stage3-run-20261225T134417-8fffdddd/contact-sheet.json",
+    "contact_sheet_markdown": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/review/reports/stage3-run-20261225T134417-8fffdddd/contact-sheet.md",
+    "review_summary": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/artifacts/stage4_review_summary.json",
+    "review_ledger": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/review/review-ledger.json",
+    "review_counts": {
+      "approved": 12,
+      "rejected": 0,
+      "needs_review": 0,
+      "approval_stale": 0,
+      "unavailable": 0,
+      "total": 12
+    }
+  },
+  "stage6_production_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/reports/production-report.json",
+  "stage6_production_report_markdown": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/reports/production-report.md",
+  "final_qa_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/artifacts/final_qa_report.json",
+  "timing_breakdown": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/artifacts/production_timing_breakdown.json",
+  "video_qa": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 1800,
+    "duration_seconds": 60.0,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -2.3,
+    "clipping_samples": 0
+  },
+  "timing": {
+    "phase_seconds": {
+      "preflight_plan": 11.946,
+      "stage3_stills": 78.009,
+      "stage4_contact_sheet": 2.326,
+      "stage4_review_action": 0.02,
+      "stage5_audio_master": 30.139,
+      "stage6_orchestration": 435.993
+    },
+    "stage6_internal_stage_seconds": {
+      "plan": 12.09571,
+      "gate": 0.339767,
+      "policy_resolution": 4.6e-05,
+      "video_reuse_check": 5.1e-05,
+      "video_render": 317.548316,
+      "video_only_qa": 25.5954,
+      "audio_remux": 54.05802,
+      "audio_post_validation": 4.7e-05,
+      "final_qa": 0.427856,
+      "publish": 0.064526,
+      "report": 3.4e-05
+    },
+    "stage6_automated_seconds": 435.837266,
+    "automated_measured_total_seconds": 558.433,
+    "human_authoring_seconds": null,
+    "human_review_seconds": null,
+    "human_review_recorded": false,
+    "note": "Human authoring/review wall time not explicitly captured; no 60-75 minute end-to-end target claim."
+  }
+}

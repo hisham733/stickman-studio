@@ -1,0 +1,304 @@
+{
+  "production": "FLEXORA — Queue Management System",
+  "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/deliverables/flexora_queue_management.mp4",
+  "output_sha256": "0e77527b173141c4cb6f46585acb32471f52c4956eac7135ec25ec7a7be1d083",
+  "output_size_bytes": 20336292,
+  "format": {
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration": "142.000000",
+    "size": "20336292",
+    "bit_rate": "1145706"
+  },
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "duration": "142.000000",
+      "bit_rate": "966270",
+      "nb_frames": "4260"
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "duration": "142.000000",
+      "bit_rate": "170598",
+      "nb_frames": "6658"
+    }
+  ],
+  "independent_loudness": {
+    "integrated_lufs": -16.0,
+    "lra_lu": 1.6,
+    "true_peak_dbtp": -1.5
+  },
+  "silence_intervals_below_-50dB_min_0.5s": [],
+  "video_qa": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 4260,
+    "duration_seconds": 142.0,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -1.5,
+    "lra_lu": 1.6,
+    "clipping_samples": 0
+  },
+  "stage6_final_qa": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "exists",
+        "ok": true,
+        "detail": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/stage6-run/media/final-staged-20261226T064044-0be8bd45.mp4"
+      },
+      {
+        "name": "video_stream",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "audio_stream",
+        "ok": true,
+        "detail": "aac"
+      },
+      {
+        "name": "audio_codec_aac",
+        "ok": true,
+        "detail": "aac"
+      },
+      {
+        "name": "audio_format",
+        "ok": true,
+        "detail": {
+          "actual": [
+            48000,
+            2
+          ],
+          "expected": [
+            48000,
+            2
+          ]
+        }
+      },
+      {
+        "name": "dimensions",
+        "ok": true,
+        "detail": {
+          "actual": [
+            1920,
+            1080
+          ],
+          "expected": [
+            1920,
+            1080
+          ]
+        }
+      },
+      {
+        "name": "fps",
+        "ok": true,
+        "detail": {
+          "actual": 30.0,
+          "expected": 30
+        }
+      },
+      {
+        "name": "duration",
+        "ok": true,
+        "detail": {
+          "actual": 142.0,
+          "expected": 142.0,
+          "tolerance": 0.03333333333333333
+        }
+      },
+      {
+        "name": "remux_passed",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "video_integrity",
+        "ok": true,
+        "detail": {
+          "before": "e40c65eb05dce44085a1a3f81b148f500e61539b99e9b49aa5855e4cb17e3bf4",
+          "after": "e40c65eb05dce44085a1a3f81b148f500e61539b99e9b49aa5855e4cb17e3bf4"
+        }
+      },
+      {
+        "name": "frame_count",
+        "ok": true,
+        "detail": {
+          "actual": 4260,
+          "expected": 4260
+        }
+      },
+      {
+        "name": "stage1_qa",
+        "ok": true,
+        "detail": {
+          "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/stage6-run/media/final-staged-20261226T064044-0be8bd45.mp4",
+          "ok": true,
+          "checks": [
+            {
+              "name": "video_stream",
+              "passed": true,
+              "detail": "width=1920 height=1080"
+            },
+            {
+              "name": "width",
+              "passed": true,
+              "detail": "expected 1920, got 1920"
+            },
+            {
+              "name": "height",
+              "passed": true,
+              "detail": "expected 1080, got 1080"
+            },
+            {
+              "name": "fps",
+              "passed": true,
+              "detail": "expected 30.0, got 30.0"
+            },
+            {
+              "name": "duration",
+              "passed": true,
+              "detail": "duration=142.0"
+            },
+            {
+              "name": "audio_stream",
+              "passed": true,
+              "detail": "audio_codec=aac"
+            }
+          ],
+          "media": {
+            "duration_seconds": 142.0,
+            "width": 1920,
+            "height": 1080,
+            "fps": 30.0,
+            "has_audio": true,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+          }
+        }
+      }
+    ],
+    "issues": [],
+    "media": {
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration_seconds": 142.0,
+      "video": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "duration_seconds": 142.0,
+        "start_time_seconds": 0.0,
+        "frame_rate": 30.0
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 48000,
+        "channels": 2,
+        "channel_layout": "stereo",
+        "duration_seconds": 142.0,
+        "start_time_seconds": 0.0,
+        "bit_rate": 170598
+      }
+    },
+    "stage1_qa": {
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/flexora_queue_management/work/stage6-run/media/final-staged-20261226T064044-0be8bd45.mp4",
+      "ok": true,
+      "checks": [
+        {
+          "name": "video_stream",
+          "passed": true,
+          "detail": "width=1920 height=1080"
+        },
+        {
+          "name": "width",
+          "passed": true,
+          "detail": "expected 1920, got 1920"
+        },
+        {
+          "name": "height",
+          "passed": true,
+          "detail": "expected 1080, got 1080"
+        },
+        {
+          "name": "fps",
+          "passed": true,
+          "detail": "expected 30.0, got 30.0"
+        },
+        {
+          "name": "duration",
+          "passed": true,
+          "detail": "duration=142.0"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "audio_codec=aac"
+        }
+      ],
+      "media": {
+        "duration_seconds": 142.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+      }
+    }
+  },
+  "gates": [
+    {
+      "status": "passed",
+      "issues": 0
+    },
+    {
+      "status": "passed",
+      "issues": 0
+    },
+    {
+      "status": "passed",
+      "issues": 0
+    },
+    {
+      "status": "passed",
+      "issues": 0
+    },
+    {
+      "status": "passed",
+      "issues": 0
+    },
+    {
+      "status": "passed",
+      "issues": 0
+    },
+    {
+      "status": "not_applicable",
+      "issues": 0
+    },
+    {
+      "status": "passed",
+      "issues": 0
+    }
+  ],
+  "issues": []
+}

@@ -307,6 +307,11 @@ def load_stage3_run(
                     source_status=status,
                     source_valid=False,
                     relative_output=job.relative_output,
+                    identity_version=job.identity_version,
+                    identity_mode=job.identity_mode,
+                    still_identity_sha256=job.still_identity_sha256,
+                    shot_identity_sha256=job.shot_identity_sha256,
+                    dependency_identity_sha256=job.dependency_identity_sha256,
                 )
             )
             continue
@@ -324,9 +329,25 @@ def load_stage3_run(
             output_path = Path(raw_output_path).expanduser().resolve()
             relative = output_path.relative_to(source_dir).as_posix()
         except (OSError, ValueError) as exc:
-            raise ReviewSourceError(
-                f"job {job.job_id} output path is outside the Stage 3 run: {raw_output_path}"
-            ) from exc
+            # A copied/moved immutable run keeps absolute paths recorded when it
+            # was created. Accept only an exact suffix match with the planned
+            # relative output and only when the file exists in this run.
+            planned_parts = Path(job.relative_output).parts
+            raw_path = Path(raw_output_path).expanduser()
+            if raw_path.parts[-len(planned_parts) :] == planned_parts:
+                candidate = (source_dir / job.relative_output).resolve()
+                if candidate.is_file():
+                    output_path = candidate
+                    relative = job.relative_output
+                else:
+                    raise ReviewSourceError(
+                        f"job {job.job_id} output path is outside the Stage 3 run: "
+                        f"{raw_output_path}"
+                    ) from exc
+            else:
+                raise ReviewSourceError(
+                    f"job {job.job_id} output path is outside the Stage 3 run: {raw_output_path}"
+                ) from exc
         if relative != job.relative_output:
             raise ReviewSourceError(
                 f"job {job.job_id} output path {relative!r} does not match planned "
@@ -374,6 +395,11 @@ def load_stage3_run(
                 relative_output=relative,
                 cache_key=cache_key,
                 receipt_status=str(receipt.get("status")),
+                identity_version=job.identity_version,
+                identity_mode=job.identity_mode,
+                still_identity_sha256=job.still_identity_sha256,
+                shot_identity_sha256=job.shot_identity_sha256,
+                dependency_identity_sha256=job.dependency_identity_sha256,
             )
         )
 
@@ -396,5 +422,8 @@ def load_stage3_run(
         plan_path=str(plan_path),
         records=tuple(records),
         warnings=tuple(warnings),
+        identity_version=plan.identity_version,
+        identity_mode=plan.identity_mode,
+        dependency_coverage=plan.identity_coverage,
     )
 

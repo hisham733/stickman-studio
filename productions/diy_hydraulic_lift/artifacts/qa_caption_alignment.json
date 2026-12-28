@@ -1,0 +1,81 @@
+{
+  "caption_count": 122,
+  "final_asr_word_count": 123,
+  "matched_captions": 119,
+  "matched_ratio": 0.9754,
+  "caption_asr_mean_abs_offset_s": 0.086,
+  "caption_asr_mean_signed_offset_s": 0.077,
+  "caption_asr_max_abs_offset_s": 0.56,
+  "sample_pairs": [
+    {
+      "word": "What",
+      "asr_start": 0.0,
+      "cue": "what",
+      "cue_start_s": 0.0,
+      "offset_s": 0.0
+    },
+    {
+      "word": "if",
+      "asr_start": 0.28,
+      "cue": "if",
+      "cue_start_s": 0.233,
+      "offset_s": 0.047
+    },
+    {
+      "word": "you",
+      "asr_start": 0.42,
+      "cue": "you",
+      "cue_start_s": 0.333,
+      "offset_s": 0.087
+    },
+    {
+      "word": "could",
+      "asr_start": 0.62,
+      "cue": "could",
+      "cue_start_s": 0.533,
+      "offset_s": 0.087
+    },
+    {
+      "word": "build",
+      "asr_start": 0.76,
+      "cue": "build",
+      "cue_start_s": 0.667,
+      "offset_s": 0.093
+    },
+    {
+      "word": "your",
+      "asr_start": 48.04,
+      "cue": "your",
+      "cue_start_s": 47.967,
+      "offset_s": 0.073
+    },
+    {
+      "word": "very",
+      "asr_start": 48.36,
+      "cue": "very",
+      "cue_start_s": 48.267,
+      "offset_s": 0.093
+    },
+    {
+      "word": "own",
+      "asr_start": 48.6,
+      "cue": "own",
+      "cue_start_s": 48.533,
+      "offset_s": 0.067
+    },
+    {
+      "word": "hydraulic",
+      "asr_start": 49.08,
+      "cue": "hydraulic",
+      "cue_start_s": 49.0,
+      "offset_s": 0.08
+    },
+    {
+      "word": "lift.",
+      "asr_start": 49.54,
+      "cue": "lift",
+      "cue_start_s": 49.467,
+      "offset_s": 0.073
+    }
+  ]
+}

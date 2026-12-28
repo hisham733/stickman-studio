@@ -1,0 +1,109 @@
+{
+  "validation": {
+    "measured": true,
+    "seconds": 6.653369,
+    "stages": [
+      {
+        "stage": "probe",
+        "status": "ok",
+        "elapsed_seconds": 0.289309,
+        "metadata": {}
+      },
+      {
+        "stage": "analysis",
+        "status": "ok",
+        "elapsed_seconds": 6.361922,
+        "metadata": {}
+      },
+      {
+        "stage": "rules",
+        "status": "ok",
+        "elapsed_seconds": 0.002138,
+        "metadata": {}
+      }
+    ],
+    "source": null,
+    "note": null
+  },
+  "master_generation": {
+    "measured": true,
+    "seconds": 66.343018,
+    "stages": [
+      {
+        "stage": "normalize_wav",
+        "status": "ok",
+        "elapsed_seconds": 41.725456,
+        "metadata": {}
+      },
+      {
+        "stage": "encode_aac",
+        "status": "ok",
+        "elapsed_seconds": 24.617562,
+        "metadata": {}
+      }
+    ],
+    "source": "stage5_master",
+    "note": null
+  },
+  "mixing": {
+    "measured": true,
+    "seconds": 27.695381,
+    "stages": [
+      {
+        "stage": "mix_cues",
+        "status": "ok",
+        "elapsed_seconds": 27.695381,
+        "metadata": {}
+      }
+    ],
+    "source": "stage5_mix",
+    "note": null
+  },
+  "post_encode_validation": {
+    "measured": true,
+    "seconds": 7.019594,
+    "stages": [
+      {
+        "stage": "probe",
+        "status": "ok",
+        "elapsed_seconds": 0.181781,
+        "metadata": {}
+      },
+      {
+        "stage": "analysis",
+        "status": "ok",
+        "elapsed_seconds": 6.83483,
+        "metadata": {}
+      },
+      {
+        "stage": "rules",
+        "status": "ok",
+        "elapsed_seconds": 0.002983,
+        "metadata": {}
+      }
+    ],
+    "source": null,
+    "note": null
+  },
+  "remux": {
+    "measured": false,
+    "seconds": null,
+    "stages": [],
+    "source": "not_measured",
+    "note": "not performed"
+  },
+  "video_integrity": {
+    "measured": false,
+    "seconds": null,
+    "stages": [],
+    "source": "not_measured",
+    "note": "not performed"
+  },
+  "video_render": {
+    "measured": false,
+    "seconds": null,
+    "stages": [],
+    "source": null,
+    "note": "owned by previous-stage renderer; never invoked/measured by Stage 5"
+  }
+}

@@ -81,6 +81,9 @@ def _toolchain_tree(tmp_path: Path, *, lock: bool = True, browser: bool = True):
         modules / "@remotion" / "renderer" / "package.json",
         json.dumps({"name": "@remotion/renderer", "version": "4.0.534"}),
     )
+    _write(entry / "src" / "index.ts", "// entry\n")
+    _write(entry / "remotion.config.ts", "// config\n")
+    _write(entry / "public" / "font.woff2", "fake-font")
     if lock:
         _write(external / "package-lock.json", json.dumps({"lockfileVersion": 3}))
     os.symlink(modules, entry / "node_modules")

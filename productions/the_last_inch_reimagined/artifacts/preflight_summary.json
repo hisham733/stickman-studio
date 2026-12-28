@@ -1,0 +1,14 @@
+{
+  "preflight_seconds": 11.946,
+  "project_id": "the-last-inch-reimagined",
+  "timeline": {
+    "durationInFrames": 1800,
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "shotCount": 24
+  },
+  "production_sha256": "c13aa1965942fab9ae2b021635bbc5dc607df8f10f3bd474c879cc7a86586b68",
+  "canonical_sha256": "1b51436d232f7dfb1ad6b0a5b024efcb71a0128084c25abb6a7c7fd78bf6205f",
+  "studio_production": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/studio_production.json"
+}

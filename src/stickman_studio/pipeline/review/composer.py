@@ -180,6 +180,38 @@ def _compose_page(
     )
 
 
+def compose_contact_sheet_page(
+    plan: PagePlan,
+    options: ContactSheetOptions,
+    output_path: Path,
+    *,
+    journal: RunJournal | None = None,
+) -> tuple[PageArtifact, CompositionStats]:
+    ensure_dir(output_path.parent)
+    if journal is None:
+        stats = _compose_page(plan, options, output_path)
+    else:
+        with journal.stage(
+            "compose_contact_sheet_page",
+            metadata={"page_index": plan.page_index, "tile_count": len(plan.records)},
+        ) as span:
+            stats = _compose_page(plan, options, output_path)
+            span.metadata["images_decoded"] = stats.source_images_decoded
+            span.metadata["images_composed"] = stats.source_images_composed
+            span.metadata["placeholder_tiles"] = stats.placeholder_tiles
+    artifact = PageArtifact(
+        page_index=plan.page_index,
+        filename=output_path.name,
+        path=str(output_path.resolve()),
+        width=options.page_width,
+        height=options.page_height,
+        tile_count=len(plan.records),
+        sha256=sha256_file(output_path),
+        size_bytes=output_path.stat().st_size,
+    )
+    return artifact, stats
+
+
 def compose_contact_sheets(
     pages: tuple[PagePlan, ...],
     options: ContactSheetOptions,
@@ -196,32 +228,13 @@ def compose_contact_sheets(
     for plan in pages:
         filename = f"page-{plan.page_index:04d}.{extension}"
         output_path = staging_dir / filename
-        if journal is None:
-            stats = _compose_page(plan, options, output_path)
-        else:
-            with journal.stage(
-                "compose_contact_sheet_page",
-                metadata={"page_index": plan.page_index, "tile_count": len(plan.records)},
-            ) as span:
-                stats = _compose_page(plan, options, output_path)
-                span.metadata["images_decoded"] = stats.source_images_decoded
-                span.metadata["images_composed"] = stats.source_images_composed
-                span.metadata["placeholder_tiles"] = stats.placeholder_tiles
+        artifact, stats = compose_contact_sheet_page(
+            plan, options, output_path, journal=journal
+        )
         total_decoded += stats.source_images_decoded
         total_composed += stats.source_images_composed
         total_placeholders += stats.placeholder_tiles
-        artifacts.append(
-            PageArtifact(
-                page_index=plan.page_index,
-                filename=filename,
-                path=str(output_path.resolve()),
-                width=options.page_width,
-                height=options.page_height,
-                tile_count=len(plan.records),
-                sha256=sha256_file(output_path),
-                size_bytes=output_path.stat().st_size,
-            )
-        )
+        artifacts.append(artifact)
     return tuple(artifacts), CompositionStats(
         source_images_decoded=total_decoded,
         source_images_composed=total_composed,

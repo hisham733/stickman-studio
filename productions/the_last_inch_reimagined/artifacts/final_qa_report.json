@@ -1,0 +1,310 @@
+{
+  "production": "THE LAST INCH \u2014 THE GOLD WAS RIGHT THERE",
+  "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/deliverables/the_last_inch_reimagined.mp4",
+  "output_sha256": "1d21e95029007e255ccda2760a82b35dbbddb5adfb971ccd6241bf2b1b1d968b",
+  "output_size_bytes": 7098685,
+  "format": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_seconds": 60.0,
+    "bit_rate": 946491
+  },
+  "streams": [
+    {
+      "index": 0,
+      "codec_type": "video",
+      "codec_name": "h264",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": "1800",
+      "sample_rate": null,
+      "channels": null,
+      "channel_layout": null,
+      "duration": "60.000000",
+      "bit_rate": "775104"
+    },
+    {
+      "index": 1,
+      "codec_type": "audio",
+      "codec_name": "aac",
+      "width": null,
+      "height": null,
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "nb_frames": "2814",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "duration": "60.000000",
+      "bit_rate": "162541"
+    }
+  ],
+  "stage6_final_qa": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "exists",
+        "ok": true,
+        "detail": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/media/final-staged-20261225T134542-08ba1f94.mp4"
+      },
+      {
+        "name": "video_stream",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "audio_stream",
+        "ok": true,
+        "detail": "aac"
+      },
+      {
+        "name": "audio_codec_aac",
+        "ok": true,
+        "detail": "aac"
+      },
+      {
+        "name": "audio_format",
+        "ok": true,
+        "detail": {
+          "actual": [
+            48000,
+            2
+          ],
+          "expected": [
+            48000,
+            2
+          ]
+        }
+      },
+      {
+        "name": "dimensions",
+        "ok": true,
+        "detail": {
+          "actual": [
+            1080,
+            1920
+          ],
+          "expected": [
+            1080,
+            1920
+          ]
+        }
+      },
+      {
+        "name": "fps",
+        "ok": true,
+        "detail": {
+          "actual": 30.0,
+          "expected": 30
+        }
+      },
+      {
+        "name": "duration",
+        "ok": true,
+        "detail": {
+          "actual": 60.0,
+          "expected": 60.0,
+          "tolerance": 0.03333333333333333
+        }
+      },
+      {
+        "name": "remux_passed",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "video_integrity",
+        "ok": true,
+        "detail": {
+          "before": "77d8449d623f094653fd0cb5e11008d3362a31e826acfbacdecfdc921d123765",
+          "after": "77d8449d623f094653fd0cb5e11008d3362a31e826acfbacdecfdc921d123765"
+        }
+      },
+      {
+        "name": "frame_count",
+        "ok": true,
+        "detail": {
+          "actual": 1800,
+          "expected": 1800
+        }
+      },
+      {
+        "name": "stage1_qa",
+        "ok": true,
+        "detail": {
+          "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/media/final-staged-20261225T134542-08ba1f94.mp4",
+          "ok": true,
+          "checks": [
+            {
+              "name": "video_stream",
+              "passed": true,
+              "detail": "width=1080 height=1920"
+            },
+            {
+              "name": "width",
+              "passed": true,
+              "detail": "expected 1080, got 1080"
+            },
+            {
+              "name": "height",
+              "passed": true,
+              "detail": "expected 1920, got 1920"
+            },
+            {
+              "name": "fps",
+              "passed": true,
+              "detail": "expected 30.0, got 30.0"
+            },
+            {
+              "name": "duration",
+              "passed": true,
+              "detail": "duration=60.0"
+            },
+            {
+              "name": "audio_stream",
+              "passed": true,
+              "detail": "audio_codec=aac"
+            }
+          ],
+          "media": {
+            "duration_seconds": 60.0,
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "has_audio": true,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+          }
+        }
+      }
+    ],
+    "issues": [],
+    "media": {
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration_seconds": 60.0,
+      "video": {
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "duration_seconds": 60.0,
+        "start_time_seconds": 0.0,
+        "frame_rate": 30.0
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 48000,
+        "channels": 2,
+        "channel_layout": "stereo",
+        "duration_seconds": 60.0,
+        "start_time_seconds": 0.0,
+        "bit_rate": 162541
+      }
+    },
+    "stage1_qa": {
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage6-workspace/run/media/final-staged-20261225T134542-08ba1f94.mp4",
+      "ok": true,
+      "checks": [
+        {
+          "name": "video_stream",
+          "passed": true,
+          "detail": "width=1080 height=1920"
+        },
+        {
+          "name": "width",
+          "passed": true,
+          "detail": "expected 1080, got 1080"
+        },
+        {
+          "name": "height",
+          "passed": true,
+          "detail": "expected 1920, got 1920"
+        },
+        {
+          "name": "fps",
+          "passed": true,
+          "detail": "expected 30.0, got 30.0"
+        },
+        {
+          "name": "duration",
+          "passed": true,
+          "detail": "duration=60.0"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "audio_codec=aac"
+        }
+      ],
+      "media": {
+        "duration_seconds": 60.0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+      }
+    }
+  },
+  "gate_results": [
+    [
+      "G1-capabilities",
+      "passed"
+    ],
+    [
+      "G2-production",
+      "passed"
+    ],
+    [
+      "G3-stage3",
+      "passed"
+    ],
+    [
+      "G4-review",
+      "passed"
+    ],
+    [
+      "G5-audio",
+      "passed"
+    ],
+    [
+      "G6-stale-input",
+      "passed"
+    ],
+    [
+      "G7-video-reuse",
+      "not_applicable"
+    ],
+    [
+      "G8-publish",
+      "passed"
+    ]
+  ],
+  "audio_validation": {
+    "wav_validation_status": "passed",
+    "aac_validation_status": "passed",
+    "aac_metrics": {
+      "codec": "aac",
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "duration_seconds": 60.0,
+      "start_time_seconds": 0.0,
+      "bit_rate": 162541,
+      "integrated_lufs": -15.9,
+      "loudness_range_lu": 6.1,
+      "true_peak_dbtp": -2.3,
+      "peak_dbfs": -2.2708022903055443,
+      "clipping_sample_count": 0,
+      "silence_intervals": [],
+      "silence_total_seconds": 0,
+      "silence_ratio": 0.0,
+      "analysis_passes": 2
+    }
+  },
+  "final_message": "YOU MAY BE CLOSER THAN YOU THINK."
+}

@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from ...utils.files import atomic_write_json, ensure_dir, sha256_file
+from ..cache_locks import cache_access_lock
 from ..manifest import (
     ExecutionManifest,
     ManifestError,
@@ -269,23 +270,24 @@ def _build_manifest(
 def lookup_validation(
     workspace: AudioWorkspace, key: str
 ) -> tuple[AudioValidationReport | None, str | None]:
-    entry_dir = workspace.validation_entry_dir(key)
-    if not entry_dir.is_dir():
-        return None, None
-    try:
-        _validate_entry_manifest(entry_dir, key, "validation")
-        report_path = entry_dir / "report.json"
-        raw = json.loads(report_path.read_text(encoding="utf-8"))
-        if not isinstance(raw, dict):
-            raise AudioCacheError("cached report is not an object")
-        report = validation_report_from_payload(raw)
-        if report.component == "validate_input" and not report.ok:
-            # A failed validation is still useful cached media evidence, but keep
-            # failed results from being reused as a passing cache hit.
-            return None, "cached validation result was failed and is not reused as a pass"
-        return report, None
-    except (OSError, ValueError, KeyError, TypeError, AudioCacheError) as exc:
-        return None, f"validation cache entry invalid and left untouched: {exc}"
+    with cache_access_lock(workspace.root, shared=True):
+        entry_dir = workspace.validation_entry_dir(key)
+        if not entry_dir.is_dir():
+            return None, None
+        try:
+            _validate_entry_manifest(entry_dir, key, "validation")
+            report_path = entry_dir / "report.json"
+            raw = json.loads(report_path.read_text(encoding="utf-8"))
+            if not isinstance(raw, dict):
+                raise AudioCacheError("cached report is not an object")
+            report = validation_report_from_payload(raw)
+            if report.component == "validate_input" and not report.ok:
+                # A failed validation is still useful cached media evidence, but keep
+                # failed results from being reused as a passing cache hit.
+                return None, "cached validation result was failed and is not reused as a pass"
+            return report, None
+        except (OSError, ValueError, KeyError, TypeError, AudioCacheError) as exc:
+            return None, f"validation cache entry invalid and left untouched: {exc}"
 
 
 def store_validation(
@@ -295,49 +297,50 @@ def store_validation(
     *,
     request_payload: dict[str, Any] | None = None,
 ) -> None:
-    entry_dir = workspace.validation_entry_dir(key)
-    if entry_dir.exists():
-        return
-    ensure_dir(workspace.validations_dir)
-    stage_dir = workspace.make_temp_dir(f"validation-{key[:12]}")
-    try:
-        request_path = stage_dir / "request.json"
-        atomic_write_json(
-            request_path,
-            {
-                "schema_version": AUDIO_SCHEMA_VERSION,
-                "cache_namespace": AUDIO_CACHE_NAMESPACE,
-                "cache_key": key,
-                "component": report.component,
-                "profile": report.profile.to_dict(),
-                "plan_digest": report.plan_digest,
-                "artifact_sha256": report.artifact_sha256,
-                "artifact_size_bytes": report.artifact_size_bytes,
-                **(request_payload or {}),
-            },
-        )
-        report_path = stage_dir / "report.json"
-        atomic_write_json(report_path, report.to_dict())
-        _build_manifest(
-            key=key,
-            kind="validation",
-            stage_dir=stage_dir,
-            request_path=request_path,
-            output_paths=[report_path],
-            metadata={"component": report.component, "status": report.status},
-        )
-        ensure_dir(entry_dir.parent)
+    with cache_access_lock(workspace.root, shared=True):
+        entry_dir = workspace.validation_entry_dir(key)
+        if entry_dir.exists():
+            return
+        ensure_dir(workspace.validations_dir)
+        stage_dir = workspace.make_temp_dir(f"validation-{key[:12]}")
         try:
-            os.rename(stage_dir, entry_dir)
-        except OSError:
-            if entry_dir.exists():
-                return
-            raise
-    except (OSError, AudioCacheError) as exc:
-        raise AudioCacheError(f"unable to store validation cache entry: {exc}") from exc
-    finally:
-        if stage_dir.exists():
-            shutil.rmtree(stage_dir, ignore_errors=True)
+            request_path = stage_dir / "request.json"
+            atomic_write_json(
+                request_path,
+                {
+                    "schema_version": AUDIO_SCHEMA_VERSION,
+                    "cache_namespace": AUDIO_CACHE_NAMESPACE,
+                    "cache_key": key,
+                    "component": report.component,
+                    "profile": report.profile.to_dict(),
+                    "plan_digest": report.plan_digest,
+                    "artifact_sha256": report.artifact_sha256,
+                    "artifact_size_bytes": report.artifact_size_bytes,
+                    **(request_payload or {}),
+                },
+            )
+            report_path = stage_dir / "report.json"
+            atomic_write_json(report_path, report.to_dict())
+            _build_manifest(
+                key=key,
+                kind="validation",
+                stage_dir=stage_dir,
+                request_path=request_path,
+                output_paths=[report_path],
+                metadata={"component": report.component, "status": report.status},
+            )
+            ensure_dir(entry_dir.parent)
+            try:
+                os.rename(stage_dir, entry_dir)
+            except OSError:
+                if entry_dir.exists():
+                    return
+                raise
+        except (OSError, AudioCacheError) as exc:
+            raise AudioCacheError(f"unable to store validation cache entry: {exc}") from exc
+        finally:
+            if stage_dir.exists():
+                shutil.rmtree(stage_dir, ignore_errors=True)
 
 
 @dataclass(frozen=True)
@@ -353,49 +356,50 @@ class CachedMaster:
 
 
 def lookup_master(workspace: AudioWorkspace, key: str) -> tuple[CachedMaster | None, str | None]:
-    entry_dir = workspace.master_entry_dir(key)
-    if not entry_dir.is_dir():
-        return None, None
-    try:
-        _validate_entry_manifest(entry_dir, key, "master")
-        request = json.loads((entry_dir / "request.json").read_text(encoding="utf-8"))
-        if not isinstance(request, dict):
-            raise AudioCacheError("master request is not an object")
-        wav_path = entry_dir / "master.wav"
-        validation_path = entry_dir / "validation.json"
-        wav_raw = json.loads(validation_path.read_text(encoding="utf-8"))
-        wav_report = validation_report_from_payload(wav_raw)
-        if not wav_report.ok:
-            raise AudioCacheError("cached master WAV validation did not pass")
-        aac_path: Path | None = None
-        aac_report: AudioValidationReport | None = None
-        aac_validation_path = entry_dir / "aac-validation.json"
-        delivery_path = entry_dir / "delivery.m4a"
-        if delivery_path.is_file():
-            aac_path = delivery_path
-            if not aac_validation_path.is_file():
-                raise AudioCacheError("cached AAC delivery has no validation report")
-            aac_raw = json.loads(aac_validation_path.read_text(encoding="utf-8"))
-            aac_report = validation_report_from_payload(aac_raw)
-            if not aac_report.ok:
-                raise AudioCacheError("cached AAC validation did not pass")
-        wav_sha, wav_size = fingerprint_path(wav_path)
-        aac_sha: str | None = None
-        aac_size: int | None = None
-        if aac_path is not None:
-            aac_sha, aac_size = fingerprint_path(aac_path)
-        return CachedMaster(
-            wav_path=str(wav_path.resolve()),
-            wav_sha256=wav_sha,
-            wav_size_bytes=wav_size,
-            aac_path=str(aac_path.resolve()) if aac_path is not None else None,
-            aac_sha256=aac_sha,
-            aac_size_bytes=aac_size,
-            wav_validation=wav_report,
-            aac_validation=aac_report,
-        ), None
-    except (OSError, ValueError, KeyError, TypeError, AudioCacheError) as exc:
-        return None, f"master cache entry invalid and left untouched: {exc}"
+    with cache_access_lock(workspace.root, shared=True):
+        entry_dir = workspace.master_entry_dir(key)
+        if not entry_dir.is_dir():
+            return None, None
+        try:
+            _validate_entry_manifest(entry_dir, key, "master")
+            request = json.loads((entry_dir / "request.json").read_text(encoding="utf-8"))
+            if not isinstance(request, dict):
+                raise AudioCacheError("master request is not an object")
+            wav_path = entry_dir / "master.wav"
+            validation_path = entry_dir / "validation.json"
+            wav_raw = json.loads(validation_path.read_text(encoding="utf-8"))
+            wav_report = validation_report_from_payload(wav_raw)
+            if not wav_report.ok:
+                raise AudioCacheError("cached master WAV validation did not pass")
+            aac_path: Path | None = None
+            aac_report: AudioValidationReport | None = None
+            aac_validation_path = entry_dir / "aac-validation.json"
+            delivery_path = entry_dir / "delivery.m4a"
+            if delivery_path.is_file():
+                aac_path = delivery_path
+                if not aac_validation_path.is_file():
+                    raise AudioCacheError("cached AAC delivery has no validation report")
+                aac_raw = json.loads(aac_validation_path.read_text(encoding="utf-8"))
+                aac_report = validation_report_from_payload(aac_raw)
+                if not aac_report.ok:
+                    raise AudioCacheError("cached AAC validation did not pass")
+            wav_sha, wav_size = fingerprint_path(wav_path)
+            aac_sha: str | None = None
+            aac_size: int | None = None
+            if aac_path is not None:
+                aac_sha, aac_size = fingerprint_path(aac_path)
+            return CachedMaster(
+                wav_path=str(wav_path.resolve()),
+                wav_sha256=wav_sha,
+                wav_size_bytes=wav_size,
+                aac_path=str(aac_path.resolve()) if aac_path is not None else None,
+                aac_sha256=aac_sha,
+                aac_size_bytes=aac_size,
+                wav_validation=wav_report,
+                aac_validation=aac_report,
+            ), None
+        except (OSError, ValueError, KeyError, TypeError, AudioCacheError) as exc:
+            return None, f"master cache entry invalid and left untouched: {exc}"
 
 
 def store_master(
@@ -408,72 +412,73 @@ def store_master(
     aac_validation: AudioValidationReport | None,
     request_payload: dict[str, Any],
 ) -> None:
-    entry_dir = workspace.master_entry_dir(key)
-    if entry_dir.exists():
-        return
-    ensure_dir(workspace.masters_dir)
-    stage_dir = workspace.make_temp_dir(f"master-{key[:12]}")
-    try:
-        request_path = stage_dir / "request.json"
-        atomic_write_json(
-            request_path,
-            {
-                "schema_version": AUDIO_SCHEMA_VERSION,
-                "cache_namespace": AUDIO_CACHE_NAMESPACE,
-                "cache_key": key,
-                "profile": request_payload.get("profile"),
-                "plan_digest": request_payload.get("plan_digest"),
-                "sources": request_payload.get("sources", []),
-            },
-        )
-        shutil.copyfile(wav_path, stage_dir / "master.wav")
-        final_wav_path = entry_dir / "master.wav"
-        wav_sha, wav_size = fingerprint_path(wav_path)
-        stored_wav_validation = replace(
-            wav_validation,
-            artifact_path=str(final_wav_path.resolve()),
-            artifact_sha256=wav_sha,
-            artifact_size_bytes=wav_size,
-        )
-        validation_path = stage_dir / "validation.json"
-        atomic_write_json(validation_path, stored_wav_validation.to_dict())
-        outputs = [stage_dir / "master.wav", validation_path]
-        if aac_path is not None and aac_validation is not None:
-            shutil.copyfile(aac_path, stage_dir / "delivery.m4a")
-            final_aac_path = entry_dir / "delivery.m4a"
-            aac_sha, aac_size = fingerprint_path(aac_path)
-            stored_aac_validation = replace(
-                aac_validation,
-                artifact_path=str(final_aac_path.resolve()),
-                artifact_sha256=aac_sha,
-                artifact_size_bytes=aac_size,
-            )
-            aac_validation_path = stage_dir / "aac-validation.json"
-            atomic_write_json(aac_validation_path, stored_aac_validation.to_dict())
-            outputs.extend([stage_dir / "delivery.m4a", aac_validation_path])
-        _build_manifest(
-            key=key,
-            kind="master",
-            stage_dir=stage_dir,
-            request_path=request_path,
-            output_paths=outputs,
-            metadata={
-                "has_aac": aac_path is not None,
-                "wav_validation_status": wav_validation.status,
-                "aac_validation_status": (
-                    aac_validation.status if aac_validation is not None else None
-                ),
-            },
-        )
-        ensure_dir(entry_dir.parent)
+    with cache_access_lock(workspace.root, shared=True):
+        entry_dir = workspace.master_entry_dir(key)
+        if entry_dir.exists():
+            return
+        ensure_dir(workspace.masters_dir)
+        stage_dir = workspace.make_temp_dir(f"master-{key[:12]}")
         try:
-            os.rename(stage_dir, entry_dir)
-        except OSError:
-            if entry_dir.exists():
-                return
-            raise
-    except (OSError, AudioCacheError) as exc:
-        raise AudioCacheError(f"unable to store master cache entry: {exc}") from exc
-    finally:
-        if stage_dir.exists():
-            shutil.rmtree(stage_dir, ignore_errors=True)
+            request_path = stage_dir / "request.json"
+            atomic_write_json(
+                request_path,
+                {
+                    "schema_version": AUDIO_SCHEMA_VERSION,
+                    "cache_namespace": AUDIO_CACHE_NAMESPACE,
+                    "cache_key": key,
+                    "profile": request_payload.get("profile"),
+                    "plan_digest": request_payload.get("plan_digest"),
+                    "sources": request_payload.get("sources", []),
+                },
+            )
+            shutil.copyfile(wav_path, stage_dir / "master.wav")
+            final_wav_path = entry_dir / "master.wav"
+            wav_sha, wav_size = fingerprint_path(wav_path)
+            stored_wav_validation = replace(
+                wav_validation,
+                artifact_path=str(final_wav_path.resolve()),
+                artifact_sha256=wav_sha,
+                artifact_size_bytes=wav_size,
+            )
+            validation_path = stage_dir / "validation.json"
+            atomic_write_json(validation_path, stored_wav_validation.to_dict())
+            outputs = [stage_dir / "master.wav", validation_path]
+            if aac_path is not None and aac_validation is not None:
+                shutil.copyfile(aac_path, stage_dir / "delivery.m4a")
+                final_aac_path = entry_dir / "delivery.m4a"
+                aac_sha, aac_size = fingerprint_path(aac_path)
+                stored_aac_validation = replace(
+                    aac_validation,
+                    artifact_path=str(final_aac_path.resolve()),
+                    artifact_sha256=aac_sha,
+                    artifact_size_bytes=aac_size,
+                )
+                aac_validation_path = stage_dir / "aac-validation.json"
+                atomic_write_json(aac_validation_path, stored_aac_validation.to_dict())
+                outputs.extend([stage_dir / "delivery.m4a", aac_validation_path])
+            _build_manifest(
+                key=key,
+                kind="master",
+                stage_dir=stage_dir,
+                request_path=request_path,
+                output_paths=outputs,
+                metadata={
+                    "has_aac": aac_path is not None,
+                    "wav_validation_status": wav_validation.status,
+                    "aac_validation_status": (
+                        aac_validation.status if aac_validation is not None else None
+                    ),
+                },
+            )
+            ensure_dir(entry_dir.parent)
+            try:
+                os.rename(stage_dir, entry_dir)
+            except OSError:
+                if entry_dir.exists():
+                    return
+                raise
+        except (OSError, AudioCacheError) as exc:
+            raise AudioCacheError(f"unable to store master cache entry: {exc}") from exc
+        finally:
+            if stage_dir.exists():
+                shutil.rmtree(stage_dir, ignore_errors=True)

@@ -1,0 +1,1548 @@
+{
+  "schema_version": "1.0",
+  "id": "the-last-inch-reimagined",
+  "title": "THE LAST INCH — THE GOLD WAS RIGHT THERE",
+  "subtitle": "An independent Stickman Studio film",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "backgroundColor": "#070a10",
+  "characters": {
+    "persistent": {
+      "libraryId": "partner",
+      "name": "The Persistent Miner",
+      "accessory": "scarf",
+      "palette": {
+        "body": "#4b3a2b",
+        "skin": "#d1a47b",
+        "accent": "#d32f2f",
+        "outline": "#0a0b0e"
+      },
+      "headShape": "square",
+      "scale": 1.08,
+      "defaultPose": "stand",
+      "defaultExpression": "determined",
+      "defaultMotion": "idle"
+    },
+    "impatient": {
+      "libraryId": "hero",
+      "name": "The Impatient Miner",
+      "accessory": "scarf",
+      "palette": {
+        "body": "#2e4254",
+        "skin": "#d9b18a",
+        "accent": "#2f80ed",
+        "outline": "#080d13"
+      },
+      "headShape": "round",
+      "scale": 0.96,
+      "defaultPose": "stand",
+      "defaultExpression": "thinking",
+      "defaultMotion": "idle"
+    }
+  },
+  "shots": [
+    {
+      "id": "search-arrival",
+      "template": "establishing",
+      "title": "THE LAST INCH",
+      "subtitle": "THE GOLD WAS RIGHT THERE",
+      "caption": "Two miners. One remote mountain. A promise buried in stone.",
+      "durationInFrames": 90,
+      "backdrop": "desert",
+      "accent": "#a9784a",
+      "characters": [
+        {
+          "characterId": "persistent",
+          "x": 360,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "stand",
+          "expression": "determined",
+          "motion": "walk",
+          "facing": "right"
+        },
+        {
+          "characterId": "impatient",
+          "x": 690,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "stand",
+          "expression": "thinking",
+          "motion": "walk",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "propId": "rock",
+          "x": 130,
+          "y": 1508,
+          "scale": 0.95,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "rock",
+          "x": 930,
+          "y": 1510,
+          "scale": 0.8,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "sign",
+          "x": 220,
+          "y": 1500,
+          "scale": 0.55,
+          "layer": "back",
+          "opacity": 1.0,
+          "label": "SHAFT 7"
+        },
+        {
+          "propId": "crate",
+          "x": 800,
+          "y": 1504,
+          "scale": 0.7,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "dirt-pile",
+          "x": 540,
+          "y": 1510,
+          "scale": 0.8,
+          "layer": "back",
+          "opacity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "search-side-by-side",
+      "template": "action",
+      "title": "The Same Promise",
+      "subtitle": "THE SEARCH",
+      "caption": "They begin side by side.",
+      "durationInFrames": 75,
+      "backdrop": "warehouse",
+      "accent": "#7e8f99",
+      "characters": [
+        {
+          "characterId": "persistent",
+          "x": 320,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "dig",
+          "expression": "determined",
+          "motion": "dig",
+          "facing": "right",
+          "tool": "shovel"
+        },
+        {
+          "characterId": "impatient",
+          "x": 730,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "dig",
+          "expression": "determined",
+          "motion": "dig",
+          "facing": "left",
+          "tool": "shovel"
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 420,
+          "y": 1512,
+          "scale": 0.55,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "dirt-pile",
+          "x": 650,
+          "y": 1512,
+          "scale": 0.5,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "rock",
+          "x": 910,
+          "y": 1510,
+          "scale": 0.65,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "door",
+          "x": 150,
+          "y": 1498,
+          "scale": 0.85,
+          "layer": "back",
+          "opacity": 0.75
+        }
+      ]
+    },
+    {
+      "id": "search-contrast",
+      "template": "reaction",
+      "title": "Two Tempers",
+      "subtitle": "The Difference Appears",
+      "caption": "One measures progress in patience. The other in luck.",
+      "durationInFrames": 65,
+      "backdrop": "warehouse",
+      "accent": "#728690",
+      "focusCharacterId": "persistent",
+      "characters": [
+        {
+          "characterId": "persistent",
+          "x": 360,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "look",
+          "expression": "determined",
+          "motion": "idle",
+          "facing": "right"
+        },
+        {
+          "characterId": "impatient",
+          "x": 780,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "stand",
+          "expression": "angry",
+          "motion": "reaction-recoil",
+          "facing": "left",
+          "opacity": 0.8
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 460,
+          "y": 1510,
+          "scale": 0.65,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "rock",
+          "x": 930,
+          "y": 1510,
+          "scale": 0.55,
+          "layer": "back",
+          "opacity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "search-insert-ground",
+      "template": "insert",
+      "title": "The Ground",
+      "subtitle": "Detail",
+      "caption": "Dark earth. Sharp stone. No answer yet.",
+      "durationInFrames": 70,
+      "backdrop": "warehouse",
+      "accent": "#8c8977",
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 480,
+          "y": 1435,
+          "scale": 1.65,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "rock",
+          "x": 690,
+          "y": 1510,
+          "scale": 0.9,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "crate",
+          "x": 820,
+          "y": 1508,
+          "scale": 0.7,
+          "layer": "back",
+          "opacity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "difference-two-holes",
+      "template": "establishing",
+      "title": "THE DIFFERENCE",
+      "subtitle": "SCENE II · ONE DIGS DEEPER",
+      "caption": "One shaft grows deeper. The other stays wide and shallow.",
+      "durationInFrames": 80,
+      "backdrop": "warehouse",
+      "accent": "#4d6b7d",
+      "characters": [
+        {
+          "characterId": "persistent",
+          "x": 300,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "dig",
+          "expression": "determined",
+          "motion": "dig",
+          "facing": "right",
+          "tool": "shovel"
+        },
+        {
+          "characterId": "impatient",
+          "x": 770,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "stand",
+          "expression": "thinking",
+          "motion": "idle",
+          "facing": "left",
+          "tool": "shovel"
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 430,
+          "y": 1513,
+          "scale": 0.85,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "dirt-pile",
+          "x": 650,
+          "y": 1513,
+          "scale": 0.38,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "rock",
+          "x": 920,
+          "y": 1512,
+          "scale": 0.75,
+          "layer": "back",
+          "opacity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "difference-strike",
+      "template": "action",
+      "title": "Strike. Breathe. Strike.",
+      "subtitle": "The Persistent Miner",
+      "caption": "The same spot. Again and again.",
+      "durationInFrames": 75,
+      "backdrop": "warehouse",
+      "accent": "#5b7482",
+      "characters": [
+        {
+          "characterId": "persistent",
+          "x": 430,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "dig",
+          "expression": "determined",
+          "motion": "dig",
+          "facing": "right",
+          "tool": "shovel"
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 560,
+          "y": 1514,
+          "scale": 1.0,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "rock",
+          "x": 750,
+          "y": 1512,
+          "scale": 0.65,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "crate",
+          "x": 180,
+          "y": 1508,
+          "scale": 0.7,
+          "layer": "back",
+          "opacity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "difference-impatient",
+      "template": "reaction",
+      "title": "Not Here",
+      "subtitle": "The Impatient Miner",
+      "caption": "He moves before the dust settles.",
+      "durationInFrames": 70,
+      "backdrop": "warehouse",
+      "accent": "#607d8b",
+      "focusCharacterId": "impatient",
+      "characters": [
+        {
+          "characterId": "impatient",
+          "x": 560,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "point",
+          "expression": "angry",
+          "motion": "reaction-recoil",
+          "facing": "left",
+          "tool": "shovel"
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 710,
+          "y": 1512,
+          "scale": 0.36,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "rock",
+          "x": 350,
+          "y": 1512,
+          "scale": 0.55,
+          "layer": "back",
+          "opacity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "difference-move",
+      "template": "action",
+      "title": "Somewhere Easier",
+      "subtitle": "THE DIFFERENCE",
+      "caption": "Another hole. Another maybe.",
+      "durationInFrames": 75,
+      "backdrop": "warehouse",
+      "accent": "#2f80ed",
+      "characters": [
+        {
+          "characterId": "impatient",
+          "x": 290,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "stand",
+          "expression": "angry",
+          "motion": "run",
+          "facing": "right",
+          "tool": "shovel"
+        },
+        {
+          "characterId": "persistent",
+          "x": 850,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "dig",
+          "expression": "determined",
+          "motion": "dig",
+          "facing": "left",
+          "tool": "shovel",
+          "opacity": 0.75
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 160,
+          "y": 1512,
+          "scale": 0.35,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "rock",
+          "x": 610,
+          "y": 1512,
+          "scale": 0.6,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "crate",
+          "x": 760,
+          "y": 1508,
+          "scale": 0.55,
+          "layer": "back",
+          "opacity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "giving-up-leaves",
+      "template": "establishing",
+      "title": "GIVING UP",
+      "subtitle": "SCENE III · THE BLUE SCARF LEAVES",
+      "caption": "He abandons his hole and walks into the dark.",
+      "durationInFrames": 75,
+      "backdrop": "warehouse",
+      "accent": "#405767",
+      "characters": [
+        {
+          "characterId": "persistent",
+          "x": 260,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "dig",
+          "expression": "determined",
+          "motion": "dig",
+          "facing": "left",
+          "tool": "shovel"
+        },
+        {
+          "characterId": "impatient",
+          "x": 760,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "stand",
+          "expression": "angry",
+          "motion": "walk",
+          "facing": "right",
+          "tool": "shovel"
+        }
+      ],
+      "props": [
+        {
+          "propId": "door",
+          "x": 950,
+          "y": 1498,
+          "scale": 0.95,
+          "layer": "back",
+          "opacity": 0.7
+        },
+        {
+          "propId": "dirt-pile",
+          "x": 360,
+          "y": 1514,
+          "scale": 0.9,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "dirt-pile",
+          "x": 700,
+          "y": 1514,
+          "scale": 0.32,
+          "layer": "back",
+          "opacity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "giving-up-alone",
+      "template": "action",
+      "title": "Still Here",
+      "subtitle": "The Persistent Miner",
+      "caption": "The mountain does not answer at once.",
+      "durationInFrames": 80,
+      "backdrop": "warehouse",
+      "accent": "#3c5362",
+      "characters": [
+        {
+          "characterId": "persistent",
+          "x": 470,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "dig",
+          "expression": "determined",
+          "motion": "dig",
+          "facing": "right",
+          "tool": "shovel"
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 610,
+          "y": 1514,
+          "scale": 1.15,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "rock",
+          "x": 760,
+          "y": 1513,
+          "scale": 0.7,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "dirt-pile",
+          "x": 240,
+          "y": 1513,
+          "scale": 0.25,
+          "layer": "back",
+          "opacity": 0.55
+        },
+        {
+          "propId": "lantern",
+          "x": 200,
+          "y": 1500,
+          "scale": 0.55,
+          "layer": "back",
+          "opacity": 0.55
+        }
+      ]
+    },
+    {
+      "id": "giving-up-tired",
+      "template": "reaction",
+      "title": "One More Strike",
+      "subtitle": "Exhaustion",
+      "caption": "His hands ache. He lifts the tool again.",
+      "durationInFrames": 70,
+      "backdrop": "warehouse",
+      "accent": "#4b6575",
+      "focusCharacterId": "persistent",
+      "characters": [
+        {
+          "characterId": "persistent",
+          "x": 520,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "crouch",
+          "expression": "sad",
+          "motion": "idle",
+          "facing": "right",
+          "tool": "shovel",
+          "motionStartFrame": 10
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 680,
+          "y": 1512,
+          "scale": 0.95,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "rock",
+          "x": 300,
+          "y": 1512,
+          "scale": 0.6,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "lantern",
+          "x": 390,
+          "y": 1500,
+          "scale": 0.55,
+          "layer": "back",
+          "opacity": 0.6
+        }
+      ]
+    },
+    {
+      "id": "giving-up-time",
+      "template": "insert",
+      "title": "Time Passes",
+      "subtitle": "Detail",
+      "caption": "Shifts of light. Layers of stone.",
+      "durationInFrames": 75,
+      "backdrop": "warehouse",
+      "accent": "#566c79",
+      "characters": [
+        {
+          "characterId": "persistent",
+          "x": 410,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "dig",
+          "expression": "determined",
+          "motion": "dig",
+          "facing": "right",
+          "tool": "shovel",
+          "opacity": 0.9
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 590,
+          "y": 1435,
+          "scale": 1.4,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "rock",
+          "x": 770,
+          "y": 1510,
+          "scale": 0.75,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "lantern",
+          "x": 215,
+          "y": 1495,
+          "scale": 0.52,
+          "layer": "back",
+          "opacity": 0.62
+        }
+      ]
+    },
+    {
+      "id": "breakthrough-last-swing",
+      "template": "action",
+      "title": "BREAKTHROUGH",
+      "subtitle": "SCENE IV · THE LAST SWING",
+      "caption": "Then — his tool catches something.",
+      "durationInFrames": 85,
+      "backdrop": "warehouse",
+      "accent": "#c59648",
+      "characters": [
+        {
+          "characterId": "persistent",
+          "x": 470,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "dig",
+          "expression": "determined",
+          "motion": "dig",
+          "facing": "right",
+          "tool": "shovel"
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 650,
+          "y": 1514,
+          "scale": 1.2,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "rock",
+          "x": 780,
+          "y": 1512,
+          "scale": 0.8,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "lantern",
+          "x": 330,
+          "y": 1498,
+          "scale": 0.6,
+          "layer": "back",
+          "opacity": 0.7
+        }
+      ]
+    },
+    {
+      "id": "breakthrough-glint",
+      "template": "insert",
+      "title": "A Glint",
+      "subtitle": "Detail",
+      "caption": "A seam of gold catches the light.",
+      "durationInFrames": 85,
+      "backdrop": "void",
+      "accent": "#ffd166",
+      "props": [
+        {
+          "propId": "rock",
+          "x": 450,
+          "y": 1510,
+          "scale": 0.9,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "dirt-pile",
+          "x": 570,
+          "y": 1435,
+          "scale": 1.5,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "lantern",
+          "x": 480,
+          "y": 1430,
+          "scale": 0.7,
+          "layer": "back",
+          "opacity": 0.8
+        },
+        {
+          "propId": "lantern",
+          "x": 625,
+          "y": 1425,
+          "scale": 0.85,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "lantern",
+          "x": 555,
+          "y": 1460,
+          "scale": 0.55,
+          "layer": "back",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "id": "breakthrough-vein",
+      "template": "reveal",
+      "title": "GOLD",
+      "subtitle": "THE BREAKTHROUGH",
+      "caption": "A vein beyond imagining.",
+      "durationInFrames": 100,
+      "backdrop": "void",
+      "accent": "#ffd166",
+      "characters": [
+        {
+          "characterId": "persistent",
+          "x": 350,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "reach",
+          "expression": "shock",
+          "motion": "reaction-shock",
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 610,
+          "y": 1512,
+          "scale": 1.45,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "lantern",
+          "x": 500,
+          "y": 1495,
+          "scale": 0.72,
+          "layer": "back",
+          "opacity": 0.95
+        },
+        {
+          "propId": "lantern",
+          "x": 570,
+          "y": 1495,
+          "scale": 0.72,
+          "layer": "back",
+          "opacity": 0.95
+        },
+        {
+          "propId": "lantern",
+          "x": 650,
+          "y": 1495,
+          "scale": 0.72,
+          "layer": "back",
+          "opacity": 0.95
+        },
+        {
+          "propId": "lantern",
+          "x": 720,
+          "y": 1495,
+          "scale": 0.72,
+          "layer": "back",
+          "opacity": 0.95
+        },
+        {
+          "propId": "lantern",
+          "x": 790,
+          "y": 1495,
+          "scale": 0.72,
+          "layer": "back",
+          "opacity": 0.95
+        },
+        {
+          "propId": "lantern",
+          "x": 850,
+          "y": 1495,
+          "scale": 0.72,
+          "layer": "back",
+          "opacity": 0.95
+        },
+        {
+          "propId": "lantern",
+          "x": 450,
+          "y": 1490,
+          "scale": 0.8,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "rock",
+          "x": 900,
+          "y": 1515,
+          "scale": 0.65,
+          "layer": "back",
+          "opacity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "breakthrough-relief",
+      "template": "reaction",
+      "title": "Worth Every Strike",
+      "subtitle": "Discovery",
+      "caption": "He had only needed to keep going.",
+      "durationInFrames": 90,
+      "backdrop": "void",
+      "accent": "#ffd166",
+      "focusCharacterId": "persistent",
+      "characters": [
+        {
+          "characterId": "persistent",
+          "x": 520,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "reach",
+          "expression": "happy",
+          "motion": "reaction-laugh",
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 720,
+          "y": 1512,
+          "scale": 0.95,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "lantern",
+          "x": 650,
+          "y": 1495,
+          "scale": 0.45,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "lantern",
+          "x": 790,
+          "y": 1495,
+          "scale": 0.45,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "lantern",
+          "x": 850,
+          "y": 1495,
+          "scale": 0.45,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "lantern",
+          "x": 900,
+          "y": 1495,
+          "scale": 0.45,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "lantern",
+          "x": 400,
+          "y": 1492,
+          "scale": 0.6,
+          "layer": "back",
+          "opacity": 0.85
+        }
+      ]
+    },
+    {
+      "id": "return-arrives",
+      "template": "establishing",
+      "title": "THE LAST INCH",
+      "subtitle": "SCENE V · THE BLUE SCARF RETURNS",
+      "caption": "The impatient miner comes back.",
+      "durationInFrames": 75,
+      "backdrop": "void",
+      "accent": "#2f80ed",
+      "characters": [
+        {
+          "characterId": "impatient",
+          "x": 260,
+          "y": 1500,
+          "scale": 0.98,
+          "pose": "stand",
+          "expression": "thinking",
+          "motion": "walk",
+          "facing": "right",
+          "tool": "shovel"
+        },
+        {
+          "characterId": "persistent",
+          "x": 800,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "stand",
+          "expression": "happy",
+          "motion": "idle",
+          "facing": "left",
+          "opacity": 0.75
+        }
+      ],
+      "props": [
+        {
+          "propId": "lantern",
+          "x": 690,
+          "y": 1495,
+          "scale": 0.42,
+          "layer": "back",
+          "opacity": 0.85
+        },
+        {
+          "propId": "lantern",
+          "x": 760,
+          "y": 1495,
+          "scale": 0.42,
+          "layer": "back",
+          "opacity": 0.85
+        },
+        {
+          "propId": "lantern",
+          "x": 840,
+          "y": 1495,
+          "scale": 0.42,
+          "layer": "back",
+          "opacity": 0.85
+        },
+        {
+          "propId": "lantern",
+          "x": 900,
+          "y": 1495,
+          "scale": 0.42,
+          "layer": "back",
+          "opacity": 0.85
+        },
+        {
+          "propId": "dirt-pile",
+          "x": 830,
+          "y": 1512,
+          "scale": 0.75,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "crate",
+          "x": 150,
+          "y": 1508,
+          "scale": 0.6,
+          "layer": "back",
+          "opacity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "return-sees-old-hole",
+      "template": "reaction",
+      "title": "His Old Hole",
+      "subtitle": "The Return",
+      "caption": "Something glints beneath the dust.",
+      "durationInFrames": 75,
+      "backdrop": "void",
+      "accent": "#56708a",
+      "focusCharacterId": "impatient",
+      "characters": [
+        {
+          "characterId": "impatient",
+          "x": 530,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "look",
+          "expression": "thinking",
+          "motion": "idle",
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 680,
+          "y": 1512,
+          "scale": 0.4,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "lantern",
+          "x": 650,
+          "y": 1492,
+          "scale": 0.26,
+          "layer": "back",
+          "opacity": 0.72
+        },
+        {
+          "propId": "rock",
+          "x": 300,
+          "y": 1512,
+          "scale": 0.55,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "dirt-pile",
+          "x": 860,
+          "y": 1512,
+          "scale": 0.35,
+          "layer": "back",
+          "opacity": 0.6
+        }
+      ]
+    },
+    {
+      "id": "return-vein-below",
+      "template": "insert",
+      "title": "One Strike Short",
+      "subtitle": "Detail",
+      "caption": "The gold vein runs directly beneath his abandoned hole.",
+      "durationInFrames": 80,
+      "backdrop": "void",
+      "accent": "#ffd166",
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 500,
+          "y": 1435,
+          "scale": 1.35,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "dirt-pile",
+          "x": 610,
+          "y": 1435,
+          "scale": 0.55,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "lantern",
+          "x": 430,
+          "y": 1492,
+          "scale": 0.42,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "lantern",
+          "x": 520,
+          "y": 1492,
+          "scale": 0.42,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "lantern",
+          "x": 610,
+          "y": 1492,
+          "scale": 0.42,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "lantern",
+          "x": 710,
+          "y": 1492,
+          "scale": 0.42,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "lantern",
+          "x": 790,
+          "y": 1492,
+          "scale": 0.42,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "rock",
+          "x": 850,
+          "y": 1512,
+          "scale": 0.7,
+          "layer": "back",
+          "opacity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "return-regret",
+      "template": "reaction",
+      "title": "The Last Inch",
+      "subtitle": "Regret",
+      "caption": "One final strike would have reached it.",
+      "durationInFrames": 70,
+      "backdrop": "void",
+      "accent": "#42627a",
+      "focusCharacterId": "impatient",
+      "characters": [
+        {
+          "characterId": "impatient",
+          "x": 540,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "crouch",
+          "expression": "sad",
+          "motion": "reaction-cower",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 690,
+          "y": 1512,
+          "scale": 0.42,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "lantern",
+          "x": 655,
+          "y": 1492,
+          "scale": 0.35,
+          "layer": "back",
+          "opacity": 0.85
+        },
+        {
+          "propId": "rock",
+          "x": 300,
+          "y": 1512,
+          "scale": 0.5,
+          "layer": "back",
+          "opacity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "ending-contrast",
+      "template": "establishing",
+      "title": "THE GOLD WAS RIGHT THERE",
+      "subtitle": "SCENE VI · TWO MINERS",
+      "caption": "One kept digging. One walked away.",
+      "durationInFrames": 55,
+      "backdrop": "void",
+      "accent": "#b59052",
+      "characters": [
+        {
+          "characterId": "persistent",
+          "x": 300,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "stand",
+          "expression": "happy",
+          "motion": "idle",
+          "facing": "right"
+        },
+        {
+          "characterId": "impatient",
+          "x": 780,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "stand",
+          "expression": "sad",
+          "motion": "idle",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "propId": "lantern",
+          "x": 190,
+          "y": 1492,
+          "scale": 0.5,
+          "layer": "back",
+          "opacity": 0.85
+        },
+        {
+          "propId": "lantern",
+          "x": 250,
+          "y": 1492,
+          "scale": 0.5,
+          "layer": "back",
+          "opacity": 0.85
+        },
+        {
+          "propId": "lantern",
+          "x": 370,
+          "y": 1492,
+          "scale": 0.5,
+          "layer": "back",
+          "opacity": 0.85
+        },
+        {
+          "propId": "dirt-pile",
+          "x": 430,
+          "y": 1512,
+          "scale": 0.8,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "dirt-pile",
+          "x": 700,
+          "y": 1512,
+          "scale": 0.3,
+          "layer": "back",
+          "opacity": 0.85
+        },
+        {
+          "propId": "lantern",
+          "x": 830,
+          "y": 1492,
+          "scale": 0.2,
+          "layer": "back",
+          "opacity": 0.5
+        }
+      ]
+    },
+    {
+      "id": "ending-regret",
+      "template": "reaction",
+      "title": "What Might Have Been",
+      "subtitle": "The Impatient Miner",
+      "caption": "He was closer than he believed.",
+      "durationInFrames": 50,
+      "backdrop": "void",
+      "accent": "#4a6882",
+      "focusCharacterId": "impatient",
+      "characters": [
+        {
+          "characterId": "impatient",
+          "x": 540,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "look",
+          "expression": "sad",
+          "motion": "idle",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 690,
+          "y": 1512,
+          "scale": 0.32,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "lantern",
+          "x": 665,
+          "y": 1492,
+          "scale": 0.25,
+          "layer": "back",
+          "opacity": 0.65
+        },
+        {
+          "propId": "rock",
+          "x": 300,
+          "y": 1512,
+          "scale": 0.5,
+          "layer": "back",
+          "opacity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "ending-vein-reveal",
+      "template": "reveal",
+      "title": "The Last Inch",
+      "subtitle": "THE GOLD WAS RIGHT THERE",
+      "caption": "The gold waited beneath the hole he abandoned.",
+      "durationInFrames": 55,
+      "backdrop": "void",
+      "accent": "#ffd166",
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 500,
+          "y": 1435,
+          "scale": 1.25,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "dirt-pile",
+          "x": 620,
+          "y": 1435,
+          "scale": 0.5,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "lantern",
+          "x": 410,
+          "y": 1490,
+          "scale": 0.48,
+          "layer": "back",
+          "opacity": 0.95
+        },
+        {
+          "propId": "lantern",
+          "x": 520,
+          "y": 1490,
+          "scale": 0.48,
+          "layer": "back",
+          "opacity": 0.95
+        },
+        {
+          "propId": "lantern",
+          "x": 620,
+          "y": 1490,
+          "scale": 0.48,
+          "layer": "back",
+          "opacity": 0.95
+        },
+        {
+          "propId": "lantern",
+          "x": 720,
+          "y": 1490,
+          "scale": 0.48,
+          "layer": "back",
+          "opacity": 0.95
+        },
+        {
+          "propId": "lantern",
+          "x": 820,
+          "y": 1490,
+          "scale": 0.48,
+          "layer": "back",
+          "opacity": 0.95
+        },
+        {
+          "propId": "lantern",
+          "x": 900,
+          "y": 1490,
+          "scale": 0.48,
+          "layer": "back",
+          "opacity": 0.95
+        }
+      ]
+    },
+    {
+      "id": "ending-message",
+      "template": "reveal",
+      "title": "THE LAST INCH",
+      "subtitle": "THE GOLD WAS RIGHT THERE",
+      "caption": "YOU MAY BE CLOSER THAN YOU THINK.",
+      "durationInFrames": 80,
+      "backdrop": "void",
+      "accent": "#ffe09a",
+      "characters": [
+        {
+          "characterId": "persistent",
+          "x": 300,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "stand",
+          "expression": "happy",
+          "motion": "idle",
+          "facing": "right"
+        },
+        {
+          "characterId": "impatient",
+          "x": 760,
+          "y": 1500,
+          "scale": 1.0,
+          "pose": "stand",
+          "expression": "sad",
+          "motion": "idle",
+          "facing": "left"
+        }
+      ],
+      "props": [
+        {
+          "propId": "dirt-pile",
+          "x": 440,
+          "y": 1512,
+          "scale": 0.7,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "dirt-pile",
+          "x": 690,
+          "y": 1512,
+          "scale": 0.32,
+          "layer": "back",
+          "opacity": 1.0
+        },
+        {
+          "propId": "lantern",
+          "x": 160,
+          "y": 1490,
+          "scale": 0.46,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "lantern",
+          "x": 250,
+          "y": 1490,
+          "scale": 0.46,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "lantern",
+          "x": 360,
+          "y": 1490,
+          "scale": 0.46,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "lantern",
+          "x": 480,
+          "y": 1490,
+          "scale": 0.46,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "lantern",
+          "x": 850,
+          "y": 1490,
+          "scale": 0.46,
+          "layer": "back",
+          "opacity": 0.9
+        },
+        {
+          "propId": "lantern",
+          "x": 730,
+          "y": 1490,
+          "scale": 0.25,
+          "layer": "back",
+          "opacity": 0.55
+        }
+      ]
+    }
+  ]
+}

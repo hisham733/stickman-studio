@@ -1,0 +1,164 @@
+{
+  "elapsed_seconds": 73.634,
+  "status": "completed",
+  "counts": {
+    "total": 12,
+    "succeeded": 12,
+    "cache_hit": 0,
+    "adopted_existing": 0,
+    "failed": 0,
+    "cancelled": 0
+  },
+  "cache_hits": 0,
+  "run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run",
+  "manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/manifest.json",
+  "report_json_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/reports/stills-report.json",
+  "timing_json_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/reports/20261225T131911-25b74826/timing.json",
+  "jobs": [
+    {
+      "job_id": "8bb12398573b7450",
+      "frame": 60,
+      "shot_id": "s1-city-darkness",
+      "local_frame": 60,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/stills/shot-00-s1-city-darkness/frame-000060-8bb12398573b7450.png",
+      "output_sha256": "8785300d790917942426f02db3918d4d1d57db7c4afd2a06583abd60713b9671",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "5d35264b63aeab17",
+      "frame": 220,
+      "shot_id": "s1-alone",
+      "local_frame": 25,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/stills/shot-02-s1-alone/frame-000220-5d35264b63aeab17.png",
+      "output_sha256": "ce51edaac98a30eb509bba04987ce354319833118c250f7e2831375767f2ffd2",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "63cdc27fef579d49",
+      "frame": 340,
+      "shot_id": "s2-distant-light",
+      "local_frame": 40,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/stills/shot-04-s2-distant-light/frame-000340-63cdc27fef579d49.png",
+      "output_sha256": "fb35d778cdb156c04cf4c9e2c1bb9b757ee0f9fb8529160c27c01f29e312671a",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "0639ace952aa2b3f",
+      "frame": 500,
+      "shot_id": "s2-vanished",
+      "local_frame": 20,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/stills/shot-06-s2-vanished/frame-000500-0639ace952aa2b3f.png",
+      "output_sha256": "a1084801fafc2cbac71ed2af4420a64d7cbc7cf44603ca299cd2fed680eded79",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "03d8168d64d9e304",
+      "frame": 630,
+      "shot_id": "s3-child-found",
+      "local_frame": 30,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/stills/shot-08-s3-child-found/frame-000630-03d8168d64d9e304.png",
+      "output_sha256": "ebd9edd8b217bd1110a71002c56c37124ba907f7118f967f7fbb0f46e25d0534",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "26727c4632c6360a",
+      "frame": 860,
+      "shot_id": "s3-candle-insert",
+      "local_frame": 20,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/stills/shot-11-s3-candle-insert/frame-000860-26727c4632c6360a.png",
+      "output_sha256": "590f83a31fac6bd6358b41a3b2e91175ee5dba4d629f6c115e2753852eb004f2",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "9b513ad62ed570ad",
+      "frame": 950,
+      "shot_id": "s4-man-lantern",
+      "local_frame": 50,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/stills/shot-12-s4-man-lantern/frame-000950-9b513ad62ed570ad.png",
+      "output_sha256": "c227d8739cc1dfaa487aaebe9a6601b8cc62a9501811792b71e1e6d183e10a4a",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "8681436c8c20351c",
+      "frame": 1110,
+      "shot_id": "s4-give-lantern",
+      "local_frame": 60,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/stills/shot-14-s4-give-lantern/frame-001110-8681436c8c20351c.png",
+      "output_sha256": "7b80b1f5feb281853a55d2a291fcbde4a7e80e1948b2f978c2ba9e2aba2b4b13",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "8afb558ce1893d65",
+      "frame": 1240,
+      "shot_id": "s5-ignite-candle",
+      "local_frame": 40,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/stills/shot-16-s5-ignite-candle/frame-001240-8afb558ce1893d65.png",
+      "output_sha256": "c3d7a3ed593a3c46cde3bec24cf34a4821c0d95e4ac74e283e91fd94fea21864",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "01d8e6b4a1a94e8f",
+      "frame": 1450,
+      "shot_id": "s5-awakening-wide",
+      "local_frame": 20,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/stills/shot-19-s5-awakening-wide/frame-001450-01d8e6b4a1a94e8f.png",
+      "output_sha256": "130839ad1110226c8e0f7c3e7dcc3938edd1e40a24b4ba97818e259fb4def512",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "d6232466e83e646a",
+      "frame": 1540,
+      "shot_id": "s6-man-watches",
+      "local_frame": 40,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/stills/shot-20-s6-man-watches/frame-001540-d6232466e83e646a.png",
+      "output_sha256": "5470d3fac20ab873a2661d0c782ce739619d9c61a18f92fe6bb19c231dd71ec2",
+      "attempts": [
+        "ok"
+      ]
+    },
+    {
+      "job_id": "6867f4b7918abe9a",
+      "frame": 1760,
+      "shot_id": "s6-final-message",
+      "local_frame": 50,
+      "status": "succeeded",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run/stills/shot-23-s6-final-message/frame-001760-6867f4b7918abe9a.png",
+      "output_sha256": "e8555646e3fbdbdfb4d6c560990fdb6063abba8f2d012d7edd06407e9234e098",
+      "attempts": [
+        "ok"
+      ]
+    }
+  ],
+  "warnings": []
+}

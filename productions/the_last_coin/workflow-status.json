@@ -1,0 +1,401 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-28T15:24:11.204+00:00",
+  "derived_not_authoritative": true,
+  "production": {
+    "id": "the_last_coin",
+    "title": "THE LAST COIN",
+    "root": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin",
+    "canonical_sha256": "1857f917b8d0eeb951c8c802d2fea55072d837eff7280af289ec55b7f486166b",
+    "raw_sha256": "14a479e52754ba3d28d0b98112a339e2e4c87a2d04aec307a23fb2fb27a8bb6c",
+    "production_spec_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/production_spec.json",
+    "studio_production_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/studio_production.json",
+    "shot_manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/shot_manifest.json"
+  },
+  "current_stage": "review",
+  "completed_stages": [
+    "spec",
+    "stills",
+    "audio"
+  ],
+  "pending_operations": [
+    "review_approvals",
+    "finalize",
+    "verify_delivery"
+  ],
+  "blockers": [
+    {
+      "stage": "review",
+      "code": "review_pending",
+      "message": "8 frame(s) still require visual review and approval",
+      "severity": "error"
+    }
+  ],
+  "stages": {
+    "spec": {
+      "status": "completed",
+      "verified": true,
+      "production_id": "the_last_coin",
+      "title": "THE LAST COIN",
+      "production_spec_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/production_spec.json",
+      "studio_production_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/studio_production.json",
+      "shot_manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/shot_manifest.json",
+      "canonical_sha256": "1857f917b8d0eeb951c8c802d2fea55072d837eff7280af289ec55b7f486166b",
+      "raw_sha256": "14a479e52754ba3d28d0b98112a339e2e4c87a2d04aec307a23fb2fb27a8bb6c",
+      "source_format": "studio_production",
+      "stage1_evidence": [],
+      "issues": []
+    },
+    "stills": {
+      "status": "completed",
+      "verified": true,
+      "stale": false,
+      "resumable": false,
+      "thermal_aborted": false,
+      "run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2",
+      "run_id": "stage3-run-2",
+      "manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2/manifest.json",
+      "report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2/reports/stills-report.json",
+      "plan_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2/plan.json",
+      "request_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2/request.json",
+      "counts": {
+        "total": 8,
+        "succeeded": 8,
+        "cache_hit": 0,
+        "adopted_existing": 0,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "selection": {
+        "shot_ids": null,
+        "positions": null,
+        "frames": [
+          22,
+          68,
+          112,
+          138,
+          186,
+          226,
+          256,
+          299
+        ]
+      },
+      "composition": "StudioPreview",
+      "image_format": "png",
+      "production_sha256": "1857f917b8d0eeb951c8c802d2fea55072d837eff7280af289ec55b7f486166b",
+      "source_file_sha256": "14a479e52754ba3d28d0b98112a339e2e4c87a2d04aec307a23fb2fb27a8bb6c",
+      "frames": [
+        22,
+        68,
+        112,
+        138,
+        186,
+        226,
+        256,
+        299
+      ],
+      "reasons": [],
+      "evidence_verified": true,
+      "issues": [],
+      "candidate_count": 12
+    },
+    "review": {
+      "stage": "review",
+      "status": "needs_review",
+      "verified": false,
+      "stale": false,
+      "review_root": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review",
+      "ledger_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/review-ledger.json",
+      "contact_sheet_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/reports/stage3-run-2-20261228T152304-a8b9d70f/contact-sheet.json",
+      "counts": {
+        "approved": 0,
+        "rejected": 0,
+        "needs_review": 8,
+        "approval_stale": 0,
+        "unavailable": 0,
+        "total": 8
+      },
+      "approved_frames": [],
+      "pending_frames": [
+        22,
+        68,
+        112,
+        138,
+        186,
+        226,
+        256,
+        299
+      ],
+      "stale_frames": [],
+      "rejected_frames": [],
+      "issues": [
+        {
+          "code": "review_pending_approval",
+          "message": "0/8 selected frame(s) approved"
+        }
+      ]
+    },
+    "audio": {
+      "status": "completed",
+      "verified": true,
+      "handoff_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/audio_master/audio-handoff.json",
+      "handoff_sha256": "f62b003d1201c9540129176bb53d8761cb11f40b020eed00f44e57f40249f5b3",
+      "wav_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/audio-cache/masters/entries/de/de3b4fed365b19e815ea0914a08326f69cfa1154fc162cb4ff4ecd53b2de18a7/master.wav",
+      "wav_sha256": "04a979894a78b2ac80887784236127d2259b9f0a02ca2408238782d8f2175c43",
+      "aac_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/audio-cache/masters/entries/de/de3b4fed365b19e815ea0914a08326f69cfa1154fc162cb4ff4ecd53b2de18a7/delivery.m4a",
+      "aac_sha256": "6962dcc6f945f426b1dc218163ae19fa9cc4b8f616a193189737d7b8542b1deb",
+      "validation_status": "passed",
+      "delivery_codec": "aac",
+      "aac_ready": true,
+      "profile": "streaming",
+      "plan_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/audio_sources/audio_plan.json",
+      "issues": [],
+      "reasons": []
+    },
+    "production": {
+      "status": "pending",
+      "verified": false,
+      "stale": false,
+      "resumable": false,
+      "thermal_aborted": false,
+      "run_dir": null,
+      "run_id": null,
+      "workspace_root": null,
+      "output_path": null,
+      "output_sha256": null,
+      "output_size_bytes": null,
+      "reasons": [
+        "production_run_missing"
+      ],
+      "failures": []
+    },
+    "delivery": {
+      "status": "pending",
+      "verified": false,
+      "output_path": null,
+      "output_sha256": null,
+      "output_size_bytes": null,
+      "verification_source": null,
+      "reasons": [
+        "delivery_pending"
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "stage": "spec",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/studio_production.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 3035,
+      "sha256": "14a479e52754ba3d28d0b98112a339e2e4c87a2d04aec307a23fb2fb27a8bb6c",
+      "role": "studio_production",
+      "verified": true
+    },
+    {
+      "stage": "spec",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/production_spec.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 3035,
+      "sha256": "14a479e52754ba3d28d0b98112a339e2e4c87a2d04aec307a23fb2fb27a8bb6c",
+      "role": "production_spec",
+      "verified": true
+    },
+    {
+      "stage": "spec",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/shot_manifest.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 4248,
+      "sha256": "5b04769ee2cb6f4c08b23d20277b4ab6ba697acf251a5ab815c8f991ce4fbfb6",
+      "role": "shot_manifest",
+      "verified": true
+    },
+    {
+      "stage": "stills",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2/manifest.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 5928,
+      "sha256": "2dec358d3fca7821efa41dfa3d368604da5a052010e28366345c8aba9a3d65d5",
+      "role": "stage3_manifest",
+      "verified": true
+    },
+    {
+      "stage": "stills",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2/reports/stills-report.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 29369,
+      "sha256": "5ee11df4c12d3196e743dbb29e2b5c3b2a0e83c57ceb6a1642b686170e6dd3ff",
+      "role": "stage3_report",
+      "verified": true
+    },
+    {
+      "stage": "stills",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2/plan.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 6981,
+      "sha256": "843b9dff6f3f41b1b789045e13109f1d417cab1900a666e313900aad055cd51e",
+      "role": "stage3_plan",
+      "verified": true
+    },
+    {
+      "stage": "stills",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2/request.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 486,
+      "sha256": "f553f35e702dd20ff0e2b3af8eea93ada5a3b1a5ae615b59152922ce132ed854",
+      "role": "stage3_request",
+      "verified": true
+    },
+    {
+      "stage": "review",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/reports/stage3-run-2-20261228T152304-a8b9d70f/contact-sheet.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 11547,
+      "sha256": "5e82a45c2ee4fb2138301f45e989a7e0d28b0c294c8be322d1d76fc6e1ae61fc",
+      "role": "contact_sheet_report",
+      "verified": false
+    },
+    {
+      "stage": "audio",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/audio_master/audio-handoff.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 2337,
+      "sha256": "f62b003d1201c9540129176bb53d8761cb11f40b020eed00f44e57f40249f5b3",
+      "role": "audio_handoff",
+      "verified": true
+    },
+    {
+      "stage": "audio",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/audio-cache/masters/entries/de/de3b4fed365b19e815ea0914a08326f69cfa1154fc162cb4ff4ecd53b2de18a7/master.wav",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 1920078,
+      "sha256": "04a979894a78b2ac80887784236127d2259b9f0a02ca2408238782d8f2175c43",
+      "role": "audio_wav",
+      "verified": true
+    },
+    {
+      "stage": "audio",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/audio-cache/masters/entries/de/de3b4fed365b19e815ea0914a08326f69cfa1154fc162cb4ff4ecd53b2de18a7/delivery.m4a",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 202722,
+      "sha256": "6962dcc6f945f426b1dc218163ae19fa9cc4b8f616a193189737d7b8542b1deb",
+      "role": "audio_aac",
+      "verified": true
+    },
+    {
+      "stage": "audio",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/audio_sources/audio_plan.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 5796,
+      "sha256": "0a2c6a16a6eb742b6cdcf0e35520ba966f6b100057fb76b3aa9293a5f6b3e364",
+      "role": "audio_plan",
+      "verified": true
+    }
+  ],
+  "review_status": {
+    "status": "needs_review",
+    "counts": {
+      "approved": 0,
+      "rejected": 0,
+      "needs_review": 8,
+      "approval_stale": 0,
+      "unavailable": 0,
+      "total": 8
+    },
+    "approved_frames": [],
+    "pending_frames": [
+      22,
+      68,
+      112,
+      138,
+      186,
+      226,
+      256,
+      299
+    ],
+    "stale_frames": [],
+    "rejected_frames": [],
+    "review_root": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review",
+    "ledger_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/review-ledger.json",
+    "contact_sheet_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/reports/stage3-run-2-20261228T152304-a8b9d70f/contact-sheet.json",
+    "stale": false
+  },
+  "audio_status": {
+    "status": "completed",
+    "handoff_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/audio_master/audio-handoff.json",
+    "handoff_sha256": "f62b003d1201c9540129176bb53d8761cb11f40b020eed00f44e57f40249f5b3",
+    "validation_status": "passed",
+    "delivery_codec": "aac",
+    "aac_ready": true,
+    "aac_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/audio-cache/masters/entries/de/de3b4fed365b19e815ea0914a08326f69cfa1154fc162cb4ff4ecd53b2de18a7/delivery.m4a",
+    "aac_sha256": "6962dcc6f945f426b1dc218163ae19fa9cc4b8f616a193189737d7b8542b1deb",
+    "plan_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/audio_sources/audio_plan.json",
+    "issues": []
+  },
+  "video_status": {
+    "status": "pending",
+    "delivery_verified": false,
+    "delivery_status": "pending",
+    "output_path": null,
+    "output_sha256": null,
+    "output_size_bytes": null,
+    "verification_source": null,
+    "production_run_dir": null,
+    "production_report_path": null,
+    "production_manifest_path": null,
+    "video_reused": null,
+    "thermal_aborted": false,
+    "stale": false,
+    "video_cache": null,
+    "remux_cache": null
+  },
+  "next_recommended_action": "Inspect contact sheets and approve or reject selected frames; approval is a human decision and is never automatic. Pending review frames: 22, 68, 112, 138, 186, 226, 256, 299",
+  "next_valid_command": "python -m stickman_studio.pipeline.workflow review /home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin --action status --json",
+  "evidence_verification": {
+    "state": "partial",
+    "verified_at": "2026-12-28T15:24:11.204+00:00",
+    "failures": [],
+    "checks": {
+      "spec": {
+        "status": "completed",
+        "verified": true
+      },
+      "stills": {
+        "status": "completed",
+        "verified": true
+      },
+      "review": {
+        "status": "needs_review",
+        "verified": false
+      },
+      "audio": {
+        "status": "completed",
+        "verified": true
+      },
+      "production": {
+        "status": "pending",
+        "verified": false
+      },
+      "delivery": {
+        "status": "pending",
+        "verified": false
+      }
+    }
+  },
+  "integrity": {
+    "schema_version": "1.0",
+    "algorithm": "sha256",
+    "canonical_sha256": "51dc1b5c0df6401deac1584d1ae9bbf6b3d56a068a5823115382e389f96819a4"
+  }
+}

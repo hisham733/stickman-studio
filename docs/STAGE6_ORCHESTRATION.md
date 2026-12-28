@@ -45,6 +45,68 @@ accepts a deterministic schema-driven ProductionSpec; existing StudioProduction 
 is copied byte-identically into the run inputs and never modified. No LLM or creative
 generation is performed.
 
+## Graphics backend
+
+Rendering uses a configurable hybrid graphics backend (default preserves the historical
+SwiftShader path and emits no `--gl` flag):
+
+- `--graphics-profile deterministic|fast|auto` (default `deterministic`)
+- `--graphics-output-policy draft|pixel_locked` (default `pixel_locked`)
+
+`deterministic` is the exact SwiftShader path for pixel-locked masters. `fast`
+selects validated hardware ANGLE (NVIDIA preferred; Intel ICD fallback) and is allowed
+only with `draft`; `fast` + `pixel_locked` fails closed with
+`graphics_policy_conflict`. `auto` probes hardware for drafts and falls back to
+SwiftShader for `pixel_locked`. The resolved report is recorded in
+`reports/graphics.json` and the manifest; hardware encoding remains disabled.
+
+```text
+python -m stickman_studio.pipeline.production run ... --graphics-profile fast --graphics-output-policy draft
+python -m stickman_studio.pipeline.production run ... --graphics-profile auto --graphics-output-policy pixel_locked
+```
+
+## Thermal protection
+
+Every production render runs through the centralized Node thermal guard
+(`remotion-entry/scripts/thermal-guard.cjs`) before and during rendering. The Python
+orchestrator is a bridge to that implementation, so Stage 6 and the standalone
+`remotion-entry/scripts/graphics-backend.cjs` wrapper share sensor discovery, thresholds, and
+thermald handling.
+
+Defaults are conservative for the validated Dell Precision 5520 host:
+
+- preflight maximum: **75 °C**; continuous stop threshold: **90 °C** (before the
+  hardware's ~90 °C active trip point)
+- sample interval: **0.5 s**; failure limit: **2** consecutive failed samples
+- missing/invalid CPU sensor: **fail closed** (`--thermal-missing-sensor-policy fail`)
+- GPU monitoring: **off** by default (`--thermal-monitor-gpu` opts in; a missing GPU
+  sensor is only a warning)
+- thermald history: existing critical events are recorded as baseline; only **new**
+  critical events abort a render (`--thermal-no-thermald` disables the poller)
+
+```text
+python -m stickman_studio.pipeline.production run ... \
+  --thermal-preflight-max-c 72 --thermal-stop-c 88 --thermal-poll-seconds 0.25 \
+  --thermal-cpu-sensor /sys/class/hwmon/hwmon1/temp1_input \
+  --thermal-monitor-gpu --thermal-thermald-poll-seconds 2
+```
+
+`--thermal-disabled` (and the standalone `--thermal=off`/`--thermal-disabled`) records
+why protection was bypassed but is intended for diagnostics only; normal production
+must keep protection enabled. Thermal settings never enter `RenderSettings.to_dict()`
+or render/cache identity, so changing thresholds cannot invalidate approved video
+reuse. A preflight rejection (`thermal_preflight_rejected`), missing/invalid sensor
+(`thermal_sensor_unavailable` / `thermal_sensor_invalid`), or mid-render abort
+(`thermal_abort`) stops the job, cancels the renderer process tree, removes the partial
+video artifact, and fails closed. No thermal settings modify system fan/frequency
+policy, run sudo, or change drivers.
+
+Reports are written to `reports/thermal.json` and embedded in
+`production-report.json` (`thermal`) and manifest outputs, with start/max/end
+temperatures, threshold checks, sensor/thermald state, abort reason, failed samples,
+and monitoring overhead. The standalone wrapper reports the same `thermal` block and
+accepts `--thermal-report PATH`.
+
 ## Final workflow
 
 1. Capability probe (tools, `StudioPreview === StudioFilm`/shared `StudioShotRenderer`,

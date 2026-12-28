@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0",
+  "production_id": "the_last_coin",
+  "production_title": "THE LAST COIN",
+  "production_sha256": "1857f917b8d0eeb951c8c802d2fea55072d837eff7280af289ec55b7f486166b",
+  "production_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/studio_production.json",
+  "source_file_sha256": "14a479e52754ba3d28d0b98112a339e2e4c87a2d04aec307a23fb2fb27a8bb6c",
+  "source_file_size": 3035,
+  "composition": "StudioPreview",
+  "image_format": "png",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total_frames": 300,
+  "targets": [
+    {
+      "frame": 22,
+      "shot_id": "s1-quiet-street",
+      "shot_index": 0,
+      "template_id": "insert",
+      "local_frame": 22,
+      "expected_width": 1080,
+      "expected_height": 1920
+    },
+    {
+      "frame": 68,
+      "shot_id": "s2-last-coin",
+      "shot_index": 1,
+      "template_id": "insert",
+      "local_frame": 23,
+      "expected_width": 1080,
+      "expected_height": 1920
+    },
+    {
+      "frame": 104,
+      "shot_id": "s3-insert-coin",
+      "shot_index": 2,
+      "template_id": "insert",
+      "local_frame": 14,
+      "expected_width": 1080,
+      "expected_height": 1920
+    },
+    {
+      "frame": 138,
+      "shot_id": "s4-stuck-can",
+      "shot_index": 3,
+      "template_id": "insert",
+      "local_frame": 18,
+      "expected_width": 1080,
+      "expected_height": 1920
+    },
+    {
+      "frame": 186,
+      "shot_id": "s5-shake-machine",
+      "shot_index": 4,
+      "template_id": "insert",
+      "local_frame": 21,
+      "expected_width": 1080,
+      "expected_height": 1920
+    },
+    {
+      "frame": 226,
+      "shot_id": "s6-give-up",
+      "shot_index": 5,
+      "template_id": "insert",
+      "local_frame": 16,
+      "expected_width": 1080,
+      "expected_height": 1920
+    },
+    {
+      "frame": 256,
+      "shot_id": "s7-can-drops",
+      "shot_index": 6,
+      "template_id": "insert",
+      "local_frame": 16,
+      "expected_width": 1080,
+      "expected_height": 1920
+    },
+    {
+      "frame": 286,
+      "shot_id": "s8-storm-drain",
+      "shot_index": 7,
+      "template_id": "insert",
+      "local_frame": 16,
+      "expected_width": 1080,
+      "expected_height": 1920
+    }
+  ],
+  "production_payload": {
+    "schema_version": "1.0",
+    "id": "the_last_coin",
+    "title": "THE LAST COIN",
+    "subtitle": "A Stickman Studio production",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "backgroundColor": "#070a16",
+    "characters": {
+      "man": {
+        "libraryId": "hero",
+        "name": "The Man",
+        "accessory": "hood",
+        "palette": {
+          "body": "#2e4260",
+          "skin": "#e0b48a",
+          "accent": "#3d5f8f",
+          "outline": "#0a0d14"
+        },
+        "headShape": "round",
+        "scale": 1.0,
+        "defaultPose": "stand",
+        "defaultExpression": "sad",
+        "defaultMotion": "idle"
+      }
+    },
+    "shots": [
+      {
+        "id": "s1-quiet-street",
+        "template": "insert",
+        "title": "A Quiet Street",
+        "durationInFrames": 45,
+        "backdrop": "street",
+        "accent": "#5b7cff",
+        "characters": [],
+        "props": [],
+        "params": {
+          "scene": 1,
+          "theLastCoin": true
+        }
+      },
+      {
+        "id": "s2-last-coin",
+        "template": "insert",
+        "title": "One Last Coin",
+        "durationInFrames": 45,
+        "backdrop": "street",
+        "accent": "#ffc857",
+        "characters": [],
+        "props": [],
+        "params": {
+          "scene": 2,
+          "theLastCoin": true
+        }
+      },
+      {
+        "id": "s3-insert-coin",
+        "template": "insert",
+        "title": "Insert Coin",
+        "durationInFrames": 30,
+        "backdrop": "street",
+        "accent": "#ffb347",
+        "characters": [],
+        "props": [],
+        "params": {
+          "scene": 3,
+          "theLastCoin": true
+        }
+      },
+      {
+        "id": "s4-stuck-can",
+        "template": "insert",
+        "title": "Stuck",
+        "durationInFrames": 45,
+        "backdrop": "street",
+        "accent": "#ff9d5c",
+        "characters": [],
+        "props": [],
+        "params": {
+          "scene": 4,
+          "theLastCoin": true
+        }
+      },
+      {
+        "id": "s5-shake-machine",
+        "template": "insert",
+        "title": "Shake",
+        "durationInFrames": 45,
+        "backdrop": "street",
+        "accent": "#ff7a59",
+        "characters": [],
+        "props": [],
+        "params": {
+          "scene": 5,
+          "theLastCoin": true
+        }
+      },
+      {
+        "id": "s6-give-up",
+        "template": "insert",
+        "title": "Give Up",
+        "durationInFrames": 30,
+        "backdrop": "street",
+        "accent": "#61728f",
+        "characters": [],
+        "props": [],
+        "params": {
+          "scene": 6,
+          "theLastCoin": true
+        }
+      },
+      {
+        "id": "s7-can-drops",
+        "template": "insert",
+        "title": "Finally",
+        "durationInFrames": 30,
+        "backdrop": "street",
+        "accent": "#ffd27a",
+        "characters": [],
+        "props": [],
+        "params": {
+          "scene": 7,
+          "theLastCoin": true
+        }
+      },
+      {
+        "id": "s8-storm-drain",
+        "template": "insert",
+        "title": "The Storm Drain",
+        "durationInFrames": 30,
+        "backdrop": "street",
+        "accent": "#8fb3ff",
+        "characters": [],
+        "props": [],
+        "params": {
+          "scene": 8,
+          "theLastCoin": true
+        }
+      }
+    ]
+  },
+  "identity_version": "3.0",
+  "identity_mode": "whole-production-conservative",
+  "identity_coverage": {
+    "schema_version": "3.0",
+    "namespace": "stickman-stills-v3",
+    "identity_mode": "whole-production-conservative",
+    "mode_reasons": [
+      "shot_index_or_count_dependency"
+    ],
+    "dependency_complete": true,
+    "missing_dependencies": [],
+    "remotion_source_tree_sha256": "e4606ec18728c30556bee96914838353215a219c4cf7f575fca834bddcf914a8",
+    "public_asset_tree_sha256": "b8d234670c01d2d1ed5f85dc8cb9bd79756ff7a02412c35f962d00731f39b947",
+    "external_composition_sources_sha256": "24b14882a53b027c9e124c694b1b72df575ec57c44e7a8dc081f9c70570cbdbe",
+    "fonts_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "system_fonts_sha256": "91405c6e73a3def602f759b6aefc139ef8258cd34c8ba0e81de56567a1896961",
+    "system_font_file_count": 2617,
+    "package_json_sha256": "dac39cfc09ede1ef50fe4cafbb0d0e8c7db20cca02ff140c4ed362a0fc125913",
+    "package_lock_sha256": "3e796ed6642ebd15ecefdbc8fb15c3a732dc92e77530a8c5109112e3f8322fbf",
+    "graphics_profile": "deterministic",
+    "graphics_output_policy": "pixel_locked",
+    "timeline_safety": {
+      "schema_version": "1.0",
+      "profile_version": "studio-local-frame-v1",
+      "safe": false,
+      "reasons": [
+        "shot_index_or_count_dependency"
+      ],
+      "checked_file_count": 29
+    }
+  }
+}

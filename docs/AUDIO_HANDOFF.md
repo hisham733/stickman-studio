@@ -43,14 +43,22 @@ The production workflow must:
    changed video frames, or failed post-remux AAC validation) as blocking; do not
    silently fall back to video rendering.
 
-Stage 5 never edits renderer code. A future renderer-side integration that consumes
-this handoff directly would require separate approval to change a previous stage.
+Stage 5 never edits renderer code. Stage 6 now consumes this handoff through its
+G5 gate: it requires an AAC delivery profile and validated actual AAC stream
+(WAV-only handoffs fail closed), and validated copy-only remux/integrity checks.
+Unified workflow usage is documented in `docs/PRODUCTION_QUICKSTART.md`
+(`python -m stickman_studio.pipeline.workflow audio ...`).
 
 ## CLI examples
 
 ```text
 python -m stickman_studio.pipeline.audio validate RUN_AUDIO.wav \
   --plan audio-plan.json --profile streaming --json
+
+# unified workflow equivalent (dry-run by default; add --execute):
+python -m stickman_studio.pipeline.workflow audio productions/<id> \
+  --action master --plan productions/<id>/audio_sources/audio_plan.json \
+  --handoff productions/<id>/audio_master/audio-handoff.json --json
 
 python -m stickman_studio.pipeline.audio master \
   --input source.wav --profile streaming --handoff handoff.json --json

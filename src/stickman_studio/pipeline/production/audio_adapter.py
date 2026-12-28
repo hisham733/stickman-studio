@@ -26,6 +26,7 @@ from ..audio.remux import run_remux
 from ..audio.validators import validate_audio_metrics
 from .errors import AudioAdapterError, AudioEncoderForbiddenError
 from .models import GateIssue, RemuxStageResult
+from .video_integrity import VideoVerificationLedger
 
 
 def validate_copy_only_command(command: list[str], tools: AudioToolConfig) -> None:
@@ -360,6 +361,7 @@ def perform_audio_remux(
     timeline: dict[str, Any],
     tools: AudioToolConfig,
     cancel_event: threading.Event | None = None,
+    verification_ledger: VideoVerificationLedger | None = None,
 ) -> RemuxStageResult:
     if handoff.aac_path is None:
         raise AudioAdapterError("handoff AAC path is required", code="audio_aac_missing")
@@ -380,7 +382,17 @@ def perform_audio_remux(
     try:
         started = time.monotonic()
         try:
-            before = decoded_video_frame_fingerprint(video_path, tools=tools, runner=probe_runner)
+            if verification_ledger is not None:
+                before = verification_ledger.verify(
+                    video_path,
+                    tools=tools,
+                    runner=probe_runner,
+                    source="audio_remux_before",
+                )
+            else:
+                before = decoded_video_frame_fingerprint(
+                    video_path, tools=tools, runner=probe_runner
+                )
             before_fp, before_count = before.fingerprint, before.frame_count
         except Exception as exc:
             issues.append(GateIssue("error", "video_integrity_failed", "video", str(exc)))

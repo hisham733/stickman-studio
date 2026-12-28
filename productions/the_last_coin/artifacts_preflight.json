@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-28T15:13:24.041+00:00",
+  "ok": true,
+  "command": "preflight",
+  "production_id": "the_last_coin",
+  "current_stage": "stills",
+  "checks": [
+    {
+      "name": "production_spec",
+      "ok": true,
+      "detail": {
+        "status": "completed",
+        "verified": true,
+        "production_id": "the_last_coin",
+        "title": "THE LAST COIN",
+        "production_spec_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/production_spec.json",
+        "studio_production_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/studio_production.json",
+        "shot_manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/shot_manifest.json",
+        "canonical_sha256": "1857f917b8d0eeb951c8c802d2fea55072d837eff7280af289ec55b7f486166b",
+        "raw_sha256": "14a479e52754ba3d28d0b98112a339e2e4c87a2d04aec307a23fb2fb27a8bb6c",
+        "source_format": "studio_production",
+        "stage1_evidence": [],
+        "issues": []
+      }
+    },
+    {
+      "name": "node_binary",
+      "ok": true,
+      "detail": "node"
+    },
+    {
+      "name": "remotion_cli",
+      "ok": true,
+      "detail": "/home/hisham/Desktop/new_div/stickman-studio/remotion-entry/node_modules/@remotion/cli/remotion-cli.js"
+    },
+    {
+      "name": "remotion_entry",
+      "ok": true,
+      "detail": "/home/hisham/Desktop/new_div/stickman-studio/remotion-entry/src/index.ts"
+    },
+    {
+      "name": "studio_entry",
+      "ok": true,
+      "detail": "/home/hisham/Desktop/new_div/stickman-studio/remotion-entry/src/studio/index.ts"
+    },
+    {
+      "name": "ffmpeg_binary",
+      "ok": true,
+      "detail": "ffmpeg"
+    },
+    {
+      "name": "ffprobe_binary",
+      "ok": true,
+      "detail": "ffprobe"
+    }
+  ],
+  "blockers": [],
+  "critical_blockers": [],
+  "caches": {
+    "stills": {
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/.cache/stickman-studio/stills-cache/.stickman-stills-cache.json",
+      "present": true,
+      "owner": "stickman-studio:stills-cache",
+      "readable": true
+    },
+    "audio": {
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/.cache/stickman-studio/audio/.stickman-stills-audio.json",
+      "present": false,
+      "owner": null,
+      "readable": false
+    },
+    "video": {
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/.cache/stickman-studio/video/.stickman-video-cache.json",
+      "present": false,
+      "owner": null,
+      "readable": false
+    },
+    "final_mux": {
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/.cache/stickman-studio/video/final-mux/.stickman-final-mux-cache.json",
+      "present": false,
+      "owner": null,
+      "readable": false
+    }
+  },
+  "cache_policy": {
+    "read_only": true,
+    "modified": false,
+    "reuse_guidelines": "Reuse verified stage outputs and existing Stage 3-6 caches; never delete or mutate caches from workflow status or preflight."
+  },
+  "thermal": {
+    "enabled": true,
+    "preflight_max_c": 75.0,
+    "stop_c": 90.0,
+    "poll_seconds": 0.5,
+    "missing_sensor_policy": "fail",
+    "sensor_failure_limit": 2,
+    "defaults": {
+      "preflight_max_c": 75.0,
+      "stop_c": 90.0,
+      "poll_seconds": 0.5,
+      "sensor_failure_limit": 2
+    }
+  },
+  "graphics": {
+    "default_profile": "deterministic",
+    "default_output_policy": "pixel_locked",
+    "hardware_acceleration_policy": "opt_in_draft_only"
+  },
+  "feature_activation": {
+    "deterministic_swiftshader_pixel_locked": {
+      "status": "active_default",
+      "detail": "default Stage 6 graphics path; hardware acceleration is disabled for masters"
+    },
+    "thermal_protection_stage6": {
+      "status": "active_default",
+      "detail": "fail-closed 75 C preflight / 90 C stop with missing CPU sensor failure"
+    },
+    "incremental_stills_cache_v3": {
+      "status": "active_default_when_dependencies_complete",
+      "detail": "Stage 3 still identity/cache; legacy cache markers remain readable"
+    },
+    "review_page_cache": {
+      "status": "active_default",
+      "detail": "Stage 4 contact-sheet page cache and additive v2 approval ledger"
+    },
+    "video_output_cache": {
+      "status": "active_default_when_contract_complete",
+      "detail": "content-addressed video-only cache; fails closed without complete dependencies"
+    },
+    "final_mux_cache": {
+      "status": "active_default_when_contract_complete",
+      "detail": "narrow copy-only final mux cache after validated QA"
+    },
+    "prepared_bundle_cache": {
+      "status": "active_default_when_compatible",
+      "detail": "execution-only bundle reuse with entry fallback"
+    },
+    "batch_stills": {
+      "status": "opt_in_unverified_real_equivalence",
+      "detail": "requires --batch-stills; per-job path stays default pending visual validation"
+    },
+    "hardware_graphics_fast": {
+      "status": "opt_in_draft_only",
+      "detail": "fast ANGLE requires draft output policy; pixel_locked conflict is refused"
+    },
+    "adaptive_concurrency_auto": {
+      "status": "opt_in_unavailable_without_measurements",
+      "detail": "auto falls back to 1 when benchmark history is absent"
+    },
+    "svg_optimization_candidates": {
+      "status": "not_wired_awaiting_real_validation",
+      "detail": "isolated library components are not wired into approved compositions"
+    },
+    "cache_maintenance_cleanup": {
+      "status": "opt_in_explicit_apply",
+      "detail": "read-only by default; cleanup requires explicit --apply and policy"
+    }
+  },
+  "read_only": true,
+  "executed": false,
+  "expensive_operations_skipped": true,
+  "subprocesses_started": false
+}

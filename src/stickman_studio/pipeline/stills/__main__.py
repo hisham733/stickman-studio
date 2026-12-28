@@ -11,6 +11,19 @@ from pathlib import Path
 from typing import Any, cast
 
 from ..manifest import ManifestError
+from ..production.concurrency import (
+    DEFAULT_CONCURRENCY_PROFILE,
+    VALID_CONCURRENCY_PROFILES,
+)
+from ..production.thermal import (
+    DEFAULT_POLL_SECONDS,
+    DEFAULT_PREFLIGHT_MAX_C,
+    DEFAULT_SENSOR_FAILURE_LIMIT,
+    DEFAULT_STOP_C,
+    DEFAULT_THERMALD_POLL_SECONDS,
+    VALID_MISSING_SENSOR_POLICIES,
+    ThermalSettings,
+)
 from .models import (
     COMPOSITION_NAMES,
     SUPPORTED_STILL_FORMATS,
@@ -54,7 +67,42 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--run-dir", type=Path, help="Owned run directory (reuse to resume)")
     parser.add_argument("--runs-root", type=Path)
     parser.add_argument("--cache-dir", type=Path)
-    parser.add_argument("--max-workers", type=int, default=1)
+    parser.add_argument("--max-workers", type=int, default=None)
+    parser.add_argument(
+        "--concurrency-profile",
+        choices=VALID_CONCURRENCY_PROFILES,
+        default=DEFAULT_CONCURRENCY_PROFILE,
+    )
+    parser.add_argument("--concurrency-history", type=Path)
+    parser.add_argument(
+        "--thermal-protection",
+        action="store_true",
+        help="Enable the shared Stage 7.3.1 thermal guard for batch still workers",
+    )
+    parser.add_argument(
+        "--thermal-preflight-max-c", type=float, default=DEFAULT_PREFLIGHT_MAX_C
+    )
+    parser.add_argument("--thermal-stop-c", type=float, default=DEFAULT_STOP_C)
+    parser.add_argument("--thermal-poll-seconds", type=float, default=DEFAULT_POLL_SECONDS)
+    parser.add_argument("--thermal-monitor-gpu", action="store_true")
+    parser.add_argument("--thermal-cpu-sensor", type=Path, default=None)
+    parser.add_argument("--thermal-gpu-sensor", type=Path, default=None)
+    parser.add_argument(
+        "--thermal-missing-sensor-policy",
+        choices=VALID_MISSING_SENSOR_POLICIES,
+        default="fail",
+    )
+    parser.add_argument(
+        "--thermal-sensor-failure-limit",
+        type=int,
+        default=DEFAULT_SENSOR_FAILURE_LIMIT,
+    )
+    parser.add_argument("--thermal-no-thermald", action="store_true")
+    parser.add_argument(
+        "--thermal-thermald-poll-seconds",
+        type=float,
+        default=DEFAULT_THERMALD_POLL_SECONDS,
+    )
     parser.add_argument("--timeout-seconds", type=float, default=120.0)
     parser.add_argument("--max-retries", type=int, default=0)
     parser.add_argument("--retry-backoff-seconds", type=float, default=0.25)
@@ -64,6 +112,35 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--remotion-entry", type=Path)
     parser.add_argument("--remotion-entry-root", type=Path)
     parser.add_argument("--browser-executable", type=Path)
+    parser.add_argument(
+        "--batch-stills",
+        action="store_true",
+        help=(
+            "Opt-in one-browser batch still path "
+            "(requires real visual equivalence verification before default)"
+        ),
+    )
+    parser.add_argument("--batch-helper-script", type=Path)
+    parser.add_argument("--bundle-cache-dir", type=Path)
+    parser.add_argument("--no-bundle-cache", action="store_true")
+    parser.add_argument(
+        "--external-composition-source", action="append", type=Path, default=[]
+    )
+    parser.add_argument("--public-dir", action="append", type=Path, default=[])
+    parser.add_argument("--font-path", action="append", type=Path, default=[])
+    parser.add_argument("--system-font-dir", action="append", type=Path, default=None)
+    parser.add_argument(
+        "--graphics-profile",
+        choices=("deterministic", "fast", "auto"),
+        default="deterministic",
+    )
+    parser.add_argument(
+        "--graphics-output-policy",
+        choices=("draft", "pixel_locked"),
+        default="pixel_locked",
+    )
+    parser.add_argument("--capability-cache-dir", type=Path)
+    parser.add_argument("--no-capability-cache", action="store_true")
     parser.add_argument(
         "--protected-root",
         action="append",
@@ -102,12 +179,31 @@ def _config_from_args(args: argparse.Namespace) -> StillsConfig:
         else None
     )
     protected = tuple(Path(item).expanduser().resolve() for item in args.protected_root)
+    thermal: ThermalSettings | None = None
+    if args.thermal_protection:
+        thermal = ThermalSettings(
+            enabled=True,
+            preflight_max_c=args.thermal_preflight_max_c,
+            stop_c=args.thermal_stop_c,
+            poll_seconds=args.thermal_poll_seconds,
+            monitor_gpu=args.thermal_monitor_gpu,
+            cpu_sensor_path=args.thermal_cpu_sensor,
+            gpu_sensor_path=args.thermal_gpu_sensor,
+            missing_sensor_policy=args.thermal_missing_sensor_policy,
+            sensor_failure_limit=args.thermal_sensor_failure_limit,
+            thermald_enabled=not args.thermal_no_thermald,
+            thermald_poll_seconds=args.thermal_thermald_poll_seconds,
+        )
     return StillsConfig(
         remotion_cli=remotion_cli,
         remotion_entry=remotion_entry,
         remotion_entry_root=entry_root,
         node_binary=args.node_binary,
-        max_workers=args.max_workers,
+        max_workers=args.max_workers if args.max_workers is not None else 1,
+        max_workers_explicit=args.max_workers is not None,
+        concurrency_profile=args.concurrency_profile,
+        concurrency_history_path=args.concurrency_history,
+        thermal=thermal,
         timeout_seconds=args.timeout_seconds,
         max_retries=args.max_retries,
         retry_backoff_seconds=args.retry_backoff_seconds,
@@ -116,6 +212,20 @@ def _config_from_args(args: argparse.Namespace) -> StillsConfig:
         runs_root=args.runs_root,
         browser_executable=browser_executable,
         protected_roots=protected,
+        external_composition_sources=tuple(args.external_composition_source),
+        public_dirs=tuple(args.public_dir),
+        font_paths=tuple(args.font_path),
+        system_font_dirs=(
+            tuple(args.system_font_dir) if args.system_font_dir is not None else None
+        ),
+        graphics_profile=args.graphics_profile,
+        graphics_output_policy=args.graphics_output_policy,
+        batch_stills=args.batch_stills,
+        batch_helper_script=args.batch_helper_script,
+        bundle_cache_dir=args.bundle_cache_dir,
+        disable_bundle_cache=args.no_bundle_cache,
+        capability_cache_dir=args.capability_cache_dir,
+        use_capability_cache=not args.no_capability_cache,
     )
 
 

@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+import shutil
 import threading
+import time
 from dataclasses import replace
 from pathlib import Path
 from typing import Any, Literal
 
 from ...utils.files import atomic_write_json, sha256_file
 from ..audio.models import AudioHandoff
-from ..audio.probe import decoded_video_frame_fingerprint
+from ..audio.remux import build_remux_command
 from ..journal import RunJournal
 from ..manifest import (
     ExecutionManifest,
@@ -28,7 +30,16 @@ from .errors import (
     ProductionWorkspaceError,
     VideoRenderError,
 )
+from .final_mux_cache import (
+    FINAL_MUX_IDENTITY_VERSION,
+    FinalMuxCache,
+    FinalMuxCacheEntry,
+    FinalMuxIdentity,
+    build_final_mux_identity,
+    remux_command_configuration,
+)
 from .gates import GateEvaluation, evaluate_gates
+from .graphics import probe_graphics
 from .interfaces import fingerprint_abs, read_json_object
 from .models import (
     PRODUCTION_SCHEMA_VERSION,
@@ -39,6 +50,8 @@ from .models import (
     ProductionPlan,
     ProductionReport,
     ProductionRequest,
+    RemuxStageResult,
+    RenderSettings,
     StudioProductionSnapshot,
     VideoRenderResult,
     VideoReuseIdentity,
@@ -46,7 +59,21 @@ from .models import (
 from .planner import build_plan
 from .qa import final_mp4_qa, video_only_qa
 from .reports import write_gate_report, write_production_report
+from .thermal import summarize_thermal_report
 from .timing import build_timing_report
+from .video_cache import (
+    VideoArtifactEvidence,
+    VideoCache,
+    VideoCacheEntry,
+    build_artifact_identity_payload,
+)
+from .video_contract import (
+    VIDEO_CACHE_NAMESPACE,
+    VIDEO_OUTPUT_CONTRACT_SCHEMA_VERSION,
+    VideoOutputContract,
+    build_video_output_contract,
+)
+from .video_integrity import VideoVerificationError, VideoVerificationLedger
 from .video_renderer import render_video_only
 from .workspace import ProductionWorkspace, ensure_destination, publish_exclusive
 
@@ -144,8 +171,10 @@ def _identity_for(
     video_path: Path,
     decoded_fingerprint: str,
     frame_count: int,
+    *,
+    render_settings: RenderSettings | None = None,
 ) -> VideoReuseIdentity:
-    render = resolved_render_settings(request)
+    render = render_settings or resolved_render_settings(request)
     from ..manifest import canonical_sha256
 
     sha, size = fingerprint_abs(video_path)
@@ -179,6 +208,120 @@ def _reuse_candidate(
     if workspace_video.is_file() and workspace_identity.is_file():
         return workspace_video, workspace_identity
     return None, None
+
+
+def _project_root_for(request: ProductionRequest) -> Path:
+    return (
+        Path(request.project_root).expanduser().resolve()
+        if request.project_root is not None
+        else Path.cwd().resolve()
+    )
+
+
+def _video_cache_for(request: ProductionRequest) -> VideoCache:
+    render = resolved_render_settings(request)
+    return VideoCache(
+        render.video_cache_dir,
+        project_root=_project_root_for(request),
+        enabled=render.video_cache_enabled,
+    )
+
+
+def _final_mux_cache_for(request: ProductionRequest) -> FinalMuxCache:
+    render = resolved_render_settings(request)
+    return FinalMuxCache(
+        render.final_mux_cache_dir,
+        project_root=_project_root_for(request),
+        enabled=render.final_mux_cache_enabled,
+    )
+
+
+def _build_contract_with_graphics(
+    plan: ProductionPlan,
+    request: ProductionRequest,
+    caps: CapabilityReport,
+    graphics_report: dict[str, Any],
+) -> VideoOutputContract:
+    render = resolved_render_settings(request)
+    return build_video_output_contract(
+        plan=plan,
+        caps=caps,
+        request=request,
+        render_settings=render,
+        graphics_report=graphics_report,
+    )
+
+
+def _resolve_current_contract(
+    plan: ProductionPlan,
+    request: ProductionRequest,
+    caps: CapabilityReport,
+) -> tuple[VideoOutputContract | None, dict[str, Any] | None, dict[str, Any]]:
+    render = resolved_render_settings(request)
+    metrics: dict[str, Any] = {
+        "graphics_probe_ok": False,
+        "graphics_probe_ms": 0.0,
+        "contract_build_ms": 0.0,
+    }
+    if render.remotion_entry_root is None:
+        metrics["reason"] = "remotion_entry_root_missing"
+        return None, None, metrics
+    started = time.monotonic()
+    try:
+        graphics_report = probe_graphics(
+            render.graphics,
+            entry_root=render.remotion_entry_root,
+            node_binary=render.node_binary,
+        )
+    except Exception as exc:
+        metrics["graphics_probe_ms"] = round((time.monotonic() - started) * 1000.0, 3)
+        metrics["reason"] = f"graphics_probe_failed:{getattr(exc, 'code', type(exc).__name__)}"
+        return None, None, metrics
+    metrics["graphics_probe_ms"] = round((time.monotonic() - started) * 1000.0, 3)
+    metrics["graphics_probe_ok"] = True
+    build_started = time.monotonic()
+    try:
+        contract = _build_contract_with_graphics(plan, request, caps, graphics_report)
+    except Exception as exc:
+        metrics["contract_build_ms"] = round((time.monotonic() - build_started) * 1000.0, 3)
+        metrics["reason"] = f"contract_build_failed:{type(exc).__name__}"
+        return None, graphics_report, metrics
+    metrics["contract_build_ms"] = round((time.monotonic() - build_started) * 1000.0, 3)
+    metrics["dependency_complete"] = contract.dependency_complete
+    metrics["missing_dependencies"] = list(contract.missing_dependencies)
+    return contract, graphics_report, metrics
+
+
+def _artifact_evidence(
+    *,
+    contract: VideoOutputContract,
+    video_sha256: str,
+    video_size_bytes: int,
+    decoded_frame_fingerprint: str,
+    frame_count: int,
+    validation: dict[str, Any],
+    provenance: dict[str, Any],
+) -> VideoArtifactEvidence:
+    toolchain = {
+        **dict(contract.renderer),
+        "stage2_source_tree_sha256": contract.stage2_source_tree_sha256,
+        "toolchain_fingerprint": contract.toolchain_fingerprint,
+        "dependencies": contract.dependencies,
+    }
+    return VideoArtifactEvidence(
+        video_sha256=video_sha256,
+        video_size_bytes=video_size_bytes,
+        decoded_frame_fingerprint=decoded_frame_fingerprint,
+        frame_count=frame_count,
+        duration_seconds=contract.duration_seconds,
+        width=contract.width,
+        height=contract.height,
+        fps=float(contract.fps),
+        graphics_backend=dict(contract.graphics),
+        toolchain=toolchain,
+        validation=dict(validation),
+        provenance=dict(provenance),
+    )
 
 
 def _manifest_fingerprint(path: Path, root: Path) -> FileFingerprint:
@@ -224,6 +367,9 @@ def _write_final_manifest(
         workspace.reports_dir / "timing.json",
         workspace.reports_dir / "timing.md",
         workspace.reports_dir / "gate-report.json",
+        workspace.reports_dir / "graphics.json",
+        workspace.reports_dir / "thermal.json",
+        workspace.reports_dir / "concurrency.json",
     ):
         if report_path and Path(report_path).is_file():
             outputs.append(Path(report_path))
@@ -319,6 +465,7 @@ def run_production(
     status: str = "failed"
     issues: list[GateIssue] = []
     video_result: VideoRenderResult | None = None
+    thermal_result: dict[str, Any] | None = None
     video_path: Path | None = None
     remux_result = None
     final_qa: dict[str, Any] | None = None
@@ -326,6 +473,40 @@ def run_production(
     output_sha: str | None = None
     output_size: int | None = None
     warnings: list[str] = []
+    ledger = VideoVerificationLedger()
+    video_cache_report: dict[str, Any] = {
+        "cache_hit": False,
+        "reason": "not_evaluated",
+        "schema_version": VIDEO_OUTPUT_CONTRACT_SCHEMA_VERSION,
+        "namespace": VIDEO_CACHE_NAMESPACE,
+        "key": None,
+        "invalidation_reasons": [],
+        "video_reuse_source": "none",
+        "render_skipped": False,
+        "render_executed": False,
+        "lookup_ms": 0.0,
+        "verification_ms": 0.0,
+        "bytes_read": 0,
+        "bytes_reused": 0,
+        "bytes_stored": 0,
+        "measured": True,
+    }
+    remux_cache_report: dict[str, Any] = {
+        "cache_hit": False,
+        "reason": "not_evaluated",
+        "schema_version": FINAL_MUX_IDENTITY_VERSION,
+        "key": None,
+        "remux_reused": False,
+        "remux_executed": False,
+        "lookup_ms": 0.0,
+        "verification_ms": 0.0,
+        "bytes_read": 0,
+        "bytes_reused": 0,
+        "bytes_stored": 0,
+        "measured": True,
+    }
+    video_reuse_source = "none"
+    video_rendered = False
     state: dict[str, Any] = {"run_id": workspace.run_id, "status": "planned"}
     try:
         with journal:
@@ -350,7 +531,13 @@ def run_production(
                     "active" if plan.review_policy == "required_for_selected" else "not_applicable"
                 )
             with journal.stage("gate"):
-                gate_eval = evaluate_gates(plan, request, caps, workspace)
+                gate_eval = evaluate_gates(
+                    plan,
+                    request,
+                    caps,
+                    workspace,
+                    verification_ledger=ledger,
+                )
                 gate_results = gate_eval.gate_results
                 gate_ok = gate_eval.ok
                 _gate_report_from_evaluation(plan, workspace, gate_eval, invocation_id)
@@ -366,29 +553,167 @@ def run_production(
             if not gate_ok:
                 issues.extend(gate_eval.issues)
                 status = "failed"
+                if request.reuse_video_path is not None:
+                    video_cache_report["reason"] = "explicit_reuse_failed"
+                elif any(issue.code == "video_identity_mismatch" for issue in gate_eval.issues):
+                    video_cache_report["reason"] = "workspace_reuse_invalid"
             else:
                 handoff = gate_eval.handoff
-                reuse_path, _ = _reuse_candidate(request, workspace)
+                render_settings = resolved_render_settings(request)
+                contract: VideoOutputContract | None = None
+                graphics_report_for_render: dict[str, Any] | None = None
+                contract_metrics: dict[str, Any] = {}
+                reuse_path = gate_eval.reuse_video_path
+                reuse_sha = gate_eval.reuse_video_sha256
+                reuse_size = gate_eval.reuse_video_size_bytes
+                reuse_fp = gate_eval.reuse_decoded_frame_fingerprint
+                reuse_frames = gate_eval.reuse_frame_count
+                reuse_source = gate_eval.reuse_source
+                if reuse_path is None and gate_eval.reuse_identity is not None:
+                    candidate_path, _ = _reuse_candidate(request, workspace)
+                    if candidate_path is not None:
+                        reuse_path = candidate_path
+                        reuse_sha = gate_eval.reuse_identity.video_sha256
+                        reuse_size = gate_eval.reuse_identity.video_size_bytes
+                        reuse_fp = gate_eval.reuse_identity.decoded_frame_fingerprint
+                        reuse_frames = gate_eval.reuse_identity.frame_count
+                        reuse_source = "legacy_gate_reuse"
+                if reuse_path is None and request.reuse_video_path is None:
+                    cache = _video_cache_for(request)
+                    if not render_settings.video_cache_enabled:
+                        video_cache_report.update({"reason": "disabled", "cache_hit": False})
+                    elif render_settings.serve_url:
+                        video_cache_report.update(
+                            {
+                                "reason": "explicit_serve_url_unverified",
+                                "cache_hit": False,
+                                "invalidation_reasons": ["explicit_serve_url_unverified"],
+                            }
+                        )
+                    else:
+                        marker_ok, marker_reason = cache.marker_status()
+                        if not marker_ok:
+                            video_cache_report.update(
+                                {"reason": marker_reason, "cache_hit": False}
+                            )
+                        else:
+                            contract, graphics_report_for_render, contract_metrics = (
+                                _resolve_current_contract(plan, request, caps)
+                            )
+                            if contract is None:
+                                video_cache_report.update(
+                                    {
+                                        "reason": contract_metrics.get(
+                                            "reason", "contract_unavailable"
+                                        ),
+                                        "cache_hit": False,
+                                        "contract_metrics": contract_metrics,
+                                    }
+                                )
+                            else:
+                                lookup = cache.lookup(contract, tools=request.audio_tools)
+                                lookup_metrics = dict(lookup.metrics or {})
+                                video_cache_report.update(
+                                    {
+                                        "cache_hit": bool(lookup.hit),
+                                        "reason": lookup_metrics.get("reason", lookup.reason),
+                                        "key": contract.key,
+                                        "schema_version": VIDEO_OUTPUT_CONTRACT_SCHEMA_VERSION,
+                                        "namespace": VIDEO_CACHE_NAMESPACE,
+                                        "lookup_ms": lookup_metrics.get("lookup_ms", 0.0),
+                                        "verification_ms": lookup_metrics.get(
+                                            "verification_ms", 0.0
+                                        ),
+                                        "bytes_read": lookup_metrics.get("bytes_read", 0),
+                                        "bytes_reused": lookup_metrics.get("bytes_reused", 0),
+                                        "decoded_fingerprint_verified": bool(
+                                            lookup_metrics.get("decoded_fingerprint_verified")
+                                        ),
+                                        "dependency_complete": contract.dependency_complete,
+                                        "missing_dependencies": list(
+                                            contract.missing_dependencies
+                                        ),
+                                        "invalidation_reasons": list(
+                                            lookup.invalidation_reasons
+                                        ),
+                                        "contract_metrics": contract_metrics,
+                                    }
+                                )
+                                if lookup.hit and lookup.entry is not None:
+                                    entry: VideoCacheEntry = lookup.entry
+                                    reuse_path = entry.video_path
+                                    reuse_sha = entry.artifact.video_sha256
+                                    reuse_size = entry.artifact.video_size_bytes
+                                    reuse_fp = entry.artifact.decoded_frame_fingerprint
+                                    reuse_frames = entry.artifact.frame_count
+                                    reuse_source = "persistent_video_cache"
+                                    ledger.record(
+                                        entry.video_path,
+                                        sha256=entry.artifact.video_sha256,
+                                        size_bytes=entry.artifact.video_size_bytes,
+                                        fingerprint=entry.artifact.decoded_frame_fingerprint,
+                                        frame_count=entry.artifact.frame_count,
+                                        source="persistent_video_cache",
+                                    )
+                reuse_ok = (
+                    reuse_path is not None
+                    and reuse_sha is not None
+                    and reuse_fp is not None
+                    and reuse_frames is not None
+                )
                 with journal.stage("video_reuse_check") as span:
-                    reuse_ok = gate_eval.reuse_identity is not None and reuse_path is not None
-                    span.metadata["reused"] = reuse_ok
-                if reuse_ok and reuse_path is not None and gate_eval.reuse_identity is not None:
-                    identity = gate_eval.reuse_identity
+                    span.metadata.update(
+                        {
+                            "reused": reuse_ok,
+                            "reuse_source": reuse_source if reuse_ok else "none",
+                            "render_skipped": reuse_ok,
+                            "cache_key": video_cache_report.get("key"),
+                        }
+                    )
+                if reuse_ok and reuse_path is not None:
+                    assert (
+                        reuse_sha is not None
+                        and reuse_fp is not None
+                        and reuse_frames is not None
+                    )
+                    video_reuse_source = reuse_source or "reuse"
+                    ledger.record(
+                        reuse_path,
+                        sha256=reuse_sha,
+                        size_bytes=int(reuse_size or 0),
+                        fingerprint=reuse_fp,
+                        frame_count=reuse_frames,
+                        source=video_reuse_source,
+                    )
                     video_result = VideoRenderResult(
                         path=str(reuse_path),
-                        sha256=identity.video_sha256,
-                        size_bytes=identity.video_size_bytes,
+                        sha256=reuse_sha,
+                        size_bytes=int(reuse_size or 0),
                         command=[],
                         elapsed_seconds=0.0,
                         reused=True,
-                        decoded_frame_fingerprint=identity.decoded_frame_fingerprint,
-                        frame_count=identity.frame_count,
+                        decoded_frame_fingerprint=reuse_fp,
+                        frame_count=reuse_frames,
                     )
                     video_path = reuse_path
+                    if video_reuse_source in (
+                        "explicit_legacy_manual",
+                        "explicit_contract",
+                    ):
+                        video_cache_report["reason"] = "explicit_reuse_validated"
+                    elif video_reuse_source in (
+                        "workspace_legacy_manual",
+                        "workspace_contract",
+                    ):
+                        if video_cache_report.get("reason") in ("not_evaluated", None):
+                            video_cache_report["reason"] = "workspace_reuse"
+                    if gate_eval.reuse_metrics:
+                        video_cache_report["reuse_metrics"] = dict(gate_eval.reuse_metrics)
                 else:
+                    video_reuse_source = "fresh_render"
+                    video_rendered = True
                     props_path = workspace.inputs_dir / "render-props.json"
                     atomic_write_json(props_path, {"production": snapshot.payload})
-                    render_settings = resolved_render_settings(request)
                     video_target = workspace.media_dir / "video-only.mp4"
                     if video_target.exists():
                         raise ProductionWorkspaceError(
@@ -398,36 +723,83 @@ def run_production(
                             ),
                             code="workspace_conflict",
                         )
-                    with journal.stage("video_render"):
-                        video_result = render_video_only(
+                    with journal.stage("video_render") as span:
+                        fresh_result = render_video_only(
                             render_settings,
                             props_path=props_path,
                             output_path=video_target,
                             cancel_event=cancel_event,
+                            graphics_report=graphics_report_for_render,
                         )
+                        if fresh_result.graphics is not None:
+                            selected = fresh_result.graphics.get("selected") or {}
+                            span.metadata["graphics"] = {
+                                "requested_profile": render_settings.graphics.profile,
+                                "requested_output_policy": render_settings.graphics.output_policy,
+                                "resolved_profile": fresh_result.graphics.get(
+                                    "resolvedProfile"
+                                ),
+                                "backend": selected.get("backend"),
+                                "hardware_accelerated": selected.get("hardwareAccelerated"),
+                                "gl": selected.get("gl"),
+                                "vendor": selected.get("vendor"),
+                                "gl_renderer": selected.get("glRenderer"),
+                                "fallback_reason": fresh_result.graphics.get("fallbackReason"),
+                                "hardware_encoding": selected.get("hardwareEncoding"),
+                                "timings": fresh_result.graphics.get("timings"),
+                            }
+                            atomic_write_json(
+                                workspace.reports_dir / "graphics.json",
+                                fresh_result.graphics,
+                            )
+                        if fresh_result.thermal is not None:
+                            thermal_result = fresh_result.thermal
+                            span.metadata["thermal"] = summarize_thermal_report(thermal_result)
+                            atomic_write_json(
+                                workspace.reports_dir / "thermal.json",
+                                thermal_result,
+                            )
+                        if fresh_result.concurrency is not None:
+                            decision = fresh_result.concurrency
+                            span.metadata["concurrency"] = {
+                                "requested_profile": decision.get("requested_profile"),
+                                "requested_concurrency": decision.get("requested_concurrency"),
+                                "selected_concurrency": decision.get(
+                                    "selected_concurrency"
+                                ),
+                                "fallback_used": decision.get("fallback_used"),
+                                "fallback_reasons": decision.get("fallback_reasons"),
+                                "reasons": decision.get("reasons"),
+                                "thermal_decision": (
+                                    decision.get("thermal") or {}
+                                ).get("decision"),
+                                "selection_overhead_ms": decision.get(
+                                    "selection_overhead_ms"
+                                ),
+                            }
+                            atomic_write_json(
+                                workspace.reports_dir / "concurrency.json",
+                                decision,
+                            )
                     video_path = video_target
-                    fp = decoded_video_frame_fingerprint(video_path, tools=request.audio_tools)
-                    video_result = VideoRenderResult(
-                        path=video_result.path,
-                        sha256=video_result.sha256,
-                        size_bytes=video_result.size_bytes,
-                        command=video_result.command,
-                        elapsed_seconds=video_result.elapsed_seconds,
-                        reused=False,
-                        decoded_frame_fingerprint=fp.fingerprint,
-                        frame_count=fp.frame_count,
-                    )
-                    identity = _identity_for(
-                        plan, request, video_path, fp.fingerprint, fp.frame_count
-                    )
-                    atomic_write_json(
-                        workspace.state_dir / "video-identity.json", identity.to_dict()
-                    )
-                with journal.stage("video_only_qa"):
+                    video_result = replace(fresh_result, reused=False)
+                with journal.stage("video_only_qa") as span:
+                    before_reused = ledger.decode_reused
+                    before_executed = ledger.decode_executed
                     vqa = video_only_qa(
                         Path(video_result.path),
                         timeline=plan.timeline,
                         tools=request.audio_tools,
+                        verification_ledger=ledger,
+                        verification_source="video_only_qa",
+                    )
+                    span.metadata.update(
+                        {
+                            "decoded_fingerprint_reused": ledger.decode_reused > before_reused,
+                            "decoded_fingerprint_executed": (
+                                ledger.decode_executed > before_executed
+                            ),
+                        }
                     )
                     if not vqa["ok"]:
                         issues.extend(
@@ -441,6 +813,164 @@ def run_production(
                             if isinstance(i, dict)
                         )
                         raise ProductionQAError("video-only QA failed", code="video_qa_failed")
+                    vqa_fp = vqa.get("decoded_frame_fingerprint") or (
+                        video_result.decoded_frame_fingerprint
+                    )
+                    vqa_frames = vqa.get("frame_count") or video_result.frame_count
+                    if vqa_fp is not None and vqa_frames is not None:
+                        video_result = replace(
+                            video_result,
+                            decoded_frame_fingerprint=str(vqa_fp),
+                            frame_count=int(vqa_frames),
+                        )
+                if video_rendered:
+                    assert video_path is not None
+                    fp_value = video_result.decoded_frame_fingerprint
+                    fp_frames = video_result.frame_count
+                    if fp_value is None or fp_frames is None:
+                        raise ProductionQAError(
+                            "video-only QA did not return a decoded frame fingerprint",
+                            code="video_qa_failed",
+                        )
+                    effective_render = resolved_render_settings(request)
+                    if video_result.concurrency is not None:
+                        selected = video_result.concurrency.get("selected_concurrency")
+                        if isinstance(selected, int) and not isinstance(selected, bool):
+                            effective_render = replace(
+                                effective_render,
+                                concurrency=selected,
+                                concurrency_explicit=False,
+                            )
+                    identity = _identity_for(
+                        plan,
+                        request,
+                        video_path,
+                        fp_value,
+                        fp_frames,
+                        render_settings=effective_render,
+                    )
+                    atomic_write_json(
+                        workspace.state_dir / "video-identity.json", identity.to_dict()
+                    )
+                    if (
+                        contract is None
+                        and render_settings.video_cache_enabled
+                        and not render_settings.serve_url
+                        and isinstance(video_result.graphics, dict)
+                    ):
+                        try:
+                            contract = _build_contract_with_graphics(
+                                plan, request, caps, video_result.graphics
+                            )
+                        except Exception as exc:
+                            contract_metrics = {
+                                "reason": f"contract_build_failed:{type(exc).__name__}",
+                                "dependency_complete": False,
+                            }
+                    if contract is not None:
+                        video_cache_report.update(
+                            {
+                                "key": contract.key,
+                                "schema_version": VIDEO_OUTPUT_CONTRACT_SCHEMA_VERSION,
+                                "namespace": VIDEO_CACHE_NAMESPACE,
+                                "dependency_complete": contract.dependency_complete,
+                                "missing_dependencies": list(contract.missing_dependencies),
+                            }
+                        )
+                    validation = {
+                        "ok": True,
+                        "video_only_qa_ok": bool(vqa.get("ok")),
+                        "render_status": "completed",
+                        "thermal_status": str(
+                            (video_result.thermal or {}).get("status") or "unknown"
+                        ),
+                        "thermal_aborted": bool(
+                            isinstance(video_result.thermal, dict)
+                            and video_result.thermal.get("status") == "aborted"
+                        ),
+                        "cancelled": bool(cancel_event is not None and cancel_event.is_set()),
+                        "frame_count": fp_frames,
+                        "checks": [
+                            str(item.get("name"))
+                            for item in vqa.get("checks", [])
+                            if isinstance(item, dict)
+                        ],
+                    }
+                    if contract is not None and contract.dependency_complete:
+                        evidence = _artifact_evidence(
+                            contract=contract,
+                            video_sha256=video_result.sha256,
+                            video_size_bytes=video_result.size_bytes,
+                            decoded_frame_fingerprint=fp_value,
+                            frame_count=fp_frames,
+                            validation=validation,
+                            provenance={
+                                "source": "stage6_video_render",
+                                "run_id": workspace.run_id,
+                                "invocation_id": invocation_id,
+                                "production_canonical_sha256": (
+                                    plan.production_canonical_sha256
+                                ),
+                            },
+                        )
+                        atomic_write_json(
+                            workspace.state_dir / "video-output-identity.json",
+                            build_artifact_identity_payload(contract, evidence),
+                        )
+                        if render_settings.video_cache_enabled:
+                            cache = _video_cache_for(request)
+                            store_result = cache.store(
+                                contract,
+                                video_path,
+                                evidence,
+                                tools=request.audio_tools,
+                            )
+                            store_metrics = dict(store_result.metrics or {})
+                            video_cache_report.update(
+                                {
+                                    "cache_hit": False,
+                                    "store": {
+                                        "stored": store_result.stored,
+                                        "reason": store_result.reason,
+                                        "store_ms": store_metrics.get("store_ms", 0.0),
+                                        "bytes_written": store_metrics.get(
+                                            "bytes_written", 0
+                                        ),
+                                    },
+                                    "stored": store_result.stored,
+                                    "store_reason": store_result.reason,
+                                    "bytes_stored": store_metrics.get("bytes_written", 0),
+                                }
+                            )
+                            if video_cache_report.get("reason") in (
+                                "not_evaluated",
+                                None,
+                            ):
+                                video_cache_report["reason"] = store_metrics.get(
+                                    "reason", "miss"
+                                )
+                    elif render_settings.video_cache_enabled and not render_settings.serve_url:
+                        if contract is not None:
+                            video_cache_report["reason"] = "dependency_incomplete"
+                            video_cache_report["invalidation_reasons"] = [
+                                f"missing_dependency:{item}"
+                                for item in contract.missing_dependencies
+                            ]
+                        elif video_cache_report.get("reason") in (
+                            "not_evaluated",
+                            None,
+                            "marker_missing",
+                        ):
+                            video_cache_report["reason"] = contract_metrics.get(
+                                "reason", "contract_unavailable"
+                            )
+                video_cache_report.update(
+                    {
+                        "video_reuse_source": video_reuse_source,
+                        "render_skipped": not video_rendered,
+                        "render_executed": video_rendered,
+                    }
+                )
                 state.update({"status": "video_ready", "video_path": video_result.path})
                 workspace.write_state(state)
                 if handoff is None:
@@ -450,26 +980,193 @@ def run_production(
                 staged_output = workspace.media_dir / f"final-staged-{invocation_id}.mp4"
                 if staged_output.exists():
                     staged_output.unlink()
+                final_mux_cache = _final_mux_cache_for(request)
+                final_mux_identity: FinalMuxIdentity | None = None
+                final_mux_entry: FinalMuxCacheEntry | None = None
+                final_mux_hit = False
+                if not render_settings.final_mux_cache_enabled:
+                    remux_cache_report.update({"reason": "disabled", "cache_hit": False})
+                elif handoff.aac_path is None:
+                    remux_cache_report.update(
+                        {"reason": "audio_aac_missing", "cache_hit": False}
+                    )
+                elif not (
+                    isinstance(caps.audio_toolchain, dict)
+                    and caps.audio_toolchain.get("fingerprint")
+                ):
+                    remux_cache_report.update(
+                        {"reason": "audio_toolchain_evidence_missing", "cache_hit": False}
+                    )
+                elif (
+                    video_result.decoded_frame_fingerprint is None
+                    or video_result.frame_count is None
+                ):
+                    remux_cache_report.update(
+                        {"reason": "video_fingerprint_missing", "cache_hit": False}
+                    )
+                else:
+                    aac_path = Path(str(handoff.aac_path)).expanduser().resolve()
+                    try:
+                        audio_sha, audio_size = fingerprint_abs(aac_path)
+                    except Exception:
+                        audio_sha, audio_size = "", -1
+                    if audio_size < 0:
+                        remux_cache_report.update(
+                            {"reason": "audio_fingerprint_failed", "cache_hit": False}
+                        )
+                    else:
+                        command_config = remux_command_configuration(
+                            video_path=Path(video_result.path),
+                            audio_master_path=aac_path,
+                            output_path=staged_output,
+                            profile=handoff.profile,
+                            tools=request.audio_tools,
+                        )
+                        final_mux_identity = build_final_mux_identity(
+                            video_sha256=video_result.sha256,
+                            video_size_bytes=video_result.size_bytes,
+                            decoded_frame_fingerprint=video_result.decoded_frame_fingerprint,
+                            frame_count=video_result.frame_count,
+                            audio_sha256=audio_sha,
+                            audio_size_bytes=audio_size,
+                            profile=handoff.profile,
+                            command_configuration=command_config,
+                            audio_toolchain=dict(caps.audio_toolchain),
+                        )
+                        mux_lookup = final_mux_cache.lookup(
+                            final_mux_identity, tools=request.audio_tools
+                        )
+                        mux_lookup_metrics = dict(mux_lookup.metrics or {})
+                        remux_cache_report.update(
+                            {
+                                "cache_hit": bool(mux_lookup.hit),
+                                "reason": mux_lookup_metrics.get(
+                                    "reason", mux_lookup.reason
+                                ),
+                                "key": final_mux_identity.key,
+                                "schema_version": FINAL_MUX_IDENTITY_VERSION,
+                                "lookup_ms": mux_lookup_metrics.get("lookup_ms", 0.0),
+                                "verification_ms": mux_lookup_metrics.get(
+                                    "verification_ms", 0.0
+                                ),
+                                "bytes_read": mux_lookup_metrics.get("bytes_read", 0),
+                                "bytes_reused": mux_lookup_metrics.get("bytes_reused", 0),
+                            }
+                        )
+                        if mux_lookup.hit and mux_lookup.entry is not None:
+                            mux_entry = mux_lookup.entry
+                            try:
+                                shutil.copyfile(mux_entry.final_path, staged_output)
+                                copied_sha, copied_size = fingerprint_abs(staged_output)
+                                if (
+                                    copied_sha != mux_entry.final_sha256
+                                    or copied_size != mux_entry.final_size_bytes
+                                ):
+                                    raise ValueError("copied final artifact fingerprint mismatch")
+                            except Exception as exc:
+                                if staged_output.exists():
+                                    staged_output.unlink()
+                                remux_cache_report.update(
+                                    {
+                                        "cache_hit": False,
+                                        "reason": "cache_artifact_copy_failed",
+                                        "error": str(exc),
+                                    }
+                                )
+                            else:
+                                final_mux_hit = True
+                                final_mux_entry = mux_entry
+                                cached_metrics = mux_entry.validation.get("metrics")
+                                intended_command = build_remux_command(
+                                    video_path=Path(video_result.path),
+                                    audio_master_path=aac_path,
+                                    output_path=staged_output,
+                                    profile=handoff.profile,
+                                    tools=request.audio_tools,
+                                )
+                                remux_result = RemuxStageResult(
+                                    status="passed",
+                                    output_path=str(staged_output.resolve()),
+                                    command=intended_command,
+                                    command_validated_copy_only=True,
+                                    video_fingerprint_before=(
+                                        video_result.decoded_frame_fingerprint
+                                    ),
+                                    video_fingerprint_after=str(
+                                        mux_entry.identity.get("decoded_frame_fingerprint")
+                                    ),
+                                    frame_count_before=video_result.frame_count,
+                                    frame_count_after=int(
+                                        mux_entry.identity.get("frame_count") or 0
+                                    ),
+                                    metrics=(
+                                        dict(cached_metrics)
+                                        if isinstance(cached_metrics, dict)
+                                        else {}
+                                    ),
+                                    issues=(),
+                                    remux_elapsed_seconds=0.0,
+                                    post_validation_seconds=0.0,
+                                    integrity_seconds=0.0,
+                                    reused=True,
+                                    cache_metrics=mux_lookup_metrics,
+                                )
                 with journal.stage("audio_remux") as span:
-                    remux_result = perform_audio_remux(
-                        video_path=Path(video_result.path),
-                        handoff=handoff,
-                        staged_output=staged_output,
-                        timeline=plan.timeline,
-                        tools=request.audio_tools,
-                        cancel_event=cancel_event,
-                    )
-                    span.metadata.update(
-                        {
-                            "status": remux_result.status,
-                            "command_validated_copy_only": remux_result.command_validated_copy_only,
-                            "remux_seconds": remux_result.remux_elapsed_seconds,
-                            "post_validation_seconds": remux_result.post_validation_seconds,
-                        }
-                    )
-                if remux_result.status != "passed":
-                    issues.extend(remux_result.issues)
-                    status = "cancelled" if remux_result.status == "cancelled" else "failed"
+                    if final_mux_hit and remux_result is not None:
+                        span.metadata.update(
+                            {
+                                "status": remux_result.status,
+                                "reused": True,
+                                "cache_key": remux_cache_report.get("key"),
+                                "reason": remux_cache_report.get("reason"),
+                                "remux_seconds": 0.0,
+                            }
+                        )
+                        remux_cache_report.update(
+                            {
+                                "remux_reused": True,
+                                "remux_executed": False,
+                                "reuse_source": "final_mux_cache",
+                            }
+                        )
+                    else:
+                        remux_result = perform_audio_remux(
+                            video_path=Path(video_result.path),
+                            handoff=handoff,
+                            staged_output=staged_output,
+                            timeline=plan.timeline,
+                            tools=request.audio_tools,
+                            cancel_event=cancel_event,
+                            verification_ledger=ledger,
+                        )
+                        span.metadata.update(
+                            {
+                                "status": remux_result.status,
+                                "reused": False,
+                                "command_validated_copy_only": (
+                                    remux_result.command_validated_copy_only
+                                ),
+                                "remux_seconds": remux_result.remux_elapsed_seconds,
+                                "post_validation_seconds": (
+                                    remux_result.post_validation_seconds
+                                ),
+                                "cache_key": remux_cache_report.get("key"),
+                                "cache_reason": remux_cache_report.get("reason"),
+                            }
+                        )
+                        remux_cache_report.update(
+                            {"remux_reused": False, "remux_executed": True}
+                        )
+                if remux_result is None or remux_result.status != "passed":
+                    if remux_result is not None:
+                        issues.extend(remux_result.issues)
+                        status = (
+                            "cancelled"
+                            if str(remux_result.status) == "cancelled"
+                            else "failed"
+                        )
+                    else:
+                        status = "failed"
                     if staged_output.exists():
                         staged_output.unlink()
                 else:
@@ -477,6 +1174,7 @@ def run_production(
                         span.metadata["post_validation_seconds"] = (
                             remux_result.post_validation_seconds
                         )
+                        span.metadata["reused"] = remux_result.reused
                     with journal.stage("final_qa"):
                         final_qa = final_mp4_qa(
                             staged_output,
@@ -497,6 +1195,60 @@ def run_production(
                                 if isinstance(i, dict)
                             )
                             raise ProductionQAError("final MP4 QA failed", code="final_qa_failed")
+                    if (
+                        not final_mux_hit
+                        and final_mux_identity is not None
+                        and final_mux_entry is None
+                        and render_settings.final_mux_cache_enabled
+                    ):
+                        final_validation = {
+                            "ok": True,
+                            "remux_status": remux_result.status,
+                            "final_qa_ok": bool(final_qa.get("ok")),
+                            "copy_only_command": bool(
+                                remux_result.command_validated_copy_only
+                            ),
+                            "cancelled": str(remux_result.status) == "cancelled",
+                            "thermal_aborted": False,
+                            "metrics": dict(remux_result.metrics),
+                            "video_fingerprint_before": (
+                                remux_result.video_fingerprint_before
+                            ),
+                            "video_fingerprint_after": (
+                                remux_result.video_fingerprint_after
+                            ),
+                            "frame_count_before": remux_result.frame_count_before,
+                            "frame_count_after": remux_result.frame_count_after,
+                        }
+                        mux_store_result = final_mux_cache.store(
+                            final_mux_identity,
+                            staged_output,
+                            validation=final_validation,
+                            provenance={
+                                "source": "stage6_audio_remux",
+                                "run_id": workspace.run_id,
+                                "invocation_id": invocation_id,
+                                "production_canonical_sha256": (
+                                    plan.production_canonical_sha256
+                                ),
+                            },
+                        )
+                        mux_store_metrics = dict(mux_store_result.metrics or {})
+                        remux_cache_report.update(
+                            {
+                                "stored": mux_store_result.stored,
+                                "store_reason": mux_store_result.reason,
+                                "store": {
+                                    "stored": mux_store_result.stored,
+                                    "reason": mux_store_result.reason,
+                                    "store_ms": mux_store_metrics.get("store_ms", 0.0),
+                                    "bytes_written": mux_store_metrics.get(
+                                        "bytes_written", 0
+                                    ),
+                                },
+                                "bytes_stored": mux_store_metrics.get("bytes_written", 0),
+                            }
+                        )
                     output_path = ensure_destination(Path(str(request.output_path)), request)
                     with journal.stage("publish"):
                         publish_exclusive(staged_output, output_path)
@@ -515,13 +1267,37 @@ def run_production(
             with journal.stage("report"):
                 pass
     except VideoRenderError as exc:
+        thermal_report = getattr(exc, "thermal_report", None)
+        artifact: str | None = None
+        if isinstance(thermal_report, dict):
+            thermal_result = thermal_report
+            thermal_path = workspace.reports_dir / "thermal.json"
+            try:
+                atomic_write_json(thermal_path, thermal_report)
+                artifact = str(thermal_path.resolve())
+            except OSError:
+                artifact = None
         issue = GateIssue(
-            "error", getattr(exc, "code", "video_render_error"), "video_render", str(exc)
+            "error",
+            getattr(exc, "code", "video_render_error"),
+            "video_render",
+            str(exc),
+            artifact=artifact,
         )
         issues.append(issue)
         status = "cancelled" if getattr(exc, "code", "") == "video_render_cancelled" else "failed"
     except ProductionQAError as exc:
         issues.append(GateIssue("error", getattr(exc, "code", "qa_failed"), "qa", str(exc)))
+        status = "failed"
+    except VideoVerificationError as exc:
+        issues.append(
+            GateIssue(
+                "error",
+                getattr(exc, "code", "video_integrity_failed"),
+                "video_integrity",
+                str(exc),
+            )
+        )
         status = "failed"
     except (ProductionError, ProductionWorkspaceError) as exc:
         issue = GateIssue("error", getattr(exc, "code", "production_error"), "production", str(exc))
@@ -569,6 +1345,11 @@ def run_production(
         report_markdown_path=None,
         workspace_dir=str(workspace.root),
         warnings=tuple(warnings),
+        thermal=thermal_result,
+        capability_cache=caps.cache if caps is not None else None,
+        video_cache=video_cache_report,
+        remux_cache=remux_cache_report,
+        verification=ledger.snapshot(),
     )
     report = write_production_report(report, workspace.reports_dir)
     if status == "completed" and plan is not None:

@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "owner": "stickman-studio:stills",
+  "run_id": "stage3-run-2",
+  "production_id": "the_last_coin",
+  "production_sha256": "1857f917b8d0eeb951c8c802d2fea55072d837eff7280af289ec55b7f486166b",
+  "composition": "StudioPreview",
+  "image_format": "png",
+  "created_at": "2026-12-28T15:18:32.536+00:00"
+}

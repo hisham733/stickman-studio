@@ -1,0 +1,631 @@
+{
+  "schema_version": "1.0",
+  "invocation_id": "20261225T132335-b78e6d4f",
+  "run_id": "run",
+  "project_id": "the-last-light",
+  "status": "completed",
+  "review_policy": "required_for_selected",
+  "production_sha256": "a1ffcfe8c1268febd25be4b42e3364ddea21d969cf55f6a1475673f5a1ab92cf",
+  "production_canonical_sha256": "e5c94572d1f217117015587e4482a4fb4f5c9e08fd53ac3c667af3feb775425c",
+  "timeline": {
+    "durationInFrames": 1800,
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "shotCount": 24
+  },
+  "gate_results": [
+    {
+      "gate": "G1-capabilities",
+      "status": "passed",
+      "issues": [],
+      "metadata": {
+        "node_version": "v20.19.6",
+        "remotion_version": "4.0.534",
+        "remotion_cli_version": "4.0.534",
+        "compositions": [
+          "StickmanStudioScene",
+          "StudioFilm",
+          "StudioPreview"
+        ],
+        "templates": [
+          "action",
+          "dialogue",
+          "establishing",
+          "insert",
+          "reaction",
+          "reveal",
+          "transition"
+        ],
+        "characters": [
+          "hero",
+          "partner",
+          "rival",
+          "wanderer",
+          "worker"
+        ],
+        "props": [
+          "crate",
+          "dirt-pile",
+          "door",
+          "lantern",
+          "rock",
+          "sign"
+        ],
+        "backdrops": [
+          "desert",
+          "forest",
+          "street",
+          "studio",
+          "void",
+          "warehouse"
+        ],
+        "studio_preview_is_studio_film": true,
+        "shared_shot_renderer_path": true,
+        "muted_supported": true,
+        "stage2_source_tree_sha256": "2cd04817aa499c91451413812c2324cfd441764a8e68dc1482fb1cd09b3d7208",
+        "toolchain_fingerprint": "69f13fb484d7e6af95580e8da44874e7199ee08a5d5bdbbb50546e0386b85be8",
+        "audio_toolchain": {
+          "ffmpeg_version": "ffmpeg version 8.0.1-3ubuntu2+esm5 Copyright (c) 2000-2025 the FFmpeg developers",
+          "ffprobe_version": "ffprobe version 8.0.1-3ubuntu2+esm5 Copyright (c) 2007-2025 the FFmpeg developers",
+          "filters": [
+            "ebur128",
+            "loudnorm",
+            "astats",
+            "silencedetect"
+          ],
+          "encoders": [
+            "aac",
+            "pcm_s16le"
+          ],
+          "muxers": [
+            "framemd5",
+            "mp4",
+            "ipod"
+          ],
+          "fingerprint": "9fa73e796bc67fc95445dac7b0ae30cd6c85562d38698c648e97e4e0286e4115",
+          "missing": []
+        },
+        "timeline": {
+          "durationInFrames": 1800,
+          "fps": 30,
+          "width": 1080,
+          "height": 1920,
+          "shotCount": 24
+        },
+        "missing_capabilities": [],
+        "ok": true
+      }
+    },
+    {
+      "gate": "G2-production",
+      "status": "passed",
+      "issues": [],
+      "metadata": {}
+    },
+    {
+      "gate": "G3-stage3",
+      "status": "passed",
+      "issues": [],
+      "metadata": {
+        "stage3_run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage3-run",
+        "selected_frames": [
+          60,
+          220,
+          340,
+          500,
+          630,
+          860,
+          950,
+          1110,
+          1240,
+          1450,
+          1540,
+          1760
+        ]
+      }
+    },
+    {
+      "gate": "G4-review",
+      "status": "passed",
+      "issues": [],
+      "metadata": {
+        "selected_approved": [
+          "8bb12398573b7450",
+          "5d35264b63aeab17",
+          "63cdc27fef579d49",
+          "0639ace952aa2b3f",
+          "03d8168d64d9e304",
+          "26727c4632c6360a",
+          "9b513ad62ed570ad",
+          "8681436c8c20351c",
+          "8afb558ce1893d65",
+          "01d8e6b4a1a94e8f",
+          "d6232466e83e646a",
+          "6867f4b7918abe9a"
+        ]
+      }
+    },
+    {
+      "gate": "G5-audio",
+      "status": "passed",
+      "issues": [],
+      "metadata": {
+        "handoff_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/audio_master/audio-handoff.json",
+        "handoff_profile": {
+          "name": "streaming",
+          "sample_rate": 48000,
+          "channels": 2,
+          "fps": 30.0,
+          "duration_tolerance_seconds": null,
+          "av_start_tolerance_seconds": null,
+          "cue_timing_tolerance_seconds": null,
+          "loudness_target_lufs": -16.0,
+          "loudness_tolerance_lu": 1.0,
+          "lra_max_lu": 12.0,
+          "lra_severity": "warning",
+          "true_peak_max_dbtp": -1.0,
+          "clipping_threshold_dbfs": -0.1,
+          "silence_threshold_db": -50.0,
+          "silence_min_duration_seconds": 0.5,
+          "min_loudness_measurement_seconds": 0.4,
+          "voice_overlap_policy": {
+            "mode": "allow",
+            "max_overlap_seconds": 0.0,
+            "allowed_pairs": []
+          },
+          "delivery_codec": "aac",
+          "delivery_aac_bitrate": "160k",
+          "delivery_container": "m4a",
+          "encode_headroom_db": 0.5,
+          "master_wav_codec": "pcm_s16le"
+        },
+        "handoff_aac_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/audio-cache/masters/entries/c3/c35de89607952a0d16a25f0d05ee839a1ba0df280d8af1f17c8fa5a936dc8a10/delivery.m4a",
+        "handoff_aac_sha256": "9a5275506ef747ab5527bd8e82f4038e0c9d5fec3c4a8b17afe7df228e7879c8"
+      }
+    },
+    {
+      "gate": "G6-stale-input",
+      "status": "passed",
+      "issues": [],
+      "metadata": {}
+    },
+    {
+      "gate": "G7-video-reuse",
+      "status": "not_applicable",
+      "issues": [],
+      "metadata": {
+        "reason": "no reuse video candidate"
+      }
+    },
+    {
+      "gate": "G8-publish",
+      "status": "passed",
+      "issues": [],
+      "metadata": {
+        "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/deliverables/the_last_light.mp4"
+      }
+    }
+  ],
+  "gate_ok": true,
+  "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/deliverables/the_last_light.mp4",
+  "output_sha256": "b9a4a5686c85c1818fefeb840c2cb5b09ee42c1918d99d69638e22ddbd826204",
+  "output_size_bytes": 7005331,
+  "video": {
+    "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage6-workspace/run/media/video-only.mp4",
+    "sha256": "6a4120928716e755e3febb0fb422e540a6a5decd1c0d8a4c1fd8518c47f7530e",
+    "size_bytes": 5742278,
+    "command": [
+      "node",
+      "/home/hisham/Desktop/new_div/stickman-studio/remotion-entry/node_modules/@remotion/cli/remotion-cli.js",
+      "render",
+      "/home/hisham/Desktop/new_div/stickman-studio/remotion-entry/src/index.ts",
+      "StudioFilm",
+      "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage6-workspace/run/media/video-only.mp4",
+      "--props=/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage6-workspace/run/inputs/render-props.json",
+      "--muted",
+      "--codec=h264",
+      "--crf=20",
+      "--concurrency=1",
+      "--overwrite",
+      "--log=error"
+    ],
+    "elapsed_seconds": 304.847107,
+    "reused": false,
+    "decoded_frame_fingerprint": "ce88eb95f9a0cdcfae2888a39725de2ae54d2aa5d01fbe7aecb8f312221901b0",
+    "frame_count": 1800
+  },
+  "video_reused": false,
+  "audio_handoff_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/audio_master/audio-handoff.json",
+  "audio_aac_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/audio-cache/masters/entries/c3/c35de89607952a0d16a25f0d05ee839a1ba0df280d8af1f17c8fa5a936dc8a10/delivery.m4a",
+  "remux": {
+    "status": "passed",
+    "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage6-workspace/run/media/final-staged-20261225T132335-b78e6d4f.mp4",
+    "command": [
+      "ffmpeg",
+      "-y",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-i",
+      "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage6-workspace/run/media/video-only.mp4",
+      "-i",
+      "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/audio-cache/masters/entries/c3/c35de89607952a0d16a25f0d05ee839a1ba0df280d8af1f17c8fa5a936dc8a10/delivery.m4a",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-c:v",
+      "copy",
+      "-c:a",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "-f",
+      "mp4",
+      "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage6-workspace/run/media/final-staged-20261225T132335-b78e6d4f.mp4"
+    ],
+    "command_validated_copy_only": true,
+    "video_fingerprint_before": "ce88eb95f9a0cdcfae2888a39725de2ae54d2aa5d01fbe7aecb8f312221901b0",
+    "video_fingerprint_after": "ce88eb95f9a0cdcfae2888a39725de2ae54d2aa5d01fbe7aecb8f312221901b0",
+    "frame_count_before": 1800,
+    "frame_count_after": 1800,
+    "metrics": {
+      "codec": "aac",
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "duration_seconds": 60.0,
+      "start_time_seconds": 0.0,
+      "bit_rate": 162347,
+      "integrated_lufs": -16.0,
+      "loudness_range_lu": 4.3,
+      "true_peak_dbtp": -1.9,
+      "peak_dbfs": -1.8862248445293897,
+      "clipping_sample_count": 0,
+      "silence_intervals": [],
+      "silence_total_seconds": 0,
+      "silence_ratio": 0.0,
+      "analysis_passes": 2
+    },
+    "issues": [],
+    "remux_elapsed_seconds": 0.269605,
+    "post_validation_seconds": 3.296812,
+    "integrity_seconds": 50.192614
+  },
+  "final_qa": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "exists",
+        "ok": true,
+        "detail": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage6-workspace/run/media/final-staged-20261225T132335-b78e6d4f.mp4"
+      },
+      {
+        "name": "video_stream",
+        "ok": true,
+        "detail": "h264"
+      },
+      {
+        "name": "audio_stream",
+        "ok": true,
+        "detail": "aac"
+      },
+      {
+        "name": "audio_codec_aac",
+        "ok": true,
+        "detail": "aac"
+      },
+      {
+        "name": "audio_format",
+        "ok": true,
+        "detail": {
+          "actual": [
+            48000,
+            2
+          ],
+          "expected": [
+            48000,
+            2
+          ]
+        }
+      },
+      {
+        "name": "dimensions",
+        "ok": true,
+        "detail": {
+          "actual": [
+            1080,
+            1920
+          ],
+          "expected": [
+            1080,
+            1920
+          ]
+        }
+      },
+      {
+        "name": "fps",
+        "ok": true,
+        "detail": {
+          "actual": 30.0,
+          "expected": 30
+        }
+      },
+      {
+        "name": "duration",
+        "ok": true,
+        "detail": {
+          "actual": 60.0,
+          "expected": 60.0,
+          "tolerance": 0.03333333333333333
+        }
+      },
+      {
+        "name": "remux_passed",
+        "ok": true,
+        "detail": "passed"
+      },
+      {
+        "name": "video_integrity",
+        "ok": true,
+        "detail": {
+          "before": "ce88eb95f9a0cdcfae2888a39725de2ae54d2aa5d01fbe7aecb8f312221901b0",
+          "after": "ce88eb95f9a0cdcfae2888a39725de2ae54d2aa5d01fbe7aecb8f312221901b0"
+        }
+      },
+      {
+        "name": "frame_count",
+        "ok": true,
+        "detail": {
+          "actual": 1800,
+          "expected": 1800
+        }
+      },
+      {
+        "name": "stage1_qa",
+        "ok": true,
+        "detail": {
+          "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage6-workspace/run/media/final-staged-20261225T132335-b78e6d4f.mp4",
+          "ok": true,
+          "checks": [
+            {
+              "name": "video_stream",
+              "passed": true,
+              "detail": "width=1080 height=1920"
+            },
+            {
+              "name": "width",
+              "passed": true,
+              "detail": "expected 1080, got 1080"
+            },
+            {
+              "name": "height",
+              "passed": true,
+              "detail": "expected 1920, got 1920"
+            },
+            {
+              "name": "fps",
+              "passed": true,
+              "detail": "expected 30.0, got 30.0"
+            },
+            {
+              "name": "duration",
+              "passed": true,
+              "detail": "duration=60.0"
+            },
+            {
+              "name": "audio_stream",
+              "passed": true,
+              "detail": "audio_codec=aac"
+            }
+          ],
+          "media": {
+            "duration_seconds": 60.0,
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "has_audio": true,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+          }
+        }
+      }
+    ],
+    "issues": [],
+    "media": {
+      "container": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration_seconds": 60.0,
+      "video": {
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "duration_seconds": 60.0,
+        "start_time_seconds": 0.0,
+        "frame_rate": 30.0
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": 48000,
+        "channels": 2,
+        "channel_layout": "stereo",
+        "duration_seconds": 60.0,
+        "start_time_seconds": 0.0,
+        "bit_rate": 162347
+      }
+    },
+    "stage1_qa": {
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage6-workspace/run/media/final-staged-20261225T132335-b78e6d4f.mp4",
+      "ok": true,
+      "checks": [
+        {
+          "name": "video_stream",
+          "passed": true,
+          "detail": "width=1080 height=1920"
+        },
+        {
+          "name": "width",
+          "passed": true,
+          "detail": "expected 1080, got 1080"
+        },
+        {
+          "name": "height",
+          "passed": true,
+          "detail": "expected 1920, got 1920"
+        },
+        {
+          "name": "fps",
+          "passed": true,
+          "detail": "expected 30.0, got 30.0"
+        },
+        {
+          "name": "duration",
+          "passed": true,
+          "detail": "duration=60.0"
+        },
+        {
+          "name": "audio_stream",
+          "passed": true,
+          "detail": "audio_codec=aac"
+        }
+      ],
+      "media": {
+        "duration_seconds": 60.0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2"
+      }
+    }
+  },
+  "issues": [],
+  "timing": {
+    "stage6_seconds": 419.359939,
+    "stage6_stages": [
+      {
+        "stage": "plan",
+        "status": "ok",
+        "elapsed_seconds": 10.906125,
+        "started_at": "2026-12-25T13:23:35.767+00:00",
+        "ended_at": "2026-12-25T13:23:46.673+00:00",
+        "metadata": {
+          "review_policy": "required_for_selected",
+          "project_id": "the-last-light"
+        }
+      },
+      {
+        "stage": "gate",
+        "status": "ok",
+        "elapsed_seconds": 0.256049,
+        "started_at": "2026-12-25T13:23:46.673+00:00",
+        "ended_at": "2026-12-25T13:23:46.929+00:00",
+        "metadata": {}
+      },
+      {
+        "stage": "policy_resolution",
+        "status": "ok",
+        "elapsed_seconds": 3.8e-05,
+        "started_at": "2026-12-25T13:23:46.673+00:00",
+        "ended_at": "2026-12-25T13:23:46.673+00:00",
+        "metadata": {
+          "review_policy": "required_for_selected",
+          "g3_g4_status": "active"
+        }
+      },
+      {
+        "stage": "video_reuse_check",
+        "status": "ok",
+        "elapsed_seconds": 4.3e-05,
+        "started_at": "2026-12-25T13:23:46.930+00:00",
+        "ended_at": "2026-12-25T13:23:46.930+00:00",
+        "metadata": {
+          "reused": false
+        }
+      },
+      {
+        "stage": "video_render",
+        "status": "ok",
+        "elapsed_seconds": 304.900798,
+        "started_at": "2026-12-25T13:23:46.939+00:00",
+        "ended_at": "2026-12-25T13:28:51.840+00:00",
+        "metadata": {}
+      },
+      {
+        "stage": "video_only_qa",
+        "status": "ok",
+        "elapsed_seconds": 23.756338,
+        "started_at": "2026-12-25T13:29:17.157+00:00",
+        "ended_at": "2026-12-25T13:29:40.913+00:00",
+        "metadata": {}
+      },
+      {
+        "stage": "audio_remux",
+        "status": "ok",
+        "elapsed_seconds": 53.759697,
+        "started_at": "2026-12-25T13:29:40.914+00:00",
+        "ended_at": "2026-12-25T13:30:34.674+00:00",
+        "metadata": {
+          "status": "passed",
+          "command_validated_copy_only": true,
+          "remux_seconds": 0.269605,
+          "post_validation_seconds": 3.296812
+        }
+      },
+      {
+        "stage": "audio_post_validation",
+        "status": "ok",
+        "elapsed_seconds": 2.2e-05,
+        "started_at": "2026-12-25T13:30:34.674+00:00",
+        "ended_at": "2026-12-25T13:30:34.674+00:00",
+        "metadata": {
+          "post_validation_seconds": 3.296812
+        }
+      },
+      {
+        "stage": "final_qa",
+        "status": "ok",
+        "elapsed_seconds": 0.396005,
+        "started_at": "2026-12-25T13:30:34.674+00:00",
+        "ended_at": "2026-12-25T13:30:35.070+00:00",
+        "metadata": {}
+      },
+      {
+        "stage": "publish",
+        "status": "ok",
+        "elapsed_seconds": 0.054499,
+        "started_at": "2026-12-25T13:30:35.071+00:00",
+        "ended_at": "2026-12-25T13:30:35.126+00:00",
+        "metadata": {}
+      },
+      {
+        "stage": "report",
+        "status": "ok",
+        "elapsed_seconds": 4.4e-05,
+        "started_at": "2026-12-25T13:30:35.127+00:00",
+        "ended_at": "2026-12-25T13:30:35.127+00:00",
+        "metadata": {}
+      }
+    ],
+    "prerequisite_references": [],
+    "human_authoring_seconds": null,
+    "human_review_seconds": null,
+    "human_measured": false,
+    "automated_processing_seconds": 419.359939,
+    "total_production_seconds": null,
+    "notes": [
+      "total production time not reported: explicit human authoring/review timing absent"
+    ],
+    "video_render_measured": true
+  },
+  "manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage6-workspace/run/manifest.json",
+  "report_json_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage6-workspace/run/reports/production-report.json",
+  "report_markdown_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage6-workspace/run/reports/production-report.md",
+  "workspace_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_light/work/stage6-workspace/run",
+  "warnings": [],
+  "wall_elapsed_seconds": 419.497
+}

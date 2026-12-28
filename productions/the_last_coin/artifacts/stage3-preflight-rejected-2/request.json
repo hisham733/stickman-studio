@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "production_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/studio_production.json",
+  "selection": {
+    "shot_ids": null,
+    "positions": null,
+    "frames": [
+      22,
+      68,
+      104,
+      138,
+      186,
+      226,
+      256,
+      286
+    ]
+  },
+  "composition": "StudioPreview",
+  "image_format": "png",
+  "run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run"
+}

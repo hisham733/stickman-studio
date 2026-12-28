@@ -1,0 +1,1254 @@
+{
+  "schema_version": "1.0",
+  "timeline": {
+    "duration_seconds": 142.0,
+    "fps": 30.0,
+    "frame_count": 4260
+  },
+  "cues": [
+    {
+      "cue_id": "music-score",
+      "kind": "music",
+      "path": "music.wav",
+      "start_seconds": 0.0,
+      "duration_seconds": 142.0,
+      "gain_db": 0.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-001",
+      "kind": "voice",
+      "path": "voice/voice_001.wav",
+      "start_seconds": 0.5,
+      "duration_seconds": 2.3453,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s1"
+    },
+    {
+      "cue_id": "sfx-000-whoosh",
+      "kind": "sfx",
+      "path": "whoosh.wav",
+      "start_seconds": 2.0,
+      "duration_seconds": 0.85,
+      "gain_db": -24.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-002",
+      "kind": "voice",
+      "path": "voice/voice_002.wav",
+      "start_seconds": 3.7,
+      "duration_seconds": 1.7905,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s1"
+    },
+    {
+      "cue_id": "sfx-001-whoosh",
+      "kind": "sfx",
+      "path": "whoosh.wav",
+      "start_seconds": 4.0,
+      "duration_seconds": 0.85,
+      "gain_db": -24.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-003",
+      "kind": "voice",
+      "path": "voice/voice_003.wav",
+      "start_seconds": 5.6305,
+      "duration_seconds": 1.6143,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s1"
+    },
+    {
+      "cue_id": "sfx-002-whoosh",
+      "kind": "sfx",
+      "path": "whoosh.wav",
+      "start_seconds": 6.0,
+      "duration_seconds": 0.85,
+      "gain_db": -24.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-004",
+      "kind": "voice",
+      "path": "voice/voice_004.wav",
+      "start_seconds": 7.7,
+      "duration_seconds": 1.7467,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s1"
+    },
+    {
+      "cue_id": "sfx-003-whoosh",
+      "kind": "sfx",
+      "path": "whoosh.wav",
+      "start_seconds": 8.0,
+      "duration_seconds": 0.85,
+      "gain_db": -24.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-005",
+      "kind": "voice",
+      "path": "voice/voice_005.wav",
+      "start_seconds": 9.6267,
+      "duration_seconds": 1.9331,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s1"
+    },
+    {
+      "cue_id": "sfx-004-whoosh",
+      "kind": "sfx",
+      "path": "whoosh.wav",
+      "start_seconds": 10.0,
+      "duration_seconds": 0.85,
+      "gain_db": -24.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-005-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 12.35,
+      "duration_seconds": 0.3,
+      "gain_db": -19.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-006",
+      "kind": "voice",
+      "path": "voice/voice_006.wav",
+      "start_seconds": 12.4,
+      "duration_seconds": 2.5775,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s2"
+    },
+    {
+      "cue_id": "sfx-006-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 13.05,
+      "duration_seconds": 0.3,
+      "gain_db": -20.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-007-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 13.75,
+      "duration_seconds": 0.3,
+      "gain_db": -19.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-008-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 14.45,
+      "duration_seconds": 0.3,
+      "gain_db": -20.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-009-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 15.15,
+      "duration_seconds": 0.3,
+      "gain_db": -19.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-007",
+      "kind": "voice",
+      "path": "voice/voice_007.wav",
+      "start_seconds": 15.5,
+      "duration_seconds": 1.688,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s2"
+    },
+    {
+      "cue_id": "voice-008",
+      "kind": "voice",
+      "path": "voice/voice_008.wav",
+      "start_seconds": 17.328,
+      "duration_seconds": 1.4147,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s2"
+    },
+    {
+      "cue_id": "sfx-010-sweep",
+      "kind": "sfx",
+      "path": "sweep.wav",
+      "start_seconds": 18.6,
+      "duration_seconds": 2.2,
+      "gain_db": -10.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-009",
+      "kind": "voice",
+      "path": "voice/voice_009.wav",
+      "start_seconds": 19.0,
+      "duration_seconds": 1.3236,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s2"
+    },
+    {
+      "cue_id": "sfx-011-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 20.7,
+      "duration_seconds": 1.8,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-012-swell",
+      "kind": "sfx",
+      "path": "swell.wav",
+      "start_seconds": 22.05,
+      "duration_seconds": 2.6,
+      "gain_db": -9.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-010",
+      "kind": "voice",
+      "path": "voice/voice_010.wav",
+      "start_seconds": 22.5,
+      "duration_seconds": 1.9158,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s3"
+    },
+    {
+      "cue_id": "sfx-013-sparkle",
+      "kind": "sfx",
+      "path": "sparkle.wav",
+      "start_seconds": 22.75,
+      "duration_seconds": 1.5,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-014-whoosh",
+      "kind": "sfx",
+      "path": "whoosh.wav",
+      "start_seconds": 25.15,
+      "duration_seconds": 0.85,
+      "gain_db": -19.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-011",
+      "kind": "voice",
+      "path": "voice/voice_011.wav",
+      "start_seconds": 25.6,
+      "duration_seconds": 3.2509,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s3"
+    },
+    {
+      "cue_id": "sfx-015-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 25.7,
+      "duration_seconds": 0.3,
+      "gain_db": -19.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-016-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 26.1,
+      "duration_seconds": 0.3,
+      "gain_db": -19.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-017-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 26.5,
+      "duration_seconds": 0.3,
+      "gain_db": -19.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-018-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 26.9,
+      "duration_seconds": 0.3,
+      "gain_db": -19.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-019-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 27.3,
+      "duration_seconds": 0.3,
+      "gain_db": -19.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-020-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 27.7,
+      "duration_seconds": 0.3,
+      "gain_db": -19.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-021-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 28.35,
+      "duration_seconds": 1.8,
+      "gain_db": -14.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-012",
+      "kind": "voice",
+      "path": "voice/voice_012.wav",
+      "start_seconds": 29.3,
+      "duration_seconds": 3.576,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s3"
+    },
+    {
+      "cue_id": "voice-013",
+      "kind": "voice",
+      "path": "voice/voice_013.wav",
+      "start_seconds": 34.5,
+      "duration_seconds": 4.904,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s4"
+    },
+    {
+      "cue_id": "sfx-026-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 34.9,
+      "duration_seconds": 0.3,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-027-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 35.25,
+      "duration_seconds": 0.3,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-028-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 35.6,
+      "duration_seconds": 0.3,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-022-whoosh",
+      "kind": "sfx",
+      "path": "whoosh.wav",
+      "start_seconds": 40.0,
+      "duration_seconds": 0.85,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-014",
+      "kind": "voice",
+      "path": "voice/voice_014.wav",
+      "start_seconds": 40.3,
+      "duration_seconds": 4.052,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s4"
+    },
+    {
+      "cue_id": "sfx-029-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 40.55,
+      "duration_seconds": 0.3,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-030-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 40.9,
+      "duration_seconds": 0.3,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-031-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 41.25,
+      "duration_seconds": 0.3,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-023-whoosh",
+      "kind": "sfx",
+      "path": "whoosh.wav",
+      "start_seconds": 45.0,
+      "duration_seconds": 0.85,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-015",
+      "kind": "voice",
+      "path": "voice/voice_015.wav",
+      "start_seconds": 45.3,
+      "duration_seconds": 4.052,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s4"
+    },
+    {
+      "cue_id": "sfx-032-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 45.55,
+      "duration_seconds": 0.3,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-033-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 45.9,
+      "duration_seconds": 0.3,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-034-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 46.25,
+      "duration_seconds": 0.3,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-024-whoosh",
+      "kind": "sfx",
+      "path": "whoosh.wav",
+      "start_seconds": 50.0,
+      "duration_seconds": 0.85,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-016",
+      "kind": "voice",
+      "path": "voice/voice_016.wav",
+      "start_seconds": 50.3,
+      "duration_seconds": 4.2029,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s4"
+    },
+    {
+      "cue_id": "sfx-035-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 50.55,
+      "duration_seconds": 0.3,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-036-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 50.9,
+      "duration_seconds": 0.3,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-037-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 51.25,
+      "duration_seconds": 0.3,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-025-whoosh",
+      "kind": "sfx",
+      "path": "whoosh.wav",
+      "start_seconds": 55.0,
+      "duration_seconds": 0.85,
+      "gain_db": -21.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-038-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 55.22,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-017",
+      "kind": "voice",
+      "path": "voice/voice_017.wav",
+      "start_seconds": 55.3,
+      "duration_seconds": 4.3045,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s4"
+    },
+    {
+      "cue_id": "sfx-039-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 55.58,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-040-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 55.94,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-041-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 56.3,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-042-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 56.66,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-043-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 57.02,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-044-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 58.4,
+      "duration_seconds": 1.8,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-018",
+      "kind": "voice",
+      "path": "voice/voice_018.wav",
+      "start_seconds": 59.8,
+      "duration_seconds": 3.8022,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s4"
+    },
+    {
+      "cue_id": "sfx-045-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 64.3,
+      "duration_seconds": 0.3,
+      "gain_db": -20.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-019",
+      "kind": "voice",
+      "path": "voice/voice_019.wav",
+      "start_seconds": 64.5,
+      "duration_seconds": 2.9955,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s5"
+    },
+    {
+      "cue_id": "sfx-046-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 64.55,
+      "duration_seconds": 0.3,
+      "gain_db": -20.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-047-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 64.8,
+      "duration_seconds": 0.3,
+      "gain_db": -20.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-048-click",
+      "kind": "sfx",
+      "path": "click.wav",
+      "start_seconds": 65.5,
+      "duration_seconds": 0.1,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-049-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 65.65,
+      "duration_seconds": 0.3,
+      "gain_db": -20.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-020",
+      "kind": "voice",
+      "path": "voice/voice_020.wav",
+      "start_seconds": 68.2,
+      "duration_seconds": 3.2041,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s5"
+    },
+    {
+      "cue_id": "sfx-050-click",
+      "kind": "sfx",
+      "path": "click.wav",
+      "start_seconds": 69.0,
+      "duration_seconds": 0.1,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-051-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 69.15,
+      "duration_seconds": 0.3,
+      "gain_db": -20.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-021",
+      "kind": "voice",
+      "path": "voice/voice_021.wav",
+      "start_seconds": 72.0,
+      "duration_seconds": 1.5094,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s5"
+    },
+    {
+      "cue_id": "sfx-052-click",
+      "kind": "sfx",
+      "path": "click.wav",
+      "start_seconds": 72.5,
+      "duration_seconds": 0.1,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-053-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 72.65,
+      "duration_seconds": 0.3,
+      "gain_db": -20.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-022",
+      "kind": "voice",
+      "path": "voice/voice_022.wav",
+      "start_seconds": 75.2,
+      "duration_seconds": 2.5139,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s5"
+    },
+    {
+      "cue_id": "sfx-054-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 75.8,
+      "duration_seconds": 1.8,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-023",
+      "kind": "voice",
+      "path": "voice/voice_023.wav",
+      "start_seconds": 78.5,
+      "duration_seconds": 1.73,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s6"
+    },
+    {
+      "cue_id": "sfx-055-click",
+      "kind": "sfx",
+      "path": "click.wav",
+      "start_seconds": 79.75,
+      "duration_seconds": 0.1,
+      "gain_db": -13.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-056-whoosh",
+      "kind": "sfx",
+      "path": "whoosh.wav",
+      "start_seconds": 80.05,
+      "duration_seconds": 0.85,
+      "gain_db": -17.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-024",
+      "kind": "voice",
+      "path": "voice/voice_024.wav",
+      "start_seconds": 81.6,
+      "duration_seconds": 1.7532,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s6"
+    },
+    {
+      "cue_id": "sfx-057-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 81.85,
+      "duration_seconds": 0.3,
+      "gain_db": -16.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-058-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 83.1,
+      "duration_seconds": 1.8,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-025",
+      "kind": "voice",
+      "path": "voice/voice_025.wav",
+      "start_seconds": 84.9,
+      "duration_seconds": 3.4975,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s6"
+    },
+    {
+      "cue_id": "sfx-059-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 85.4,
+      "duration_seconds": 0.3,
+      "gain_db": -19.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-060-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 86.6,
+      "duration_seconds": 1.8,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-026",
+      "kind": "voice",
+      "path": "voice/voice_026.wav",
+      "start_seconds": 89.4,
+      "duration_seconds": 2.0899,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s7"
+    },
+    {
+      "cue_id": "voice-027",
+      "kind": "voice",
+      "path": "voice/voice_027.wav",
+      "start_seconds": 92.4,
+      "duration_seconds": 2.6936,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s7"
+    },
+    {
+      "cue_id": "sfx-061-scan",
+      "kind": "sfx",
+      "path": "scan.wav",
+      "start_seconds": 93.25,
+      "duration_seconds": 0.42,
+      "gain_db": -13.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-062-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 94.15,
+      "duration_seconds": 1.8,
+      "gain_db": -14.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-028",
+      "kind": "voice",
+      "path": "voice/voice_028.wav",
+      "start_seconds": 95.6,
+      "duration_seconds": 2.9374,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s7"
+    },
+    {
+      "cue_id": "sfx-063-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 95.9,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-064-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 96.8,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-029",
+      "kind": "voice",
+      "path": "voice/voice_029.wav",
+      "start_seconds": 100.0,
+      "duration_seconds": 2.3105,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s7"
+    },
+    {
+      "cue_id": "sfx-065-whoosh",
+      "kind": "sfx",
+      "path": "whoosh.wav",
+      "start_seconds": 100.15,
+      "duration_seconds": 0.85,
+      "gain_db": -19.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-066-scan",
+      "kind": "sfx",
+      "path": "scan.wav",
+      "start_seconds": 100.8,
+      "duration_seconds": 0.42,
+      "gain_db": -13.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-067-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 101.55,
+      "duration_seconds": 1.8,
+      "gain_db": -14.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-068-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 103.15,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-030",
+      "kind": "voice",
+      "path": "voice/voice_030.wav",
+      "start_seconds": 104.4,
+      "duration_seconds": 1.8809,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s8"
+    },
+    {
+      "cue_id": "sfx-069-click",
+      "kind": "sfx",
+      "path": "click.wav",
+      "start_seconds": 105.5,
+      "duration_seconds": 0.1,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-070-click",
+      "kind": "sfx",
+      "path": "click.wav",
+      "start_seconds": 107.35,
+      "duration_seconds": 0.1,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-071-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 107.42,
+      "duration_seconds": 0.3,
+      "gain_db": -19.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-031",
+      "kind": "voice",
+      "path": "voice/voice_031.wav",
+      "start_seconds": 107.5,
+      "duration_seconds": 2.4846,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s8"
+    },
+    {
+      "cue_id": "sfx-072-click",
+      "kind": "sfx",
+      "path": "click.wav",
+      "start_seconds": 109.25,
+      "duration_seconds": 0.1,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-073-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 109.6,
+      "duration_seconds": 1.8,
+      "gain_db": -16.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-032",
+      "kind": "voice",
+      "path": "voice/voice_032.wav",
+      "start_seconds": 110.9,
+      "duration_seconds": 2.1859,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s8"
+    },
+    {
+      "cue_id": "voice-033",
+      "kind": "voice",
+      "path": "voice/voice_033.wav",
+      "start_seconds": 114.1,
+      "duration_seconds": 1.5442,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s8"
+    },
+    {
+      "cue_id": "voice-034",
+      "kind": "voice",
+      "path": "voice/voice_034.wav",
+      "start_seconds": 117.4,
+      "duration_seconds": 2.0435,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s9"
+    },
+    {
+      "cue_id": "sfx-074-tap",
+      "kind": "sfx",
+      "path": "tap.wav",
+      "start_seconds": 119.15,
+      "duration_seconds": 0.2,
+      "gain_db": -13.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-075-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 119.5,
+      "duration_seconds": 1.8,
+      "gain_db": -14.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-076-whoosh",
+      "kind": "sfx",
+      "path": "whoosh.wav",
+      "start_seconds": 120.25,
+      "duration_seconds": 0.85,
+      "gain_db": -17.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-035",
+      "kind": "voice",
+      "path": "voice/voice_035.wav",
+      "start_seconds": 120.4,
+      "duration_seconds": 3.3015,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s9"
+    },
+    {
+      "cue_id": "voice-036",
+      "kind": "voice",
+      "path": "voice/voice_036.wav",
+      "start_seconds": 124.0,
+      "duration_seconds": 3.5021,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s9"
+    },
+    {
+      "cue_id": "sfx-077-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 124.5,
+      "duration_seconds": 0.3,
+      "gain_db": -15.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-078-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 124.7,
+      "duration_seconds": 1.8,
+      "gain_db": -13.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-079-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 126.9,
+      "duration_seconds": 0.3,
+      "gain_db": -16.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-080-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 127.15,
+      "duration_seconds": 1.8,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-081-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 128.25,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-037",
+      "kind": "voice",
+      "path": "voice/voice_037.wav",
+      "start_seconds": 128.3,
+      "duration_seconds": 4.5975,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s10"
+    },
+    {
+      "cue_id": "sfx-082-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 128.5,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-083-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 128.75,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-084-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 129.0,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-085-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 129.25,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-086-pop",
+      "kind": "sfx",
+      "path": "pop.wav",
+      "start_seconds": 129.5,
+      "duration_seconds": 0.3,
+      "gain_db": -18.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-087-swell",
+      "kind": "sfx",
+      "path": "swell.wav",
+      "start_seconds": 133.1,
+      "duration_seconds": 2.6,
+      "gain_db": -9.0,
+      "loop": false
+    },
+    {
+      "cue_id": "sfx-088-sparkle",
+      "kind": "sfx",
+      "path": "sparkle.wav",
+      "start_seconds": 133.75,
+      "duration_seconds": 1.5,
+      "gain_db": -12.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-038",
+      "kind": "voice",
+      "path": "voice/voice_038.wav",
+      "start_seconds": 133.8,
+      "duration_seconds": 1.7068,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s10"
+    },
+    {
+      "cue_id": "sfx-089-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 134.35,
+      "duration_seconds": 1.8,
+      "gain_db": -13.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-039",
+      "kind": "voice",
+      "path": "voice/voice_039.wav",
+      "start_seconds": 137.0,
+      "duration_seconds": 2.1479,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s10"
+    },
+    {
+      "cue_id": "sfx-090-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 137.1,
+      "duration_seconds": 1.8,
+      "gain_db": -16.0,
+      "loop": false
+    },
+    {
+      "cue_id": "voice-040",
+      "kind": "voice",
+      "path": "voice/voice_040.wav",
+      "start_seconds": 139.8,
+      "duration_seconds": 1.4514,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s10"
+    },
+    {
+      "cue_id": "sfx-091-chime",
+      "kind": "sfx",
+      "path": "chime.wav",
+      "start_seconds": 139.9,
+      "duration_seconds": 1.8,
+      "gain_db": -13.0,
+      "loop": false
+    }
+  ],
+  "allowed_silence_windows": [],
+  "voice_overlap_policy": {
+    "mode": "allow",
+    "max_overlap_seconds": 0.0,
+    "allowed_pairs": []
+  },
+  "scene_voice_overlap_policies": {}
+}

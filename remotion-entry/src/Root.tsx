@@ -13,6 +13,15 @@ import { TheLastSignalSubQ } from "./last-signal-subq/TheLastSignalSubQ";
 import { TIMELINE as SUBQ_TIMELINE } from "./last-signal-subq/timeline-data";
 import { TheLastInch } from "./last-inch/TheLastInch";
 import { TOTAL_FRAMES as LI_TOTAL_FRAMES, FPS as LI_FPS } from "./last-inch/theme";
+import { ProjectorTutorial } from "./projector/ProjectorTutorial";
+import { TOTAL_FRAMES as PROJ_TOTAL_FRAMES, FPS as PROJ_FPS, WIDTH as PROJ_WIDTH, HEIGHT as PROJ_HEIGHT } from "./projector/theme";
+import { HydraulicLift } from "./hydraulic_lift/HydraulicLift";
+import {
+  TOTAL_FRAMES as HL_TOTAL_FRAMES,
+  FPS as HL_FPS,
+  WIDTH as HL_WIDTH,
+  HEIGHT as HL_HEIGHT,
+} from "./hydraulic_lift/theme";
 import {
   DEMO_PRODUCTION,
   STUDIO_DEFAULT_FPS,
@@ -22,6 +31,8 @@ import {
   StudioPreview,
   calculateStudioProductionMetadata,
 } from "./studio";
+import "./flexora/register";
+import "./the-last-coin/register";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -76,6 +87,24 @@ export const RemotionRoot: React.FC = () => {
       fps={SUBQ_TIMELINE.fps}
       width={SUBQ_TIMELINE.width}
       height={SUBQ_TIMELINE.height}
+    />
+
+    <Composition
+      id="BottleLensProjector"
+      component={ProjectorTutorial}
+      durationInFrames={PROJ_TOTAL_FRAMES}
+      fps={PROJ_FPS}
+      width={PROJ_WIDTH}
+      height={PROJ_HEIGHT}
+    />
+
+    <Composition
+      id="HydraulicLift"
+      component={HydraulicLift}
+      durationInFrames={HL_TOTAL_FRAMES}
+      fps={HL_FPS}
+      width={HL_WIDTH}
+      height={HL_HEIGHT}
     />
 
     <Composition

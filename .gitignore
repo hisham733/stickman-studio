@@ -20,3 +20,10 @@ remotion-public-cache/
 .remotion/
 remotion_public/
 session-analysis/
+
+# Production generated artifacts and large local assets
+productions/*/work/
+productions/*/models/
+productions/*/review/
+productions/ref/
+productions/*/deliverables/*.zip

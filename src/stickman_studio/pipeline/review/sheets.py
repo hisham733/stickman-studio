@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from ...utils.files import atomic_write_json, ensure_dir
+from ..cache_locks import cache_access_lock
 from ..journal import RunJournal
 from ..manifest import (
     ExecutionManifest,
@@ -23,7 +24,7 @@ from ..manifest import (
     validate_manifest,
     write_manifest,
 )
-from .composer import compose_contact_sheets
+from .composer import compose_contact_sheet_page, compose_contact_sheets  # noqa: F401
 from .errors import ReviewActionError, ReviewCacheError
 from .layout import (
     PagePlan,
@@ -54,6 +55,11 @@ from .models import (
     SheetTile,
     Stage3RunSnapshot,
     Stage3StillRecord,
+)
+from .page_cache import (
+    PageCache,
+    PageCacheStoreResult,
+    page_filename,
 )
 from .reporting import write_contact_sheet_report
 from .source import load_stage3_run
@@ -168,71 +174,72 @@ def _lookup_cache(
     digest: str,
     expected_page_count: int,
 ) -> tuple[tuple[PageArtifact, ...] | None, str | None]:
-    entry_dir = workspace.sheet_cache_dir / digest[:2] / digest
-    if not entry_dir.is_dir():
-        return None, None
-    manifest_path = entry_dir / "manifest.json"
-    index_path = entry_dir / "index.json"
-    try:
-        if not manifest_path.is_file() or not index_path.is_file():
-            raise ValueError("cache entry manifest.json or index.json is missing")
-        manifest = load_manifest(manifest_path)
-        validation = validate_manifest(manifest, artifact_root=entry_dir)
-        if not validation.ok:
-            summary = "; ".join(
-                f"{issue.code}:{issue.path}" for issue in validation.issues
-            )
-            raise ValueError(f"manifest validation failed: {summary}")
-        if (
-            manifest.metadata.get("schema_version") != REVIEW_SCHEMA_VERSION
-            or manifest.metadata.get("renderer_version") != SHEET_RENDERER_VERSION
-            or manifest.metadata.get("sheet_digest") != digest
-            or manifest.metadata.get("page_count") != expected_page_count
-        ):
-            raise ValueError("cache entry metadata does not match the requested sheet")
-        raw = json.loads(index_path.read_text(encoding="utf-8"))
-        if not isinstance(raw, dict):
-            raise ValueError("index.json is not an object")
-        if (
-            raw.get("schema_version") != REVIEW_SCHEMA_VERSION
-            or raw.get("renderer_version") != SHEET_RENDERER_VERSION
-            or raw.get("sheet_digest") != digest
-        ):
-            raise ValueError("index.json digest/schema is invalid")
-        raw_pages = raw.get("pages")
-        if not isinstance(raw_pages, list) or len(raw_pages) != expected_page_count:
-            raise ValueError("index.json page count is invalid")
-        manifest_outputs = {output.path: output for output in manifest.outputs}
-        pages: list[PageArtifact] = []
-        for raw_page in raw_pages:
-            if not isinstance(raw_page, dict):
-                raise ValueError("index page entry is invalid")
-            filename = str(raw_page["filename"])
-            if Path(filename).name != filename:
-                raise ValueError(f"cache page filename is unsafe: {filename!r}")
-            path = entry_dir / filename
-            if filename not in manifest_outputs or not path.is_file():
-                raise ValueError(f"cache page is not bound by manifest: {filename}")
-            fingerprint = manifest_outputs[filename]
-            sha = str(raw_page["sha256"])
-            size = int(raw_page["size_bytes"])
-            if fingerprint.sha256 != sha or fingerprint.size_bytes != size:
-                raise ValueError(f"cache page fingerprint mismatch: {filename}")
-            pages.append(
-                PageArtifact(
-                    page_index=int(raw_page["page_index"]),
-                    filename=filename,
-                    path=str(path.resolve()),
-                    width=int(raw_page["width"]),
-                    height=int(raw_page["height"]),
-                    tile_count=int(raw_page["tile_count"]),
-                    sha256=sha,
-                    size_bytes=size,
+    with cache_access_lock(workspace.root, shared=True):
+        entry_dir = workspace.sheet_cache_dir / digest[:2] / digest
+        if not entry_dir.is_dir():
+            return None, None
+        manifest_path = entry_dir / "manifest.json"
+        index_path = entry_dir / "index.json"
+        try:
+            if not manifest_path.is_file() or not index_path.is_file():
+                raise ValueError("cache entry manifest.json or index.json is missing")
+            manifest = load_manifest(manifest_path)
+            validation = validate_manifest(manifest, artifact_root=entry_dir)
+            if not validation.ok:
+                summary = "; ".join(
+                    f"{issue.code}:{issue.path}" for issue in validation.issues
                 )
-            )
-        return tuple(pages), None
-    except (OSError, ValueError, KeyError, TypeError, ManifestError) as exc:
-        return None, f"sheet cache entry invalid and left untouched: {exc}"
+                raise ValueError(f"manifest validation failed: {summary}")
+            if (
+                manifest.metadata.get("schema_version") != REVIEW_SCHEMA_VERSION
+                or manifest.metadata.get("renderer_version") != SHEET_RENDERER_VERSION
+                or manifest.metadata.get("sheet_digest") != digest
+                or manifest.metadata.get("page_count") != expected_page_count
+            ):
+                raise ValueError("cache entry metadata does not match the requested sheet")
+            raw = json.loads(index_path.read_text(encoding="utf-8"))
+            if not isinstance(raw, dict):
+                raise ValueError("index.json is not an object")
+            if (
+                raw.get("schema_version") != REVIEW_SCHEMA_VERSION
+                or raw.get("renderer_version") != SHEET_RENDERER_VERSION
+                or raw.get("sheet_digest") != digest
+            ):
+                raise ValueError("index.json digest/schema is invalid")
+            raw_pages = raw.get("pages")
+            if not isinstance(raw_pages, list) or len(raw_pages) != expected_page_count:
+                raise ValueError("index.json page count is invalid")
+            manifest_outputs = {output.path: output for output in manifest.outputs}
+            pages: list[PageArtifact] = []
+            for raw_page in raw_pages:
+                if not isinstance(raw_page, dict):
+                    raise ValueError("index page entry is invalid")
+                filename = str(raw_page["filename"])
+                if Path(filename).name != filename:
+                    raise ValueError(f"cache page filename is unsafe: {filename!r}")
+                path = entry_dir / filename
+                if filename not in manifest_outputs or not path.is_file():
+                    raise ValueError(f"cache page is not bound by manifest: {filename}")
+                fingerprint = manifest_outputs[filename]
+                sha = str(raw_page["sha256"])
+                size = int(raw_page["size_bytes"])
+                if fingerprint.sha256 != sha or fingerprint.size_bytes != size:
+                    raise ValueError(f"cache page fingerprint mismatch: {filename}")
+                pages.append(
+                    PageArtifact(
+                        page_index=int(raw_page["page_index"]),
+                        filename=filename,
+                        path=str(path.resolve()),
+                        width=int(raw_page["width"]),
+                        height=int(raw_page["height"]),
+                        tile_count=int(raw_page["tile_count"]),
+                        sha256=sha,
+                        size_bytes=size,
+                    )
+                )
+            return tuple(pages), None
+        except (OSError, ValueError, KeyError, TypeError, ManifestError) as exc:
+            return None, f"sheet cache entry invalid and left untouched: {exc}"
 
 
 def _rebase_pages(
@@ -262,44 +269,167 @@ def _compose_and_publish(
             page_plans, options, stage_dir, journal=journal
         )
         _write_cache_entry(stage_dir, snapshot, records, options, digest, staged_pages)
-        fallback_used = False
-        target_dir = workspace.sheet_cache_dir / digest[:2] / digest
-        if not cache_entry_invalid:
-            ensure_dir(target_dir.parent)
-            try:
-                os.rename(stage_dir, target_dir)
-                return _rebase_pages(staged_pages, target_dir), stats, warnings
-            except OSError as exc:
-                if target_dir.exists():
-                    existing, existing_error = _lookup_cache(
-                        workspace, digest, len(page_plans)
-                    )
-                    if existing is not None:
-                        shutil.rmtree(stage_dir, ignore_errors=True)
-                        return existing, CompositionStats(), warnings
-                    warnings.append(
-                        existing_error
-                        or "sheet cache entry became invalid; using fallback directory"
-                    )
-                else:
+        with cache_access_lock(workspace.root, shared=True):
+            fallback_used = False
+            target_dir = workspace.sheet_cache_dir / digest[:2] / digest
+            if not cache_entry_invalid:
+                ensure_dir(target_dir.parent)
+                try:
+                    os.rename(stage_dir, target_dir)
+                    return _rebase_pages(staged_pages, target_dir), stats, warnings
+                except OSError as exc:
+                    if target_dir.exists():
+                        existing, existing_error = _lookup_cache(
+                            workspace, digest, len(page_plans)
+                        )
+                        if existing is not None:
+                            shutil.rmtree(stage_dir, ignore_errors=True)
+                            return existing, CompositionStats(), warnings
+                        warnings.append(
+                            existing_error
+                            or "sheet cache entry became invalid; using fallback directory"
+                        )
+                    else:
+                        raise ReviewCacheError(
+                            f"unable to publish contact-sheet cache entry: {exc}"
+                        ) from exc
+            fallback_used = True
+            if fallback_used:
+                fallback_dir = workspace.fallback_sheet_dir(invocation_id)
+                fallback_dir.parent.mkdir(parents=True, exist_ok=True)
+                try:
+                    os.rename(stage_dir, fallback_dir)
+                except OSError as exc:
                     raise ReviewCacheError(
-                        f"unable to publish contact-sheet cache entry: {exc}"
+                        f"unable to publish fallback contact-sheet pages: {exc}"
                     ) from exc
-        fallback_used = True
-        if fallback_used:
-            fallback_dir = workspace.fallback_sheet_dir(invocation_id)
-            fallback_dir.parent.mkdir(parents=True, exist_ok=True)
-            try:
-                os.rename(stage_dir, fallback_dir)
-            except OSError as exc:
-                raise ReviewCacheError(
-                    f"unable to publish fallback contact-sheet pages: {exc}"
-                ) from exc
-            return _rebase_pages(staged_pages, fallback_dir), stats, warnings
-        raise ReviewCacheError("contact-sheet publish path was not resolved")
+                return _rebase_pages(staged_pages, fallback_dir), stats, warnings
+            raise ReviewCacheError("contact-sheet publish path was not resolved")
     finally:
         if stage_dir.exists():
             shutil.rmtree(stage_dir, ignore_errors=True)
+
+
+def _compose_or_reuse_pages(
+    workspace: ReviewWorkspace,
+    snapshot: Stage3RunSnapshot,
+    options: ContactSheetOptions,
+    page_plans: tuple[PagePlan, ...],
+    invocation_id: str,
+    journal: RunJournal,
+) -> tuple[
+    tuple[PageArtifact, ...],
+    CompositionStats,
+    list[str],
+    dict[str, Any],
+    int,
+    int,
+]:
+    page_cache = PageCache(workspace.root)
+    pages: dict[int, PageArtifact] = {}
+    warnings: list[str] = []
+    page_lookup_ms = 0.0
+    page_verification_ms = 0.0
+    page_store_ms = 0.0
+    page_bytes_read = 0
+    page_bytes_reused = 0
+    page_bytes_written = 0
+    pages_reused = 0
+    pages_rebuilt = 0
+    total_decoded = 0
+    total_composed = 0
+    total_placeholders = 0
+    page_keys: list[str] = []
+
+    for plan in page_plans:
+        lookup = page_cache.lookup(plan, options)
+        page_lookup_ms += lookup.lookup_ms
+        page_verification_ms += lookup.verification_ms
+        page_bytes_read += lookup.bytes_read
+        page_bytes_reused += lookup.bytes_reused
+        page_keys.append(lookup.key)
+        if lookup.hit and lookup.page is not None:
+            pages[plan.page_index] = lookup.page
+            pages_reused += 1
+            continue
+        pages_rebuilt += 1
+        if "invalid" in lookup.reason.lower():
+            warnings.append(lookup.reason)
+        filename = page_filename(plan.page_index, options)
+        compose_dir = workspace.make_temp_dir(f"page-{plan.page_index:04d}")
+        publish_warning: str | None = None
+        try:
+            composed_path = compose_dir / filename
+            artifact, stats = compose_contact_sheet_page(
+                plan, options, composed_path, journal=journal
+            )
+            total_decoded += stats.source_images_decoded
+            total_composed += stats.source_images_composed
+            total_placeholders += stats.placeholder_tiles
+            target_path: Path | None = None
+            if "invalid" not in lookup.reason.lower():
+                store_result: PageCacheStoreResult = page_cache.store(
+                    plan, options, composed_path
+                )
+                page_store_ms += store_result.store_ms
+                page_bytes_written += store_result.bytes_written
+                if store_result.error:
+                    publish_warning = (
+                        f"page {plan.page_index}: page cache store failed: "
+                        f"{store_result.error}"
+                    )
+                if store_result.stored and store_result.page_path is not None:
+                    target_path = store_result.page_path
+            if target_path is None:
+                fallback_dir = workspace.fallback_page_dir(invocation_id)
+                ensure_dir(fallback_dir)
+                target_path = fallback_dir / filename
+                shutil.copyfile(composed_path, target_path)
+            pages[plan.page_index] = PageArtifact(
+                page_index=artifact.page_index,
+                filename=artifact.filename,
+                path=str(target_path.resolve()),
+                width=artifact.width,
+                height=artifact.height,
+                tile_count=artifact.tile_count,
+                sha256=artifact.sha256,
+                size_bytes=artifact.size_bytes,
+            )
+        finally:
+            workspace.discard_temp_dir(compose_dir)
+        if publish_warning is not None:
+            warnings.append(publish_warning)
+    ordered_pages = tuple(pages[plan.page_index] for plan in page_plans)
+    stats = CompositionStats(
+        source_images_decoded=total_decoded,
+        source_images_composed=total_composed,
+        placeholder_tiles=total_placeholders,
+        pages_created=pages_rebuilt,
+    )
+    page_metrics: dict[str, Any] = {
+        "namespace": "stickman-review-pages-v1",
+        "identity_version": "1.0",
+        "page_count": len(page_plans),
+        "pages_reused": pages_reused,
+        "pages_rebuilt": pages_rebuilt,
+        "page_keys": page_keys,
+        "lookup_ms": round(page_lookup_ms, 3),
+        "verification_ms": round(page_verification_ms, 3),
+        "store_ms": round(page_store_ms, 3),
+        "bytes_read": page_bytes_read,
+        "bytes_reused": page_bytes_reused,
+        "bytes_written": page_bytes_written,
+        "measured": True,
+        "estimated_savings_ms": None,
+    }
+    return (
+        ordered_pages,
+        stats,
+        warnings,
+        page_metrics,
+        pages_reused,
+        pages_rebuilt,
+    )
 
 
 def _build_tiles(
@@ -377,39 +507,51 @@ def build_contact_sheets(
                 page_plans = paginate(snapshot.records, request.options)
                 digest = sheet_content_digest(snapshot.records, request.options)
             warnings = list(snapshot.warnings)
-            cached_pages: tuple[PageArtifact, ...] | None = None
-            cache_error: str | None = None
             with journal.stage(
-                "sheet_cache_lookup", metadata={"sheet_digest": digest}
+                "sheet_cache_lookup",
+                metadata={"sheet_digest": digest},
             ) as span:
-                cached_pages, cache_error = _lookup_cache(
-                    workspace, digest, len(page_plans)
-                )
-                span.metadata["reused"] = cached_pages is not None
-                if cached_pages is not None:
-                    span.metadata["page_count"] = len(cached_pages)
-            if cache_error is not None:
-                warnings.append(cache_error)
-            if cached_pages is not None:
-                pages = cached_pages
-                stats = CompositionStats()
-                reused = True
-            else:
-                pages, stats, publish_warnings = _compose_and_publish(
+                (
+                    pages,
+                    stats,
+                    page_warnings,
+                    page_cache_metrics,
+                    pages_reused,
+                    pages_rebuilt,
+                ) = _compose_or_reuse_pages(
                     workspace,
                     snapshot,
-                    snapshot.records,
                     request.options,
-                    digest,
                     page_plans,
                     invocation_id,
                     journal,
-                    cache_entry_invalid=cache_error is not None,
                 )
-                warnings.extend(publish_warnings)
-                reused = False
+                span.metadata["reused"] = pages_rebuilt == 0
+                span.metadata["pages_reused"] = pages_reused
+                span.metadata["pages_rebuilt"] = pages_rebuilt
+                span.metadata["page_count"] = len(pages)
+                span.metadata["lookup_ms"] = page_cache_metrics.get("lookup_ms")
+                span.metadata["verification_ms"] = page_cache_metrics.get(
+                    "verification_ms"
+                )
+            warnings.extend(page_warnings)
+            reused = pages_rebuilt == 0
             tiles = _build_tiles(snapshot, snapshot.records, request.options, active_ledger)
             counts = _state_counts(tiles)
+            approvals_summary = {
+                "preserved_approvals": counts.get("approved", 0),
+                "preserved_rejections": counts.get("rejected", 0),
+                "stale_approvals": counts.get("approval_stale", 0),
+                "needs_review": counts.get("needs_review", 0),
+                "unavailable": counts.get("unavailable", 0),
+                "total": counts.get("total", 0),
+            }
+            dependency_coverage = snapshot.dependency_coverage or {
+                "status": "legacy_or_unknown",
+                "dependency_complete": False,
+                "identity_version": snapshot.identity_version,
+                "identity_mode": snapshot.identity_mode,
+            }
             report_json_path = report_dir / "contact-sheet.json"
             report_markdown_path = report_dir / "contact-sheet.md"
             timing_json_path = report_dir / "timing.json"
@@ -444,6 +586,11 @@ def build_contact_sheets(
                 stats=stats,
                 elapsed_seconds=round(time.monotonic() - generation_started, 6),
                 warnings=tuple(warnings),
+                pages_reused=pages_reused,
+                pages_rebuilt=pages_rebuilt,
+                page_cache=page_cache_metrics,
+                approvals=approvals_summary,
+                dependency_coverage=dependency_coverage,
             )
             with journal.stage(
                 "write_review_report",
@@ -499,6 +646,14 @@ def _build_status_report(
             )
         )
     counts["total"] = len(items)
+    approval_summary = {
+        "preserved_approvals": counts.get("approved", 0),
+        "preserved_rejections": counts.get("rejected", 0),
+        "stale_approvals": counts.get("approval_stale", 0),
+        "needs_review": counts.get("needs_review", 0),
+        "unavailable": counts.get("unavailable", 0),
+        "total": counts.get("total", 0),
+    }
     return ReviewStatusReport(
         invocation_id=invocation_id,
         run_id=snapshot.run_id,
@@ -514,6 +669,7 @@ def _build_status_report(
         action=action,
         action_elapsed_seconds=action_elapsed_seconds,
         timing_event=timing_event,
+        approval_summary=approval_summary,
     )
 
 

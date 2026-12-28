@@ -1,0 +1,160 @@
+{
+  "elapsed_seconds": 30.139,
+  "status": "passed",
+  "cache_hit": false,
+  "wav_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/audio-cache/masters/entries/81/81735d9137005d1ce0c277a4ce5b14b7a322ba6aa9262057186d72320521d6b5/master.wav",
+  "aac_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/audio-cache/masters/entries/81/81735d9137005d1ce0c277a4ce5b14b7a322ba6aa9262057186d72320521d6b5/delivery.m4a",
+  "handoff_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/audio_master/audio-handoff.json",
+  "wav_validation_status": "passed",
+  "aac_validation_status": "passed",
+  "wav_issues": [],
+  "aac_issues": [],
+  "wav_metrics": {
+    "codec": "pcm_s16le",
+    "container": "wav",
+    "sample_rate": 48000,
+    "channels": 2,
+    "channel_layout": null,
+    "duration_seconds": 60.0,
+    "start_time_seconds": null,
+    "bit_rate": 1536000,
+    "integrated_lufs": -15.9,
+    "loudness_range_lu": 6.2,
+    "true_peak_dbtp": -2.3,
+    "peak_dbfs": -2.2610195209297084,
+    "clipping_sample_count": 0,
+    "silence_intervals": [],
+    "silence_total_seconds": 0,
+    "silence_ratio": 0.0,
+    "analysis_passes": 2
+  },
+  "aac_metrics": {
+    "codec": "aac",
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "sample_rate": 48000,
+    "channels": 2,
+    "channel_layout": "stereo",
+    "duration_seconds": 60.0,
+    "start_time_seconds": 0.0,
+    "bit_rate": 162541,
+    "integrated_lufs": -15.9,
+    "loudness_range_lu": 6.1,
+    "true_peak_dbtp": -2.3,
+    "peak_dbfs": -2.2708022903055443,
+    "clipping_sample_count": 0,
+    "silence_intervals": [],
+    "silence_total_seconds": 0,
+    "silence_ratio": 0.0,
+    "analysis_passes": 2
+  },
+  "timing": {
+    "validation": {
+      "measured": true,
+      "seconds": 3.342591,
+      "stages": [
+        {
+          "stage": "probe",
+          "status": "ok",
+          "elapsed_seconds": 0.267753,
+          "metadata": {}
+        },
+        {
+          "stage": "analysis",
+          "status": "ok",
+          "elapsed_seconds": 3.074272,
+          "metadata": {}
+        },
+        {
+          "stage": "rules",
+          "status": "ok",
+          "elapsed_seconds": 0.000566,
+          "metadata": {}
+        }
+      ],
+      "source": null,
+      "note": null
+    },
+    "master_generation": {
+      "measured": true,
+      "seconds": 12.968428,
+      "stages": [
+        {
+          "stage": "normalize_wav",
+          "status": "ok",
+          "elapsed_seconds": 7.627394,
+          "metadata": {}
+        },
+        {
+          "stage": "encode_aac",
+          "status": "ok",
+          "elapsed_seconds": 5.341034,
+          "metadata": {}
+        }
+      ],
+      "source": "stage5_master",
+      "note": null
+    },
+    "mixing": {
+      "measured": true,
+      "seconds": 6.124846,
+      "stages": [
+        {
+          "stage": "mix_cues",
+          "status": "ok",
+          "elapsed_seconds": 6.124846,
+          "metadata": {}
+        }
+      ],
+      "source": "stage5_mix",
+      "note": null
+    },
+    "post_encode_validation": {
+      "measured": true,
+      "seconds": 3.121381,
+      "stages": [
+        {
+          "stage": "probe",
+          "status": "ok",
+          "elapsed_seconds": 0.143286,
+          "metadata": {}
+        },
+        {
+          "stage": "analysis",
+          "status": "ok",
+          "elapsed_seconds": 2.977208,
+          "metadata": {}
+        },
+        {
+          "stage": "rules",
+          "status": "ok",
+          "elapsed_seconds": 0.000887,
+          "metadata": {}
+        }
+      ],
+      "source": null,
+      "note": null
+    },
+    "remux": {
+      "measured": false,
+      "seconds": null,
+      "stages": [],
+      "source": "not_measured",
+      "note": "not performed"
+    },
+    "video_integrity": {
+      "measured": false,
+      "seconds": null,
+      "stages": [],
+      "source": "not_measured",
+      "note": "not performed"
+    },
+    "video_render": {
+      "measured": false,
+      "seconds": null,
+      "stages": [],
+      "source": null,
+      "note": "owned by previous-stage renderer; never invoked/measured by Stage 5"
+    }
+  },
+  "report_json_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_inch_reimagined/work/stage5-report/audio-master-report.json"
+}

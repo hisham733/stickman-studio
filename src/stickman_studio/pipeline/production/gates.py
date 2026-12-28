@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -13,7 +13,8 @@ from ..audio.probe import decoded_video_frame_fingerprint
 from ..manifest import canonical_sha256
 from .audio_adapter import check_handoff_for_gate
 from .capabilities import resolved_render_settings
-from .errors import ProductionWorkspaceError
+from .errors import GraphicsBackendError, ProductionWorkspaceError
+from .graphics import probe_graphics
 from .interfaces import fingerprint_abs, read_review_status, read_stage3_snapshot
 from .models import (
     CapabilityReport,
@@ -23,6 +24,13 @@ from .models import (
     ProductionRequest,
     VideoReuseIdentity,
 )
+from .video_contract import (
+    VIDEO_OUTPUT_CONTRACT_SCHEMA_VERSION,
+    build_video_output_contract,
+    validate_video_contract_compatibility,
+    video_output_contract_key,
+)
+from .video_integrity import VideoVerificationLedger
 from .workspace import ProductionWorkspace, ensure_destination
 
 
@@ -32,6 +40,14 @@ class GateEvaluation:
     issues: tuple[GateIssue, ...]
     handoff: AudioHandoff | None = None
     reuse_identity: VideoReuseIdentity | None = None
+    reuse_video_path: Path | None = None
+    reuse_video_sha256: str | None = None
+    reuse_video_size_bytes: int | None = None
+    reuse_decoded_frame_fingerprint: str | None = None
+    reuse_frame_count: int | None = None
+    reuse_contract: dict[str, Any] | None = None
+    reuse_source: str | None = None
+    reuse_metrics: dict[str, Any] = field(default_factory=dict)
 
     @property
     def ok(self) -> bool:
@@ -56,11 +72,40 @@ def _na_result(gate: str, reason: str) -> GateResult:
     return GateResult(gate=gate, status="not_applicable", metadata={"reason": reason})
 
 
+def _verify_video_fingerprint(
+    ledger: VideoVerificationLedger | None,
+    path: Path,
+    *,
+    tools: Any,
+    expected_sha256: str | None = None,
+    expected_size_bytes: int | None = None,
+    source: str = "g7_video_reuse",
+) -> Any:
+    if ledger is not None:
+        return ledger.verify(
+            path,
+            tools=tools,
+            expected_sha256=expected_sha256,
+            expected_size_bytes=expected_size_bytes,
+            source=source,
+        )
+    return decoded_video_frame_fingerprint(path, tools=tools)
+
+
+def _contract_identity_from_payload(payload: dict[str, Any]) -> dict[str, Any] | None:
+    raw = payload.get("video_output_contract")
+    if isinstance(raw, dict):
+        return raw
+    return None
+
+
 def evaluate_gates(
     plan: ProductionPlan,
     request: ProductionRequest,
     caps: CapabilityReport,
     workspace: ProductionWorkspace,
+    *,
+    verification_ledger: VideoVerificationLedger | None = None,
 ) -> GateEvaluation:
     results: list[GateResult] = []
     all_issues: list[GateIssue] = []
@@ -299,11 +344,24 @@ def evaluate_gates(
         else _passed_result("G6-stale-input")
     )
 
-    # G7 video reuse identity (if candidate exists)
+    # G7 video reuse identity (legacy manual or versioned output contract)
     reuse_identity: VideoReuseIdentity | None = None
+    reuse_video_path: Path | None = None
+    reuse_video_sha256: str | None = None
+    reuse_video_size_bytes: int | None = None
+    reuse_decoded_fp: str | None = None
+    reuse_frame_count: int | None = None
+    reuse_contract: dict[str, Any] | None = None
+    reuse_source: str | None = None
+    reuse_metrics: dict[str, Any] = {}
     reuse_path: Path | None = None
     identity_path: Path | None = None
-    if request.reuse_video_path is not None:
+    requested_render = resolved_render_settings(request)
+    explicit_reuse = request.reuse_video_path is not None
+    workspace_legacy_identity = workspace.state_dir / "video-identity.json"
+    workspace_contract_identity = workspace.state_dir / "video-output-identity.json"
+    if explicit_reuse:
+        assert request.reuse_video_path is not None
         reuse_path = Path(request.reuse_video_path).expanduser().resolve()
         identity_path = (
             Path(request.reuse_video_identity_path).expanduser().resolve()
@@ -311,11 +369,17 @@ def evaluate_gates(
             else reuse_path.with_name(reuse_path.name + ".stickman-production-identity.json")
         )
     elif (workspace.media_dir / "video-only.mp4").is_file() and (
-        workspace.state_dir / "video-identity.json"
-    ).is_file():
+        workspace_legacy_identity.is_file() or workspace_contract_identity.is_file()
+    ):
         reuse_path = workspace.media_dir / "video-only.mp4"
-        identity_path = workspace.state_dir / "video-identity.json"
+        if requested_render.concurrency_profile == "manual" and workspace_legacy_identity.is_file():
+            identity_path = workspace_legacy_identity
+        elif workspace_contract_identity.is_file():
+            identity_path = workspace_contract_identity
+        else:
+            identity_path = workspace_legacy_identity
     g7_issues: list[GateIssue] = []
+    g7_metadata: dict[str, Any] = {}
     if reuse_path is None:
         add_result(_na_result("G7-video-reuse", "no reuse video candidate"))
     else:
@@ -328,6 +392,7 @@ def evaluate_gates(
                     f"reuse video missing: {reuse_path}",
                 )
             )
+        payload: dict[str, Any] = {}
         if identity_path is None or not identity_path.is_file():
             g7_issues.append(
                 GateIssue(
@@ -340,7 +405,252 @@ def evaluate_gates(
         else:
             try:
                 raw = json.loads(identity_path.read_text(encoding="utf-8"))
-                stored = raw if isinstance(raw, dict) else {}
+                if isinstance(raw, dict):
+                    payload = raw
+                else:
+                    raise ValueError("reuse identity JSON must be an object")
+            except Exception as exc:
+                g7_issues.append(
+                    GateIssue("error", "video_identity_mismatch", "reuse_video_identity", str(exc))
+                )
+        stored_contract = _contract_identity_from_payload(payload) if payload else None
+        if (
+            not payload
+            and not g7_issues
+            and identity_path is not None
+            and identity_path.is_file()
+        ):
+            g7_issues.append(
+                GateIssue(
+                    "error",
+                    "video_identity_mismatch",
+                    "reuse_video_identity",
+                    "recorded video identity is empty or invalid",
+                )
+            )
+        if stored_contract is not None:
+            # Versioned Stage 7.6.4A contract reuse is allowed for any concurrency
+            # profile when every contract and artifact integrity requirement matches.
+            source_label = "explicit_contract" if explicit_reuse else "workspace_contract"
+            if not reuse_path.is_file():
+                pass
+            else:
+                if payload.get("namespace") not in (
+                    None,
+                    "stickman-video-output-identity",
+                ) or payload.get("schema_version") not in (None, "1.0"):
+                    g7_issues.append(
+                        GateIssue(
+                            "error",
+                            "video_identity_mismatch",
+                            "reuse_video_identity",
+                            "unsupported video output identity schema/namespace",
+                        )
+                    )
+                stored_sha = payload.get("video_sha256")
+                stored_size = payload.get("video_size_bytes")
+                stored_fp = payload.get("decoded_frame_fingerprint")
+                stored_frames = payload.get("frame_count")
+                try:
+                    actual_sha, actual_size = fingerprint_abs(reuse_path)
+                except Exception as exc:
+                    actual_sha, actual_size = "", -1
+                    g7_issues.append(
+                        GateIssue(
+                            "error", "video_identity_mismatch", "video_artifact", str(exc)
+                        )
+                    )
+                if actual_size >= 0 and (
+                    stored_sha != actual_sha or stored_size != actual_size
+                ):
+                    g7_issues.append(
+                        GateIssue(
+                            "error",
+                            "video_identity_mismatch",
+                            "video_artifact",
+                            "recorded video artifact fingerprint mismatch",
+                        )
+                    )
+                if not isinstance(stored_fp, str) or len(stored_fp) != 64:
+                    g7_issues.append(
+                        GateIssue(
+                            "error",
+                            "video_identity_mismatch",
+                            "decoded_frame_fingerprint",
+                            "decoded video-frame fingerprint is missing or invalid",
+                        )
+                    )
+                else:
+                    try:
+                        fp = _verify_video_fingerprint(
+                            verification_ledger,
+                            reuse_path,
+                            tools=request.audio_tools,
+                            expected_sha256=actual_sha if actual_size >= 0 else None,
+                            expected_size_bytes=actual_size if actual_size >= 0 else None,
+                            source=f"g7_{source_label}",
+                        )
+                    except Exception as exc:
+                        g7_issues.append(
+                            GateIssue(
+                                "error",
+                                "video_fingerprint_mismatch",
+                                "decoded_frame_fingerprint",
+                                f"decoded video-frame verification failed: {exc}",
+                            )
+                        )
+                    else:
+                        if stored_fp != fp.fingerprint or stored_frames != fp.frame_count:
+                            g7_issues.append(
+                                GateIssue(
+                                    "error",
+                                    "video_fingerprint_mismatch",
+                                    "decoded_frame_fingerprint",
+                                    (
+                                        "decoded video-frame fingerprint does not match "
+                                        "recorded identity"
+                                    ),
+                                    {"fingerprint": fp.fingerprint, "frame_count": fp.frame_count},
+                                    {"fingerprint": stored_fp, "frame_count": stored_frames},
+                                )
+                            )
+                        else:
+                            reuse_decoded_fp = fp.fingerprint
+                            reuse_frame_count = fp.frame_count
+                for required_field in (
+                    "video_contract_key",
+                    "video_sha256",
+                    "video_size_bytes",
+                    "decoded_frame_fingerprint",
+                    "frame_count",
+                    "duration_seconds",
+                    "width",
+                    "height",
+                    "fps",
+                    "graphics_backend",
+                    "toolchain",
+                    "validation",
+                    "provenance",
+                ):
+                    if required_field not in payload or payload.get(required_field) in (
+                        None,
+                        {},
+                        "",
+                    ):
+                        g7_issues.append(
+                            GateIssue(
+                                "error",
+                                "video_identity_mismatch",
+                                required_field,
+                                f"video output identity is missing {required_field}",
+                            )
+                        )
+                if not g7_issues:
+                    try:
+                        entry_root = requested_render.remotion_entry_root
+                        if entry_root is None:
+                            raise GraphicsBackendError(
+                                "Remotion entry root is not configured",
+                                code="capability_error",
+                            )
+                        graphics_report = probe_graphics(
+                            requested_render.graphics,
+                            entry_root=entry_root,
+                            node_binary=requested_render.node_binary,
+                        )
+                        current_contract = build_video_output_contract(
+                            plan=plan,
+                            caps=caps,
+                            request=request,
+                            render_settings=requested_render,
+                            graphics_report=graphics_report,
+                        )
+                    except Exception as exc:
+                        g7_issues.append(
+                            GateIssue(
+                                "error",
+                                "video_identity_mismatch",
+                                "video_output_contract",
+                                f"unable to build current video output contract: {exc}",
+                            )
+                        )
+                    else:
+                        reasons = validate_video_contract_compatibility(
+                            stored_contract, current_contract
+                        )
+                        if stored_contract != current_contract.to_dict() and not reasons:
+                            reasons = ["contract_changed"]
+                        if reasons:
+                            g7_issues.append(
+                                GateIssue(
+                                    "error",
+                                    "video_identity_mismatch",
+                                    "video_output_contract",
+                                    "video output contract mismatch: " + ", ".join(reasons),
+                                    video_output_contract_key(stored_contract),
+                                    current_contract.key,
+                                )
+                            )
+                            reuse_metrics["invalidation_reasons"] = list(reasons)
+                        else:
+                            contract_frame_count = current_contract.frame_count
+                            if (
+                                payload.get("frame_count") != contract_frame_count
+                                or payload.get("width") != current_contract.width
+                                or payload.get("height") != current_contract.height
+                                or payload.get("duration_seconds")
+                                != current_contract.duration_seconds
+                            ):
+                                g7_issues.append(
+                                    GateIssue(
+                                        "error",
+                                        "video_identity_mismatch",
+                                        "video_artifact_metadata",
+                                        "recorded video artifact metadata does not match contract",
+                                    )
+                                )
+                            else:
+                                assert actual_sha and actual_size >= 0
+                                reuse_video_path = reuse_path
+                                reuse_video_sha256 = actual_sha
+                                reuse_video_size_bytes = actual_size
+                                reuse_contract = current_contract.to_dict()
+                                reuse_source = source_label
+                                reuse_metrics.update(
+                                    {
+                                        "reuse_source": source_label,
+                                        "key": current_contract.key,
+                                        "schema_version": VIDEO_OUTPUT_CONTRACT_SCHEMA_VERSION,
+                                        "video_contract_key": current_contract.key,
+                                        "decoded_fingerprint_verified": True,
+                                    }
+                                )
+                                g7_metadata = {
+                                    **reuse_metrics,
+                                    "video_sha256": actual_sha,
+                                    "video_size_bytes": actual_size,
+                                    "decoded_frame_fingerprint": reuse_decoded_fp,
+                                    "frame_count": reuse_frame_count,
+                                    "video_output_contract_key": current_contract.key,
+                                }
+        elif payload:
+            # Historical manual identity preservation: only manual profile keeps
+            # the legacy render-settings identity contract.
+            if requested_render.concurrency_profile != "manual":
+                g7_issues.append(
+                    GateIssue(
+                        "error",
+                        "video_identity_mismatch",
+                        "concurrency_profile",
+                        (
+                            "legacy manual video identity cannot satisfy non-manual "
+                            "concurrency profile; a versioned video output contract is required"
+                        ),
+                        requested_render.concurrency_profile,
+                        "manual",
+                    )
+                )
+            try:
                 render_settings = resolved_render_settings(request)
                 expected = {
                     "production_sha256": plan.production_sha256,
@@ -351,72 +661,116 @@ def evaluate_gates(
                     "timeline_sha256": canonical_sha256(plan.timeline),
                 }
                 for key, value in expected.items():
-                    if stored.get(key) != value:
+                    if payload.get(key) != value:
                         g7_issues.append(
                             GateIssue(
                                 "error",
                                 "video_identity_mismatch",
                                 key,
                                 f"recorded video identity mismatch: {key}",
-                                stored.get(key),
+                                payload.get(key),
                                 value,
                             )
                         )
-                actual_sha, actual_size = fingerprint_abs(reuse_path)
-                if (
-                    stored.get("video_sha256") != actual_sha
-                    or stored.get("video_size_bytes") != actual_size
-                ):
-                    g7_issues.append(
-                        GateIssue(
-                            "error",
-                            "video_identity_mismatch",
-                            "video_artifact",
-                            "recorded video artifact fingerprint mismatch",
-                        )
-                    )
-                elif reuse_path.is_file():
-                    fp = decoded_video_frame_fingerprint(reuse_path, tools=request.audio_tools)
+                if reuse_path.is_file():
+                    actual_sha, actual_size = fingerprint_abs(reuse_path)
                     if (
-                        stored.get("decoded_frame_fingerprint") != fp.fingerprint
-                        or stored.get("frame_count") != fp.frame_count
+                        payload.get("video_sha256") != actual_sha
+                        or payload.get("video_size_bytes") != actual_size
                     ):
                         g7_issues.append(
                             GateIssue(
                                 "error",
-                                "video_fingerprint_mismatch",
-                                "decoded_frame_fingerprint",
-                                "decoded video-frame fingerprint does not match recorded identity",
-                                {"fingerprint": fp.fingerprint, "frame_count": fp.frame_count},
-                                {
-                                    "fingerprint": stored.get("decoded_frame_fingerprint"),
-                                    "frame_count": stored.get("frame_count"),
-                                },
+                                "video_identity_mismatch",
+                                "video_artifact",
+                                "recorded video artifact fingerprint mismatch",
                             )
                         )
-                    else:
-                        reuse_identity = VideoReuseIdentity(
-                            production_sha256=expected["production_sha256"],
-                            production_canonical_sha256=expected["production_canonical_sha256"],
-                            stage2_source_tree_sha256=expected["stage2_source_tree_sha256"],
-                            toolchain_fingerprint=expected["toolchain_fingerprint"],
-                            render_settings_sha256=expected["render_settings_sha256"],
-                            timeline_sha256=expected["timeline_sha256"],
-                            video_sha256=actual_sha,
-                            video_size_bytes=actual_size,
-                            decoded_frame_fingerprint=fp.fingerprint,
-                            frame_count=fp.frame_count,
+                    elif not g7_issues or all(
+                        issue.code == "video_identity_mismatch"
+                        and issue.field
+                        not in ("video_artifact", "decoded_frame_fingerprint")
+                        for issue in g7_issues
+                    ):
+                        fp = _verify_video_fingerprint(
+                            verification_ledger,
+                            reuse_path,
+                            tools=request.audio_tools,
+                            expected_sha256=actual_sha,
+                            expected_size_bytes=actual_size,
+                            source=(
+                                "g7_explicit_legacy_manual"
+                                if explicit_reuse
+                                else "g7_workspace_legacy_manual"
+                            ),
                         )
+                        if (
+                            payload.get("decoded_frame_fingerprint") != fp.fingerprint
+                            or payload.get("frame_count") != fp.frame_count
+                        ):
+                            g7_issues.append(
+                                GateIssue(
+                                    "error",
+                                    "video_fingerprint_mismatch",
+                                    "decoded_frame_fingerprint",
+                                    (
+                                        "decoded video-frame fingerprint does not match "
+                                        "recorded identity"
+                                    ),
+                                    {"fingerprint": fp.fingerprint, "frame_count": fp.frame_count},
+                                    {
+                                        "fingerprint": payload.get(
+                                            "decoded_frame_fingerprint"
+                                        ),
+                                        "frame_count": payload.get("frame_count"),
+                                    },
+                                )
+                            )
+                        elif not g7_issues:
+                            reuse_identity = VideoReuseIdentity(
+                                production_sha256=expected["production_sha256"],
+                                production_canonical_sha256=expected[
+                                    "production_canonical_sha256"
+                                ],
+                                stage2_source_tree_sha256=expected[
+                                    "stage2_source_tree_sha256"
+                                ],
+                                toolchain_fingerprint=expected["toolchain_fingerprint"],
+                                render_settings_sha256=expected["render_settings_sha256"],
+                                timeline_sha256=expected["timeline_sha256"],
+                                video_sha256=actual_sha,
+                                video_size_bytes=actual_size,
+                                decoded_frame_fingerprint=fp.fingerprint,
+                                frame_count=fp.frame_count,
+                            )
+                            reuse_video_path = reuse_path
+                            reuse_video_sha256 = actual_sha
+                            reuse_video_size_bytes = actual_size
+                            reuse_decoded_fp = fp.fingerprint
+                            reuse_frame_count = fp.frame_count
+                            reuse_source = (
+                                "explicit_legacy_manual"
+                                if explicit_reuse
+                                else "workspace_legacy_manual"
+                            )
+                            reuse_metrics = {
+                                "reuse_source": reuse_source,
+                                "key": expected["render_settings_sha256"],
+                                "schema_version": "legacy-manual-1.0",
+                                "decoded_fingerprint_verified": True,
+                            }
+                            g7_metadata = {
+                                **reuse_identity.to_dict(),
+                                "reuse_source": reuse_source,
+                            }
             except Exception as exc:
                 g7_issues.append(
                     GateIssue("error", "video_identity_mismatch", "reuse_video_identity", str(exc))
                 )
         add_result(
-            _failed_result("G7-video-reuse", g7_issues)
+            _failed_result("G7-video-reuse", g7_issues, g7_metadata)
             if g7_issues
-            else _passed_result(
-                "G7-video-reuse", reuse_identity.to_dict() if reuse_identity else {}
-            )
+            else _passed_result("G7-video-reuse", g7_metadata)
         )
 
     # G8 publish path
@@ -443,4 +797,12 @@ def evaluate_gates(
         issues=tuple(all_issues),
         handoff=handoff,
         reuse_identity=reuse_identity,
+        reuse_video_path=reuse_video_path,
+        reuse_video_sha256=reuse_video_sha256,
+        reuse_video_size_bytes=reuse_video_size_bytes,
+        reuse_decoded_frame_fingerprint=reuse_decoded_fp,
+        reuse_frame_count=reuse_frame_count,
+        reuse_contract=reuse_contract,
+        reuse_source=reuse_source,
+        reuse_metrics=reuse_metrics,
     )

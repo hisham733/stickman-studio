@@ -1,0 +1,2 @@
+# Caption/ASR runtime requirements (Python 3.11+ recommended)
+faster-whisper>=1.1,<2

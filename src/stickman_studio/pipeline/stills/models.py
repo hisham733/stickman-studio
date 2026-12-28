@@ -4,7 +4,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import TYPE_CHECKING, Any, Literal, cast
+
+from ..concurrency_profiles import (
+    DEFAULT_CONCURRENCY_PROFILE,
+    VALID_CONCURRENCY_PROFILES,
+)
+
+if TYPE_CHECKING:
+    from ..production.thermal import ThermalSettings
 
 StillImageFormat = Literal["png", "jpeg", "webp"]
 JobStatus = Literal[
@@ -54,6 +62,11 @@ class StillJob:
     expected_width: int
     expected_height: int
     image_format: StillImageFormat
+    identity_version: str | None = None
+    identity_mode: str | None = None
+    still_identity_sha256: str | None = None
+    shot_identity_sha256: str | None = None
+    dependency_identity_sha256: str | None = None
 
 
 @dataclass(frozen=True)
@@ -71,6 +84,10 @@ class StillsPlan:
     height: int
     total_frames: int
     targets: tuple[StillTarget, ...]
+    production_payload: dict[str, Any] = field(default_factory=dict)
+    identity_version: str | None = None
+    identity_mode: str | None = None
+    identity_coverage: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -91,6 +108,56 @@ class BrowserIdentity:
         }
 
 
+STILL_DEPENDENCY_SCHEMA_VERSION = "3.0"
+STILLS_IDENTITY_VERSION = "3.0"
+
+
+@dataclass(frozen=True)
+class StillDependencyFingerprint:
+    """Conservative dependency coverage for the versioned still-cache identity."""
+
+    remotion_source_tree_sha256: str
+    remotion_config_sha256: str | None
+    public_asset_tree_sha256: str
+    public_asset_file_count: int
+    external_composition_sources_sha256: str
+    external_composition_source_count: int
+    fonts_sha256: str
+    font_file_count: int
+    package_json_sha256: str | None
+    package_lock_sha256: str | None
+    graphics_profile: str
+    graphics_output_policy: str
+    dependency_complete: bool
+    missing_dependencies: tuple[str, ...] = ()
+    schema_version: str = STILL_DEPENDENCY_SCHEMA_VERSION
+    system_fonts_sha256: str | None = None
+    system_font_file_count: int = 0
+    system_font_roots: tuple[dict[str, Any], ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "schema_version": self.schema_version,
+            "remotion_source_tree_sha256": self.remotion_source_tree_sha256,
+            "remotion_config_sha256": self.remotion_config_sha256,
+            "public_asset_tree_sha256": self.public_asset_tree_sha256,
+            "public_asset_file_count": self.public_asset_file_count,
+            "external_composition_sources_sha256": self.external_composition_sources_sha256,
+            "external_composition_source_count": self.external_composition_source_count,
+            "fonts_sha256": self.fonts_sha256,
+            "font_file_count": self.font_file_count,
+            "package_json_sha256": self.package_json_sha256,
+            "package_lock_sha256": self.package_lock_sha256,
+            "graphics_profile": self.graphics_profile,
+            "graphics_output_policy": self.graphics_output_policy,
+            "dependency_complete": self.dependency_complete,
+            "missing_dependencies": list(self.missing_dependencies),
+            "system_fonts_sha256": self.system_fonts_sha256,
+            "system_font_file_count": self.system_font_file_count,
+            "system_font_roots": [dict(item) for item in self.system_font_roots],
+        }
+
+
 @dataclass(frozen=True)
 class ToolchainFingerprint:
     node_version: str
@@ -106,6 +173,8 @@ class ToolchainFingerprint:
     cache_eligible: bool
     cache_disabled_reason: str | None
     schema_version: str = STILLS_SCHEMA_VERSION
+    dependencies: StillDependencyFingerprint | None = None
+    timeline_safety: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -120,6 +189,8 @@ class ToolchainFingerprint:
             "browser": self.browser.to_dict(),
             "platform_name": self.platform_name,
             "machine": self.machine,
+            "dependencies": self.dependencies.to_dict() if self.dependencies is not None else None,
+            "timeline_safety": self.timeline_safety,
         }
 
 
@@ -138,10 +209,39 @@ class StillsConfig:
     runs_root: Path | None = None
     browser_executable: Path | None = None
     protected_roots: tuple[Path, ...] = ()
+    concurrency_profile: str = DEFAULT_CONCURRENCY_PROFILE
+    concurrency_history_path: Path | None = None
+    max_workers_explicit: bool = False
+    thermal: ThermalSettings | None = None
+    # Stage 7.6.2 conservative dependency coverage and opt-in batch path.
+    external_composition_sources: tuple[Path, ...] = ()
+    public_dirs: tuple[Path, ...] = ()
+    font_paths: tuple[Path, ...] = ()
+    system_font_dirs: tuple[Path, ...] | None = None
+    graphics_profile: str = "deterministic"
+    graphics_output_policy: str = "pixel_locked"
+    batch_stills: bool = False
+    batch_helper_script: Path | None = None
+    bundle_cache_dir: Path | None = None
+    disable_bundle_cache: bool = False
+    capability_cache_dir: Path | None = None
+    use_capability_cache: bool = True
 
     def __post_init__(self) -> None:
         if self.max_workers < 1:
             raise ValueError("max_workers must be >= 1")
+        if self.concurrency_profile not in VALID_CONCURRENCY_PROFILES:
+            raise ValueError(
+                "concurrency_profile must be one of "
+                f"{VALID_CONCURRENCY_PROFILES}; got {self.concurrency_profile!r}"
+            )
+        if self.concurrency_profile != "manual" and (
+            self.max_workers_explicit or self.max_workers != 1
+        ):
+            raise ValueError(
+                "explicit max_workers conflicts with concurrency_profile "
+                f"{self.concurrency_profile!r}; omit max_workers or use profile 'manual'"
+            )
         if self.timeout_seconds <= 0:
             raise ValueError("timeout_seconds must be > 0")
         if self.max_retries < 0:
@@ -150,6 +250,20 @@ class StillsConfig:
             raise ValueError("retry_backoff_seconds must be >= 0")
         if self.termination_grace_seconds < 0:
             raise ValueError("termination_grace_seconds must be >= 0")
+        if self.graphics_profile not in ("deterministic", "fast", "auto"):
+            raise ValueError(
+                "graphics_profile must be deterministic, fast or auto; "
+                f"got {self.graphics_profile!r}"
+            )
+        if self.graphics_output_policy not in ("draft", "pixel_locked"):
+            raise ValueError(
+                "graphics_output_policy must be draft or pixel_locked; "
+                f"got {self.graphics_output_policy!r}"
+            )
+        if self.graphics_profile == "fast" and self.graphics_output_policy == "pixel_locked":
+            raise ValueError(
+                "graphics_profile 'fast' conflicts with graphics_output_policy 'pixel_locked'"
+            )
 
 
 @dataclass(frozen=True)
@@ -236,9 +350,13 @@ class BatchStillsReport:
     timing_json_path: str
     timing_markdown_path: str
     warnings: tuple[str, ...] = ()
+    concurrency: dict[str, Any] | None = None
+    thermal: dict[str, Any] | None = None
+    cache_metrics: dict[str, Any] | None = None
+    incremental: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "schema_version": STILLS_SCHEMA_VERSION,
             "run_id": self.run_id,
             "invocation_id": self.invocation_id,
@@ -260,6 +378,15 @@ class BatchStillsReport:
             "toolchain": self.toolchain.to_dict(),
             "jobs": [job.to_dict() for job in self.jobs],
         }
+        if self.concurrency is not None:
+            payload["concurrency"] = self.concurrency
+        if self.thermal is not None:
+            payload["thermal"] = self.thermal
+        if self.cache_metrics is not None:
+            payload["cache"] = self.cache_metrics
+        if self.incremental is not None:
+            payload["incremental"] = self.incremental
+        return payload
 
 
 def job_to_dict(job: StillJob) -> dict[str, Any]:
@@ -275,6 +402,11 @@ def job_to_dict(job: StillJob) -> dict[str, Any]:
         "expected_width": job.expected_width,
         "expected_height": job.expected_height,
         "image_format": job.image_format,
+        "identity_version": job.identity_version,
+        "identity_mode": job.identity_mode,
+        "still_identity_sha256": job.still_identity_sha256,
+        "shot_identity_sha256": job.shot_identity_sha256,
+        "dependency_identity_sha256": job.dependency_identity_sha256,
     }
 
 
@@ -291,6 +423,27 @@ def job_from_dict(data: dict[str, Any]) -> StillJob:
         expected_width=int(data["expected_width"]),
         expected_height=int(data["expected_height"]),
         image_format=cast(StillImageFormat, data["image_format"]),
+        identity_version=(
+            str(data["identity_version"]) if data.get("identity_version") is not None else None
+        ),
+        identity_mode=(
+            str(data["identity_mode"]) if data.get("identity_mode") is not None else None
+        ),
+        still_identity_sha256=(
+            str(data["still_identity_sha256"])
+            if data.get("still_identity_sha256") is not None
+            else None
+        ),
+        shot_identity_sha256=(
+            str(data["shot_identity_sha256"])
+            if data.get("shot_identity_sha256") is not None
+            else None
+        ),
+        dependency_identity_sha256=(
+            str(data["dependency_identity_sha256"])
+            if data.get("dependency_identity_sha256") is not None
+            else None
+        ),
     )
 
 
@@ -357,10 +510,18 @@ def plan_to_dict(plan: StillsPlan) -> dict[str, Any]:
         "height": plan.height,
         "total_frames": plan.total_frames,
         "targets": [target_to_dict(target) for target in plan.targets],
+        "production_payload": dict(plan.production_payload),
+        "identity_version": plan.identity_version,
+        "identity_mode": plan.identity_mode,
+        "identity_coverage": (
+            dict(plan.identity_coverage) if plan.identity_coverage is not None else None
+        ),
     }
 
 
 def plan_from_dict(data: dict[str, Any]) -> StillsPlan:
+    raw_payload = data.get("production_payload")
+    raw_coverage = data.get("identity_coverage")
     return StillsPlan(
         production_id=str(data["production_id"]),
         production_title=str(data["production_title"]),
@@ -375,4 +536,16 @@ def plan_from_dict(data: dict[str, Any]) -> StillsPlan:
         height=int(data["height"]),
         total_frames=int(data["total_frames"]),
         targets=tuple(target_from_dict(item) for item in data["targets"]),
+        production_payload=dict(raw_payload) if isinstance(raw_payload, dict) else {},
+        identity_version=(
+            str(data["identity_version"])
+            if data.get("identity_version") is not None
+            else None
+        ),
+        identity_mode=(
+            str(data["identity_mode"]) if data.get("identity_mode") is not None else None
+        ),
+        identity_coverage=(
+            dict(raw_coverage) if isinstance(raw_coverage, dict) else None
+        ),
     )

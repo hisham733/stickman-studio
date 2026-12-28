@@ -1,0 +1,29 @@
+{
+  "phase_seconds": {
+    "preflight_plan": 16.372,
+    "stage3_stills": 214.651,
+    "stage4_contact_sheet": 8.082,
+    "stage4_review_action": 0.036,
+    "stage5_audio_master": 107.711,
+    "stage6_orchestration": 1162.836
+  },
+  "stage6_internal_stage_seconds": {
+    "plan": 16.372324,
+    "gate": 0.577543,
+    "policy_resolution": 5.7e-05,
+    "video_reuse_check": 4e-05,
+    "video_render": 839.950768,
+    "video_only_qa": 65.343887,
+    "audio_remux": 174.609314,
+    "audio_post_validation": 4.6e-05,
+    "final_qa": 0.537871,
+    "publish": 0.406875,
+    "report": 5.4e-05
+  },
+  "stage6_automated_seconds": 1162.836233,
+  "automated_measured_total_seconds": 1509.688,
+  "human_authoring_seconds": null,
+  "human_review_seconds": null,
+  "human_review_recorded": false,
+  "note": "Human authoring/review wall time was not explicitly captured; no end-to-end human wall-clock target is claimed."
+}

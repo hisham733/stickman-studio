@@ -15,22 +15,45 @@
 - Typer CLI (`validate`, `inspect`, `render`, `qa`, `init`).
 - Unit tests and real offline comedy smoke test.
 
+## Completed since initial foundation (Stage 3–7.7.3)
+
+- **Stage 3 stills:** selected/representative batch still supervisor, owned run
+  workspaces, receipts/manifests, v3 incremental still identity/cache, opt-in
+  batch path, shared concurrency/thermal integration.
+- **Stage 4 review:** contact sheets with page cache, additive v2 approval
+  ledger, review timing/reports, stale approval detection.
+- **Stage 5 audio:** validate/master/remux split, validated AAC handoff,
+  audio cache, timing/loudness/remux reports.
+- **Stage 6 production:** plan/gate/run/resume/status, gates G1–G8, immutable
+  run workspace, capability probe, deterministic/opt-in graphics, thermal
+  protection, concurrency selection, bundle/video/final-mux caches, QA/remux/
+  publish, manifest/timing reports.
+- **Stage 7:** cache maintenance CLI, optimization library (isolated candidates
+  not wired), real-validation plans, and workflow audit.
+- **Stage 7.7.2 + 7.7.3:** root `AGENTS.md`, production quick start, direct
+  review CLI circular-import fix, unified read-only-by-default `workflow` CLI
+  (`status`, `next`, `preflight`, `stills`, `review`, `audio`, `finalize`,
+  `resume`, `report`), derived `workflow-status.json`, and safe resume with
+  cross-workspace/moved-run validation. Still/contact-sheet CLI and Stage 3–6
+  integration are complete (the earlier “Still/contact-sheet CLI” priority is
+  superseded by the unified workflow).
+
 ## Next priorities
 
-1. **Full Remotion adapter verification** — render a short cinematic project and
-   a short hybrid project to validate `--props=<file>` video rendering,
-   assembly, and QA against real Remotion output.
-2. **Voice files workflow test** — exercise `voice: files` staging with small
-   generated audio files and verify line timing.
-3. **Optional network voice providers** — add explicit opt-in handling/tests for
-   `free`/`elevenlabs`/`openrouter` once credentials and `edge-tts` are
-   available; never enable by default.
-4. **Audio mixing polish** — map project-level audio/SFX fields to both backends
-   where supported and document unsupported combinations.
-5. **Still/contact-sheet CLI** — expose scene stills and thumbnails through the
-   CLI and QA reports.
-6. **Strict cancellation/timeout integration tests** — cover long-running and
-   cancelled subprocess behavior.
-7. **Schema evolution** — decide how future skill versions and additional
+1. **Stage 7.7.4 (not started)** — deterministic concise reporting/review
+   helper follow-up planned after 7.7.2 + 7.7.3 acceptance.
+2. **Real visual/pixel validation** of existing opt-in/cache paths — Stage 7.4.3
+   SVG candidates, still batch equivalence, review page reuse, video/final-mux
+   decoded-frame equivalence on isolated copies; keep defaults unchanged until
+   validated.
+3. **Real concurrency benchmark history** — populate controlled benchmark
+   measurements before enabling `auto` concurrency speedups; keep fallback 1.
+4. **Sustained thermal validation** on target host — retain fail-closed defaults
+   and record real results.
+5. **Legacy control plane follow-ups (preserved):** remaining real Remotion
+   adapter/cinematic smoke verification, voice-file workflow validation and
+   opt-in network voice providers, additional audio mapping polish, strict
+   cancellation/timeout coverage, and schema evolution for future backends.
+6. **Schema evolution** — decide how future skill versions and additional
    backends fit the `BackendId` enum and registry without breaking version 1.0
    projects.

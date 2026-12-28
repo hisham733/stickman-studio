@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "id": "the_last_coin",
+  "title": "THE LAST COIN",
+  "subtitle": "A Stickman Studio production",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "backgroundColor": "#070a16",
+  "characters": {
+    "man": {
+      "libraryId": "hero",
+      "name": "The Man",
+      "accessory": "hood",
+      "palette": {
+        "body": "#2e4260",
+        "skin": "#e0b48a",
+        "accent": "#3d5f8f",
+        "outline": "#0a0d14"
+      },
+      "headShape": "round",
+      "scale": 1.0,
+      "defaultPose": "stand",
+      "defaultExpression": "sad",
+      "defaultMotion": "idle"
+    }
+  },
+  "shots": [
+    {
+      "id": "s1-quiet-street",
+      "template": "insert",
+      "title": "A Quiet Street",
+      "durationInFrames": 45,
+      "backdrop": "street",
+      "accent": "#5b7cff",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 1,
+        "theLastCoin": true
+      }
+    },
+    {
+      "id": "s2-last-coin",
+      "template": "insert",
+      "title": "One Last Coin",
+      "durationInFrames": 45,
+      "backdrop": "street",
+      "accent": "#ffc857",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 2,
+        "theLastCoin": true
+      }
+    },
+    {
+      "id": "s3-insert-coin",
+      "template": "insert",
+      "title": "Insert Coin",
+      "durationInFrames": 30,
+      "backdrop": "street",
+      "accent": "#ffb347",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 3,
+        "theLastCoin": true
+      }
+    },
+    {
+      "id": "s4-stuck-can",
+      "template": "insert",
+      "title": "Stuck",
+      "durationInFrames": 45,
+      "backdrop": "street",
+      "accent": "#ff9d5c",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 4,
+        "theLastCoin": true
+      }
+    },
+    {
+      "id": "s5-shake-machine",
+      "template": "insert",
+      "title": "Shake",
+      "durationInFrames": 45,
+      "backdrop": "street",
+      "accent": "#ff7a59",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 5,
+        "theLastCoin": true
+      }
+    },
+    {
+      "id": "s6-give-up",
+      "template": "insert",
+      "title": "Give Up",
+      "durationInFrames": 30,
+      "backdrop": "street",
+      "accent": "#61728f",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 6,
+        "theLastCoin": true
+      }
+    },
+    {
+      "id": "s7-can-drops",
+      "template": "insert",
+      "title": "Finally",
+      "durationInFrames": 30,
+      "backdrop": "street",
+      "accent": "#ffd27a",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 7,
+        "theLastCoin": true
+      }
+    },
+    {
+      "id": "s8-storm-drain",
+      "template": "insert",
+      "title": "The Storm Drain",
+      "durationInFrames": 30,
+      "backdrop": "street",
+      "accent": "#8fb3ff",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 8,
+        "theLastCoin": true
+      }
+    }
+  ]
+}

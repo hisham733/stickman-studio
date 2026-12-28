@@ -1,0 +1,20 @@
+{
+  "source_audio": "audio/voice_timeline.wav",
+  "asr_model": "base.en",
+  "lead_seconds": 0.08,
+  "min_cue_frames": 8,
+  "final_cue_end_frame": 1538,
+  "corrections": {
+    "pascals": "pascal's",
+    "axe": "x-shaped",
+    "at": "add"
+  },
+  "drop_tokens": [
+    "left",
+    "shaped"
+  ],
+  "context_correction": "you + built -> you've built",
+  "raw_word_count": 124,
+  "cue_count": 122,
+  "captions_ts": "remotion-entry/src/hydraulic_lift/captions.ts"
+}

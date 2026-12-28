@@ -10,7 +10,9 @@ from typing import Any
 
 from ...utils.files import sha256_file
 from ...utils.subprocess import CommandResult, ProcessRunner
-from ..manifest import ManifestError, fingerprint_file, fingerprint_tree
+from ..capability_cache import CapabilityCache
+from ..manifest import ManifestError, canonical_sha256, fingerprint_file, fingerprint_tree
+from .dependencies import fingerprint_still_dependencies
 from .models import (
     STILLS_SCHEMA_VERSION,
     SUPPORTED_STILL_FORMATS,
@@ -19,6 +21,7 @@ from .models import (
     StillsConfig,
     ToolchainFingerprint,
 )
+from .timeline_safety import analyze_timeline_safety
 
 
 class ToolchainError(RuntimeError):
@@ -181,6 +184,7 @@ def inspect_toolchain(
     *,
     runner: ProcessRunner | None = None,
     node_modules_dir: Path | None = None,
+    project_root: Path | None = None,
 ) -> ToolchainFingerprint:
     """Inspect versions, sources, and browser identity without modifying inputs."""
     active_runner = runner or ProcessRunner(
@@ -265,6 +269,26 @@ def inspect_toolchain(
     if browser.status == "unknown":
         reasons.append(browser.reason or "browser identity is unknown")
 
+    dependencies = fingerprint_still_dependencies(
+        config,
+        project_root=project_root,
+        package_json_sha256=package_json_sha,
+        package_lock_sha256=lock_sha,
+    )
+    if not dependencies.dependency_complete:
+        reasons.extend(
+            f"dependency:{item}" for item in dependencies.missing_dependencies
+        )
+    extra_sources: list[Path] = []
+    for configured in config.external_composition_sources:
+        candidate = Path(configured).expanduser()
+        if not candidate.is_absolute():
+            candidate = entry_root / candidate
+        extra_sources.append(candidate)
+    timeline_safety = analyze_timeline_safety(
+        entry_root, extra_source_paths=tuple(extra_sources)
+    )
+
     cache_eligible = not reasons
     reason_text = "; ".join(reasons) if reasons else None
     return ToolchainFingerprint(
@@ -281,19 +305,108 @@ def inspect_toolchain(
         cache_eligible=cache_eligible,
         cache_disabled_reason=reason_text,
         schema_version=STILLS_SCHEMA_VERSION,
+        dependencies=dependencies,
+        timeline_safety=timeline_safety,
     )
+
+
+def _format_probe_identity(config: StillsConfig, entry_root: Path) -> dict[str, Any] | None:
+    """Return a complete stable build fingerprint for format-probe reuse.
+
+    Any missing/unreadable dependency returns ``None`` so probing proceeds
+    normally and the cache fails closed.
+    """
+    node_modules = entry_root / "node_modules"
+    candidates = [
+        entry_root / "package.json",
+        entry_root / "remotion.config.ts",
+        entry_root / "remotion.config.js",
+        node_modules / "remotion" / "package.json",
+        node_modules / "@remotion" / "cli" / "package.json",
+        node_modules / "@remotion" / "renderer" / "package.json",
+        node_modules / "@remotion" / "renderer" / "dist" / "image-format.js",
+    ]
+    hashes: dict[str, str] = {}
+    for index, candidate in enumerate(candidates):
+        if not candidate.is_file():
+            if candidate.name in {"remotion.config.ts", "remotion.config.js"}:
+                hashes[f"optional_{index}:{candidate.name}"] = "absent"
+                continue
+            return None
+        try:
+            hashes[f"file_{index}:{candidate.name}"] = sha256_file(candidate)
+        except OSError:
+            return None
+    lock_candidates = [entry_root / "package-lock.json", entry_root / "npm-shrinkwrap.json"]
+    try:
+        resolved_modules = node_modules.resolve()
+        lock_candidates.append(resolved_modules.parent / "package-lock.json")
+    except OSError:
+        pass
+    lock_hash = None
+    for candidate in lock_candidates:
+        if candidate.is_file():
+            try:
+                lock_hash = sha256_file(candidate)
+            except OSError:
+                return None
+            break
+    if lock_hash is None:
+        return None
+    try:
+        resolved_script_hash = canonical_sha256({"probe_script": _FORMAT_PROBE_SCRIPT})
+    except Exception:
+        return None
+    return {
+        "schema_version": "1.0",
+        "kind": "stills-image-formats-v2",
+        "probe_script_sha256": resolved_script_hash,
+        "files": hashes,
+        "package_lock_sha256": lock_hash,
+        "node_binary": str(config.node_binary),
+        "platform": platform.system().lower(),
+    }
 
 
 def probe_still_image_formats(
     config: StillsConfig,
     *,
     runner: ProcessRunner | None = None,
+    cache_metrics: dict[str, Any] | None = None,
 ) -> tuple[str, ...]:
     """Ask the installed Remotion renderer which still image formats it accepts."""
     active_runner = runner or ProcessRunner(
         termination_grace_seconds=config.termination_grace_seconds
     )
     entry_root = Path(config.remotion_entry_root).resolve()
+    cache = CapabilityCache(
+        config.capability_cache_dir, enabled=config.use_capability_cache
+    )
+    identity = _format_probe_identity(config, entry_root)
+    metrics: dict[str, Any] = {
+        "cache_hit": False,
+        "reason": "identity_incomplete",
+        "lookup_ms": 0.0,
+        "verification_ms": 0.0,
+        "store_ms": 0.0,
+        "bytes_read": 0,
+        "bytes_written": 0,
+    }
+    if identity is not None:
+        lookup = cache.lookup("stills-image-formats-v2", identity)
+        if lookup.metrics is not None:
+            metrics.update(lookup.metrics)
+        if lookup.hit and lookup.payload is not None:
+            formats = lookup.payload.get("formats")
+            if isinstance(formats, list) and formats and all(
+                isinstance(item, str) and item.strip() for item in formats
+            ):
+                if cache_metrics is not None:
+                    cache_metrics.update(metrics)
+                return tuple(formats)
+            metrics["reason"] = "invalid_payload"
+        elif lookup.reason:
+            metrics["reason"] = lookup.reason
     try:
         result = active_runner.run(
             [
@@ -332,7 +445,19 @@ def probe_still_image_formats(
         raise ToolchainPreflightError(
             "Remotion still-format probe did not return a non-empty string list"
         )
-    return tuple(payload)
+    formats = tuple(payload)
+    if identity is not None:
+        stored = cache.store(
+            "stills-image-formats-v2", identity, {"formats": list(formats)}
+        )
+        if stored.metrics is not None:
+            metrics["store_ms"] = stored.metrics.get("store_ms", 0.0)
+            metrics["bytes_written"] = stored.metrics.get("bytes_written", 0)
+            if stored.stored:
+                metrics["stored"] = True
+    if cache_metrics is not None:
+        cache_metrics.update(metrics)
+    return formats
 
 
 def ensure_image_format_supported(

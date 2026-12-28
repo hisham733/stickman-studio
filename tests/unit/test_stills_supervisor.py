@@ -16,6 +16,7 @@ from stickman_studio.pipeline.stills.models import (
     BatchStillsReport,
     BatchStillsRequest,
     BrowserIdentity,
+    StillDependencyFingerprint,
     StillJob,
     StillsConfig,
     StillSelection,
@@ -34,6 +35,24 @@ ROOT = Path(__file__).resolve().parents[2]
 SMALL = ROOT / "tests" / "fixtures" / "stills" / "small-production.json"
 
 
+def _dependencies() -> StillDependencyFingerprint:
+    return StillDependencyFingerprint(
+        remotion_source_tree_sha256="d" * 64,
+        remotion_config_sha256="e" * 64,
+        public_asset_tree_sha256="f" * 64,
+        public_asset_file_count=0,
+        external_composition_sources_sha256="1" * 64,
+        external_composition_source_count=0,
+        fonts_sha256="2" * 64,
+        font_file_count=0,
+        package_json_sha256="a" * 64,
+        package_lock_sha256="b" * 64,
+        graphics_profile="deterministic",
+        graphics_output_policy="pixel_locked",
+        dependency_complete=True,
+    )
+
+
 def _toolchain(**overrides: object) -> ToolchainFingerprint:
     values: dict[str, object] = {
         "node_version": "v20.19.6",
@@ -48,6 +67,7 @@ def _toolchain(**overrides: object) -> ToolchainFingerprint:
         "machine": "x86_64",
         "cache_eligible": True,
         "cache_disabled_reason": None,
+        "dependencies": _dependencies(),
     }
     values.update(overrides)
     return ToolchainFingerprint(**values)  # type: ignore[arg-type]

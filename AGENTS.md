@@ -1,0 +1,150 @@
+# Stickman Studio — Agent Guide
+
+Short, model-independent entrypoint. Read this, the relevant section of
+`docs/PRODUCTION_QUICKSTART.md`, and one `workflow status` result before opening
+historical reports.
+
+## Purpose and architecture
+
+Stickman Studio is a Python-controlled animation pipeline driving a Remotion
+(`remotion-entry/`) studio renderer plus optional legacy Pillow comedy backend.
+Stage 1–2 define/validate productions; Stage 3 renders selected stills; Stage 4
+builds contact sheets and records explicit visual approvals; Stage 5 validates,
+masters and hands off AAC audio; Stage 6 gates, renders, remuxes, QAs and
+publishes final video; Stage 7 adds caches, thermal protection, concurrency
+controls and workflow tooling. Reuse this architecture — do not build another
+render engine.
+
+## Canonical production workflow
+
+Run from the repo root with `PYTHONPATH=src .venv/bin/python` (or export
+`PYTHONPATH=src`). Status, next, report and dry-run commands are read-only.
+
+1. Author `productions/<id>/production_spec.json`, `studio_production.json`,
+   `shot_manifest.json` (production-local generator script, e.g. `build_spec.py`).
+2. `python -m stickman_studio.pipeline.workflow preflight productions/<id>`.
+3. `... workflow status productions/<id> --json` (derive state; `--write`
+   atomically persists `workflow-status.json`).
+4. Stills: `... workflow stills productions/<id> --frame 60 --execute`.
+5. Contact sheet + human review: `... workflow review productions/<id>
+   --action plan --json` (read-only representative frame/motion plan), then
+   `... workflow review productions/<id> --action sheet --execute`, then
+   explicit approve/reject with `--job-id`. Contact sheets come before motion
+   previews; stills never verify motion.
+6. Targeted corrections: edit only affected sources/shots, rerun stills with
+   `--new-run` and changed selection, rebuild sheet (unchanged pages reuse the
+   page cache), re-approve changed subjects only.
+7. Audio: `... workflow audio productions/<id> --action master --plan <plan>
+   --handoff productions/<id>/audio_master/audio-handoff.json --execute`.
+8. Final production: `... workflow finalize productions/<id> --output
+   productions/<id>/deliverables/<id>.mp4 --execute` (gates, thermal guard,
+   AAC remux, QA, publish).
+9. Resume/inspect: `... workflow resume productions/<id>` (dry-run plan);
+   add `--execute` only to perform the next pending operation. `status`, `next`,
+   `review --action plan` and `report` never render, bundle, launch browsers or
+   generate media. `report` is compact by default; add `--detail` for evidence,
+   or `--write` to write `workflow-report.json`/`.md`.
+
+Expensive commands (`stills`, `review` sheet/decisions, `audio` validate/master/
+remux, `finalize`, `resume --execute`) require explicit `--execute`; dry-run is
+the default. Preserve the standalone stage CLIs (`python -m
+stickman_studio.pipeline.<stills|review|audio|production|cache_maintenance>`).
+
+## Stage responsibilities and evidence
+
+Evidence lives per production, normally under `productions/<id>/work/` and
+`productions/<id>/deliverables/`:
+
+- **Spec (Stage 1–2):** `production_spec.json`, `studio_production.json`,
+  `shot_manifest.json`; canonical hash proves production identity.
+- **Stage 3 stills:** `work/stage3-run/` with `.stickman-stills-run.json`,
+  `request.json`, `plan.json`, `inputs/`, `receipts/`, `state/`, `manifest.json`,
+  `reports/stills-report.json`. Validate marker, manifest, receipts, outputs.
+- **Stage 4 review:** `work/review/` with `.stickman-stills-review.json`,
+  `review-ledger.json`, `review-timing.json`, `reports/*/contact-sheet.json`,
+  sheet/page caches. Ledger approvals are explicit human decisions.
+- **Stage 5 audio:** handoff usually `audio_master/audio-handoff.json`; requires
+  `status=passed`, validated WAV and validated AAC delivery. WAV-only is refused.
+- **Stage 6 production:** `work/stage6-run/` (or `work/stage6-workspace/run/`)
+  marker, `request.json`, `plan.json`, `state/production-state.json`,
+  `reports/production-report.json`, `reports/thermal.json`, `manifest.json`,
+  `media/video-only.mp4`; published MP4 in `deliverables/`.
+- **Derived status:** `productions/<id>/workflow-status.json` (integrity
+  wrapped) is only a derived summary. Never treat it as proof of completion;
+  `workflow status` re-derives from authoritative artifacts every time.
+
+## Resume rules
+
+- Always run `workflow resume <production> --json` first; it validates evidence
+  and reports the exact next command.
+- Fresh process, model switch, OpenCode restart or interruption is safe: status
+  is derived from files, not chat history. Reuse verified completed stages.
+- Never automatically retry a thermal-aborted render; wait for cooldown and
+  explicitly start a new run.
+- If production inputs changed, old runs are stale but preserved. Use `--new-run`
+  so existing incremental caches/final-mux reuse mechanisms apply; do not
+  overwrite immutable runs or approved deliverables.
+- Never bypass missing/corrupt manifests, failed gates, stale approvals or
+  invalid audio. Never approve/reject frames automatically.
+- Tampered `workflow-status.json` fails integrity checks; regenerate with
+  `workflow status <production> --write`.
+
+## Discovery and custom artwork
+
+- Template/registry discovery: `remotion-entry/src/studio/runtime.ts` and
+  `templateRegistry.ts`; built-in templates `establishing`, `dialogue`, `action`,
+  `reaction`, `insert`, `reveal`, `transition`; characters (`hero`, `partner`,
+  `rival`, `worker`, `wanderer`), poses, expressions, motions, props, backdrops.
+  `workflow preflight --json` lists activation status; capability report records
+  discovered ids without dumping source.
+- Custom scenes: prefer registering a production-local studio template/registry
+  extension (see `remotion-entry/src/flexora/register.tsx`) and pass dependency
+  roots with `--external-composition-source` so fingerprints cover them. Keep
+  artistic flexibility — do not force every film into identical templates.
+- Standalone Remotion compositions are an explicit escape hatch when custom art
+  cannot fit studio templates; document the reason and keep compatible validation
+  (manifest/hash QA and `deliverables_manifest.json`/`production.json`).
+
+## Caches, graphics, thermal and delivery
+
+- Caches are content-addressed and ownership-marked: Stage 3 still cache
+  (`stickman-stills-v3`, legacy markers readable), Stage 4 page cache, Stage 5
+  audio cache, Stage 6 bundle/video/final-mux caches, capability cache. Reuse
+  defaults; never delete or edit caches during routine workflow; maintenance
+  cleanup requires explicit `cache_maintenance --apply`.
+- Graphics default is deterministic SwiftShader + `pixel_locked`. Hardware
+  `fast` ANGLE is opt-in draft-only; never use it for pixel-locked masters.
+- Thermal protection defaults on for Stage 6 (75 °C preflight, 90 °C stop, 0.5 s
+  polling, missing CPU sensor fail-closed); keep it enabled. Stage 3 thermal
+  protection is opt-in (`--thermal-protection`) as documented by its CLI.
+- Visual review: contact-sheet-first; plan representative frames first, approve
+  selected frames only via explicit review command with reviewer/note; preserve
+  ledger compatibility and approval identity; never auto-approve. Full-res
+  inspection only where detail is needed. Motion quality requires a real video
+  preview/final render (no partial-range preview CLI is wired).
+- Audio/final delivery: Stage 5 AAC handoff only; Stage 6 gates immutable run,
+  reuses verified video/cache when safe, copy-only AAC remux, final QA, exclusive
+  publish and manifest. Never edit published deliverables after approval.
+
+## Active, opt-in and unverified features
+
+- **Active defaults:** deterministic SwiftShader rendering; thermal protection
+  in Stage 6; incremental still identity/cache v3; review page cache and v2
+  approval ledger; video/final-mux caches when contract dependencies complete;
+  compatible prepared bundle cache; cache maintenance read-only mode.
+- **Opt-in:** `--batch-stills` (real visual equivalence pending); hardware fast
+  graphics for drafts only; `auto` concurrency (falls back to 1 without measured
+  benchmark history — currently unavailable); cache cleanup `--apply`.
+- **Awaiting real validation / not wired:** SVG optimization candidates in
+  `remotion-entry/src/optimization/` (isolated, not in approved compositions);
+  real pixel/page/video-cache equivalence tests; sustained thermal validation.
+  Do not activate these silently.
+
+## Efficient tool and context use
+
+- Read this file + quick-start section + one compact `workflow status --json`.
+- Avoid broad recursive searches, full-source dumps and historical report sweeps;
+  use `workflow next`, `workflow report`, existing capability/report JSON.
+- Keep output short; request `--detail` only when diagnosis requires it.
+- Check `--help` rather than guessing flags; keep production edits minimal.
+- Report real measured results only; never invent token/time savings.

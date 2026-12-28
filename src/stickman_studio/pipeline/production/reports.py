@@ -89,9 +89,82 @@ def render_production_markdown(report: ProductionReport) -> str:
                 f"{report.timing.human_review_seconds}**"
             ),
             f"- Total production: **{report.timing.total_production_seconds}**",
-            "- Video render measured: **false** (never invoked/measured by Stage 6 for reuse)",
+            f"- Video render measured: **"
+            f"{str(report.timing.to_dict()['video_render_measured']).lower()}**",
         ]
     )
+    if report.thermal:
+        thermal = report.thermal
+        abort_payload = thermal.get("abort")
+        abort: dict[str, Any] = abort_payload if isinstance(abort_payload, dict) else {}
+        lines.extend(
+            [
+                "",
+                "## Thermal Protection",
+                "",
+                f"- Status: **{thermal.get('status')}**",
+                f"- Start / max / end: **{thermal.get('start_temp_c')} / "
+                f"{thermal.get('max_temp_c')} / {thermal.get('end_temp_c')}** C",
+                f"- Abort reason: `{thermal.get('abort_reason') or '-'}`",
+                f"- Monitoring overhead: **{thermal.get('monitoring_overhead_ms')} ms**",
+                f"- Report: `{report.workspace_dir}/reports/thermal.json`",
+            ]
+        )
+        if abort.get("message"):
+            lines.append(f"- Abort detail: {abort['message']}")
+    if report.video_cache:
+        vc = report.video_cache
+        lines.extend(
+            [
+                "",
+                "## Video Cache",
+                "",
+                f"- Cache hit: **{vc.get('cache_hit')}**",
+                f"- Video reuse source: `{vc.get('video_reuse_source')}`",
+                f"- Reason: `{vc.get('reason')}`",
+                f"- Key: `{vc.get('key') or '-'}`",
+                f"- Schema version: `{vc.get('schema_version')}`",
+                f"- Invalidations: `{', '.join(vc.get('invalidation_reasons') or []) or '-'}`",
+                f"- Video render skipped / executed: "
+                f"**{vc.get('render_skipped')} / {vc.get('render_executed')}**",
+                f"- Lookup / verification ms: **{vc.get('lookup_ms')} / "
+                f"{vc.get('verification_ms')}**",
+                f"- Bytes reused / stored: **{vc.get('bytes_reused')} / "
+                f"{vc.get('bytes_stored')}**",
+            ]
+        )
+    if report.remux_cache:
+        rc = report.remux_cache
+        lines.extend(
+            [
+                "",
+                "## Remux Cache",
+                "",
+                f"- Cache hit: **{rc.get('cache_hit')}**",
+                f"- Reason: `{rc.get('reason')}`",
+                f"- Key: `{rc.get('key') or '-'}`",
+                f"- Remux reused / executed: **{rc.get('remux_reused')} / "
+                f"{rc.get('remux_executed')}**",
+                f"- Lookup / verification ms: **{rc.get('lookup_ms')} / "
+                f"{rc.get('verification_ms')}**",
+                f"- Bytes reused / stored: **{rc.get('bytes_reused')} / "
+                f"{rc.get('bytes_stored')}**",
+            ]
+        )
+    if report.verification:
+        ver = report.verification
+        lines.extend(
+            [
+                "",
+                "## Verification Operations",
+                "",
+                f"- Decoded fingerprint executions: "
+                f"**{ver.get('decoded_fingerprint_executed')}**",
+                f"- Decoded fingerprint reuses: "
+                f"**{ver.get('decoded_fingerprint_reused')}**",
+                f"- Decode ms / hash ms: **{ver.get('decode_ms')} / {ver.get('hash_ms')}**",
+            ]
+        )
     if report.issues:
         lines.extend(["", "## Issues", ""])
         for issue in report.issues:
@@ -120,6 +193,7 @@ def write_production_report(report: ProductionReport, report_dir: Path) -> Produ
         f"- Automated measured total: {updated.timing.automated_processing_seconds}\n"
         f"- Human measured: {updated.timing.human_measured}\n"
         f"- Total production: {updated.timing.total_production_seconds}\n"
-        f"- video_render_measured: false\n",
+        f"- video_render_measured: "
+        f"{str(updated.timing.to_dict()['video_render_measured']).lower()}\n",
     )
     return updated

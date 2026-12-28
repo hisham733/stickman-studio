@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "node_version": "v20.19.6",
+  "remotion_version": "4.0.534",
+  "remotion_cli_version": "4.0.534",
+  "package_json_sha256": "dac39cfc09ede1ef50fe4cafbb0d0e8c7db20cca02ff140c4ed362a0fc125913",
+  "package_lock_path": "/home/hisham/Desktop/new_div/ai_project/animation/remotion-ai-video/package-lock.json",
+  "package_lock_sha256": "3e796ed6642ebd15ecefdbc8fb15c3a732dc92e77530a8c5109112e3f8322fbf",
+  "renderer_source_tree_sha256": "d009ec099f18cb752e3956d41da49eca528b8f42bd4d0f232dc0b61f932ee083",
+  "browser": {
+    "status": "version",
+    "version": "157.0.8080.0-remotion-v3",
+    "source": "/home/hisham/Desktop/new_div/stickman-studio/.remotion/chrome-headless-shell/VERSION",
+    "binary_sha256": null,
+    "reason": null
+  },
+  "platform_name": "linux",
+  "machine": "x86_64",
+  "dependencies": {
+    "schema_version": "3.0",
+    "remotion_source_tree_sha256": "9b138ca30467edb901cf646cb21bc39b3475e102682ac0458dcee6ef976fe0f5",
+    "remotion_config_sha256": "7bd0dea373c862a8ba5df569f28bd550825b345ac545c14b522cc6ba8570781a",
+    "public_asset_tree_sha256": "b8d234670c01d2d1ed5f85dc8cb9bd79756ff7a02412c35f962d00731f39b947",
+    "public_asset_file_count": 201,
+    "external_composition_sources_sha256": "e2cc060e01d8c797fd7a80efdfd74f979b821d7e147bf338286e904bbddeeacc",
+    "external_composition_source_count": 6,
+    "fonts_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "font_file_count": 0,
+    "package_json_sha256": "dac39cfc09ede1ef50fe4cafbb0d0e8c7db20cca02ff140c4ed362a0fc125913",
+    "package_lock_sha256": "3e796ed6642ebd15ecefdbc8fb15c3a732dc92e77530a8c5109112e3f8322fbf",
+    "graphics_profile": "deterministic",
+    "graphics_output_policy": "pixel_locked",
+    "dependency_complete": true,
+    "missing_dependencies": [],
+    "system_fonts_sha256": "91405c6e73a3def602f759b6aefc139ef8258cd34c8ba0e81de56567a1896961",
+    "system_font_file_count": 2617,
+    "system_font_roots": [
+      {
+        "label": "system_fonts_0",
+        "kind": "directory",
+        "sha256": "b67fd7634beffa3dbbede1e33d3909b30ee460ef7ac8a11ec07b0898a137b3f7",
+        "file_count": 2617,
+        "size_bytes": 581691561
+      },
+      {
+        "label": "system_fonts_1",
+        "kind": "directory",
+        "sha256": "94e39911b3dd6aa5e5ce1cd94156f5f2423df3fe583c081a672e630d5e6a6a91",
+        "file_count": 0,
+        "size_bytes": 0
+      },
+      {
+        "label": "system_fonts_2",
+        "kind": "absent",
+        "sha256": null,
+        "file_count": 0,
+        "size_bytes": 0
+      },
+      {
+        "label": "system_fonts_3",
+        "kind": "absent",
+        "sha256": null,
+        "file_count": 0,
+        "size_bytes": 0
+      }
+    ]
+  },
+  "timeline_safety": {
+    "schema_version": "1.0",
+    "profile_version": "studio-local-frame-v1",
+    "safe": false,
+    "reasons": [
+      "shot_index_or_count_dependency"
+    ],
+    "checked_file_count": 29
+  }
+}

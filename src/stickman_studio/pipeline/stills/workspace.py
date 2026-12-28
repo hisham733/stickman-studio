@@ -627,7 +627,7 @@ def write_owned_cache_marker(cache_dir: Path) -> None:
         {
             "schema_version": STILLS_SCHEMA_VERSION,
             "owner": CACHE_MARKER_OWNER,
-            "namespace": "stickman-stills-v1",
+            "namespace": "stickman-stills-v3",
         },
     )
 
