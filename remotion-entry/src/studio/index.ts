@@ -1,3 +1,5 @@
+import "../educational/register";
+
 export {
   StudioFilm,
   StudioPreview,

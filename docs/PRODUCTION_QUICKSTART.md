@@ -9,6 +9,30 @@ launch a browser or generate media. Expensive operations require `--execute`.
 
 ## 1. Start a new production
 
+### Educational productions (Stages 8.1 and 8.2)
+
+For new educational work, start with [AGENTS.md](../AGENTS.md), the
+[shared prompt](../prompts/OPENCODE_STYLE_PROMPT.txt) and the
+[master style guide](MASTER_STYLE_GUIDE.md). The guide owns the visual defaults;
+the explicit brief wins. For GPT, Claude or DeepSeek clients without automatic
+repository instructions, provide those files as project context. Verify the
+resulting plan in each client. Existing films and other genres keep their own direction.
+
+1. Complete the [shot list](../templates/educational/shot-list.md).
+2. Use a production-local `build_spec.py` calling the [educational builder](../templates/educational/build_spec.py).
+   See [window_gauge_svg](../productions/window_gauge_svg/build_spec.py) for the
+   six-second exception. Run `PYTHONPATH=. .venv/bin/python productions/<id>/build_spec.py`
+   from the repository root. It writes only the three JSON inputs below.
+3. `educational-tabletop` currently implements the `window-gauge` subject. For a
+   different subject, supply its own registered component and operation mapping,
+   or pass its own Studio template ID. Keep parameter values scalar. Derive each
+   pose from the shot's operation, local frame and duration. Carry completed
+   changes forward even when seeking directly into a later shot.
+4. Run preflight, status and the read-only review plan. When authorized, include
+   `--thermal-protection` for Stage 3 and follow §§4–5 before any motion review.
+
+### Production files
+
 Create `productions/<folder>/` with:
 
 - `production_spec.json` — ProductionSpec (`schema_version: "1.0"`; see

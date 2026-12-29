@@ -10,6 +10,7 @@ from stickman_studio.pipeline.audio.models import (
     AUDIO_SCHEMA_VERSION,
     AudioHandoff,
     AudioProfile,
+    AudioSilenceWindow,
 )
 from stickman_studio.utils.files import sha256_file
 
@@ -78,6 +79,24 @@ def test_handoff_roundtrip_and_validation(tmp_path: Path) -> None:
     assert loaded.to_dict() == handoff.to_dict()
     result = validate_handoff(loaded)
     assert result.status == "passed", result.issues
+
+
+def test_handoff_roundtrip_preserves_allowed_silence_windows(tmp_path: Path) -> None:
+    base = _handoff(tmp_path).to_dict()
+    base["allowed_silence_windows"] = [
+        {"start_seconds": 1.0, "end_seconds": 1.75, "reason": "Planned pause"}
+    ]
+    handoff = AudioHandoff.from_dict(base)
+    assert handoff.allowed_silence_windows == (
+        AudioSilenceWindow(start_seconds=1.0, end_seconds=1.75, reason="Planned pause"),
+    )
+    path = write_handoff(tmp_path / "handoff-windows.json", handoff)
+    loaded = load_handoff(path)
+    assert loaded.allowed_silence_windows == handoff.allowed_silence_windows
+
+    legacy = dict(base)
+    legacy.pop("allowed_silence_windows")
+    assert AudioHandoff.from_dict(legacy).allowed_silence_windows == ()
 
 
 def test_handoff_detects_changed_files_and_missing_aac(tmp_path: Path) -> None:

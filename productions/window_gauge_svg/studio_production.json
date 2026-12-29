@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "title": "A cardboard water-level gauge",
+  "fps": 30,
+  "id": "window_gauge_svg",
+  "width": 1080,
+  "height": 1920,
+  "backgroundColor": "#AFD2DF",
+  "characters": {
+    "guide": {
+      "libraryId": "hero",
+      "name": "Guide",
+      "headShape": "round",
+      "scale": 1,
+      "defaultPose": "stand",
+      "defaultExpression": "curious",
+      "defaultMotion": "idle"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01-cut",
+      "template": "educational-tabletop",
+      "title": "Cut a rounded slot",
+      "durationInFrames": 45,
+      "caption": "Cut a slot",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Cut a rounded slot",
+      "cameraMove": "",
+      "timingSensitive": true,
+      "params": {
+        "subject": "window-gauge",
+        "phase": "cut",
+        "view": "front",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s02-insert",
+      "template": "educational-tabletop",
+      "title": "Drop plug and seat card",
+      "durationInFrames": 30,
+      "caption": "Slide it in",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Drop plug and seat card",
+      "cameraMove": "Track card to stop",
+      "timingSensitive": true,
+      "params": {
+        "subject": "window-gauge",
+        "phase": "insert",
+        "view": "front",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s03-turn",
+      "template": "educational-tabletop",
+      "title": "Reveal the reservoir",
+      "durationInFrames": 30,
+      "caption": "Look inside",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "",
+      "cameraMove": "Turn to reveal depth",
+      "timingSensitive": true,
+      "params": {
+        "subject": "window-gauge",
+        "phase": "turn",
+        "view": "front-to-three-quarter",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s04-fill",
+      "template": "educational-tabletop",
+      "title": "Add water",
+      "durationInFrames": 75,
+      "caption": "Water rises",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Add water",
+      "cameraMove": "",
+      "timingSensitive": true,
+      "params": {
+        "subject": "window-gauge",
+        "phase": "fill",
+        "view": "three-quarter",
+        "language": "en"
+      }
+    }
+  ],
+  "reviewPolicy": {
+    "frames": [
+      0,
+      22,
+      43,
+      44,
+      45,
+      46,
+      52,
+      60,
+      74,
+      75,
+      90,
+      104,
+      105,
+      106,
+      140,
+      168,
+      179
+    ],
+    "include_first_final": true
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "schema_version": "1.0",
+  "id": "cardboard_camera",
+  "title": "How Can a Tiny Hole Create an Image?",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "backgroundColor": "#12243b",
+  "characters": {
+    "kit": {
+      "libraryId": "hero",
+      "name": "Kit",
+      "headShape": "round",
+      "scale": 1,
+      "defaultPose": "stand",
+      "defaultExpression": "happy",
+      "defaultMotion": "idle"
+    }
+  },
+  "shots": [
+    {
+      "id": "camera-01",
+      "title": "Into the hood",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 1,
+        "start": 0
+      },
+      "durationInFrames": 39
+    },
+    {
+      "id": "camera-02",
+      "title": "A world reversed",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 1,
+        "start": 39
+      },
+      "durationInFrames": 45
+    },
+    {
+      "id": "camera-03",
+      "title": "Double take",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 1,
+        "start": 84
+      },
+      "durationInFrames": 66
+    },
+    {
+      "id": "camera-04",
+      "title": "At the bench",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 2,
+        "start": 150
+      },
+      "durationInFrames": 48
+    },
+    {
+      "id": "camera-05",
+      "title": "Foil paper tape",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 2,
+        "start": 198
+      },
+      "durationInFrames": 56
+    },
+    {
+      "id": "camera-06",
+      "title": "Pin and shears",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 2,
+        "start": 254
+      },
+      "durationInFrames": 46
+    },
+    {
+      "id": "camera-07",
+      "title": "Square the box",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 3,
+        "start": 300
+      },
+      "durationInFrames": 45
+    },
+    {
+      "id": "camera-08",
+      "title": "Cut a small window",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 3,
+        "start": 345
+      },
+      "durationInFrames": 63
+    },
+    {
+      "id": "camera-09",
+      "title": "Lay foil",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 3,
+        "start": 408
+      },
+      "durationInFrames": 53
+    },
+    {
+      "id": "camera-10",
+      "title": "Pierce once",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 3,
+        "start": 461
+      },
+      "durationInFrames": 49
+    },
+    {
+      "id": "camera-11",
+      "title": "Cut the back",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 3,
+        "start": 510
+      },
+      "durationInFrames": 72
+    },
+    {
+      "id": "camera-12",
+      "title": "Stretch tracing paper",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 3,
+        "start": 582
+      },
+      "durationInFrames": 56
+    },
+    {
+      "id": "camera-13",
+      "title": "Seal seams",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 3,
+        "start": 638
+      },
+      "durationInFrames": 55
+    },
+    {
+      "id": "camera-14",
+      "title": "Fit the hood",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 3,
+        "start": 693
+      },
+      "durationInFrames": 57
+    },
+    {
+      "id": "camera-15",
+      "title": "Garden steps",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 4,
+        "start": 750
+      },
+      "durationInFrames": 60
+    },
+    {
+      "id": "camera-16",
+      "title": "Shade and aim",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 4,
+        "start": 810
+      },
+      "durationInFrames": 58
+    },
+    {
+      "id": "camera-17",
+      "title": "Developing view",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 4,
+        "start": 868
+      },
+      "durationInFrames": 59
+    },
+    {
+      "id": "camera-18",
+      "title": "Follow the wings",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 4,
+        "start": 927
+      },
+      "durationInFrames": 63
+    },
+    {
+      "id": "camera-19",
+      "title": "Open the side",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 5,
+        "start": 990
+      },
+      "durationInFrames": 60
+    },
+    {
+      "id": "camera-20",
+      "title": "Crown to bottom",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 5,
+        "start": 1050
+      },
+      "durationInFrames": 90
+    },
+    {
+      "id": "camera-21",
+      "title": "Roots to top",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 5,
+        "start": 1140
+      },
+      "durationInFrames": 90
+    },
+    {
+      "id": "camera-22",
+      "title": "Every point",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 5,
+        "start": 1230
+      },
+      "durationInFrames": 105
+    },
+    {
+      "id": "camera-23",
+      "title": "The whole image",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 5,
+        "start": 1335
+      },
+      "durationInFrames": 105
+    },
+    {
+      "id": "camera-24",
+      "title": "What changes",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 6,
+        "start": 1440
+      },
+      "durationInFrames": 54
+    },
+    {
+      "id": "camera-25",
+      "title": "Bundles overlap",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 6,
+        "start": 1494
+      },
+      "durationInFrames": 84
+    },
+    {
+      "id": "camera-26",
+      "title": "Brightness and detail",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 6,
+        "start": 1578
+      },
+      "durationInFrames": 72
+    },
+    {
+      "id": "camera-27",
+      "title": "A visitor",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 7,
+        "start": 1650
+      },
+      "durationInFrames": 66
+    },
+    {
+      "id": "camera-28",
+      "title": "A camera without a lens",
+      "template": "insert",
+      "backdrop": "street",
+      "accent": "#ffad37",
+      "characters": [],
+      "props": [],
+      "params": {
+        "scene": 7,
+        "start": 1716
+      },
+      "durationInFrames": 84
+    }
+  ]
+}

@@ -482,6 +482,7 @@ class StatusBuilder:
         report, report_error = (
             read_json_object(report_path) if report_path.is_file() else (None, "missing")
         )
+        report_status = _text(report.get("status")) if report is not None else None
         thermal_file, _ = read_json_object(thermal_path) if thermal_path.is_file() else (None, None)
         thermal_reason = _thermal_abort_reason(report, state, thermal_file)
         if thermal_reason is not None:

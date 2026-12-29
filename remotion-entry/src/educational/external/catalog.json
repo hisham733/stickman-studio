@@ -1,0 +1,4161 @@
+{
+  "schema_version": 1,
+  "description": "Stickman Studio external educational assets and animation components. Search before creating new artwork or animation components; reuse only when suitable and without sacrificing visual quality.",
+  "sources": {
+    "svgcollection": {
+      "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+      "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+      "license": "CC-BY-4.0",
+      "license_file": "LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
+    },
+    "bioicons-cc0": {
+      "repository": "https://github.com/duerrsimon/bioicons",
+      "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+      "license": "CC0-1.0",
+      "license_file": "LICENSES/Bioicons-CC0-1.0.txt",
+      "attribution": "No attribution required (CC0 1.0). Courtesy credit: Bioicons (Simon Duerr) and the listed icon author."
+    },
+    "bioicons-mit": {
+      "repository": "https://github.com/duerrsimon/bioicons",
+      "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+      "license": "MIT",
+      "license_file": "LICENSES/Bioicons-MIT.txt",
+      "attribution": "Include the Bioicons MIT notice (LICENSES/Bioicons-MIT.txt); copyright holder is the icon folder author (dbs-sticky, Kathryn_Kananen, Michael-Swift or OpenMM)."
+    },
+    "opus": {
+      "repository": "https://github.com/GovinduSasanka/opus-motion-library",
+      "commit": "7bde15aa904671fb0a1a06c2d88e7012dbab2069",
+      "license": "MIT",
+      "license_file": "LICENSES/opus-motion-library-MIT.txt",
+      "attribution": "Include the Opus Motion Library MIT notice (LICENSES/opus-motion-library-MIT.txt); © 2026 Govindu Sasanka."
+    },
+    "free-remotion": {
+      "repository": "https://github.com/RenderComp/free-remotion-templates",
+      "commit": "f648980e528defb7594e24c6447055f0540f340b",
+      "license": "MIT",
+      "license_file": "LICENSES/free-remotion-templates-MIT.txt",
+      "attribution": "Include the free-remotion-templates MIT notice (LICENSES/free-remotion-templates-MIT.txt); © 2026 Trimora Inc."
+    }
+  },
+  "counts": {
+    "assets": 139,
+    "components": 5,
+    "total": 144
+  },
+  "assets": [
+    {
+      "id": "bioicons-cc0:beaker-water",
+      "name": "Beaker Water",
+      "category": "lab-apparatus-icon",
+      "keywords": [
+        "apparatus",
+        "beaker",
+        "beaker_water",
+        "bioicons",
+        "biology",
+        "chemistry",
+        "icon",
+        "lab apparatus icon",
+        "laboratory",
+        "water"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-cc0/Beaker_water.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/cc-0/Chemistry/nUll/Beaker_water.svg"
+      },
+      "license": "CC0-1.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-CC0-1.0.txt",
+      "attribution": "CC0 1.0 (no attribution required); courtesy credit: nUll via Bioicons (Simon Duerr).",
+      "sanitized": true,
+      "author": "nUll"
+    },
+    {
+      "id": "bioicons-cc0:erlenmeyer-filled",
+      "name": "Erlenmeyer Filled",
+      "category": "lab-apparatus-icon",
+      "keywords": [
+        "apparatus",
+        "bioicons",
+        "biology",
+        "chemistry",
+        "erlenmeyer",
+        "erlenmeyer_filled",
+        "filled",
+        "icon",
+        "lab apparatus icon",
+        "laboratory"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-cc0/erlenmeyer_filled.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/cc-0/Lab_apparatus/KeHan/erlenmeyer_filled.svg"
+      },
+      "license": "CC0-1.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-CC0-1.0.txt",
+      "attribution": "CC0 1.0 (no attribution required); courtesy credit: KeHan via Bioicons (Simon Duerr).",
+      "sanitized": true,
+      "author": "KeHan"
+    },
+    {
+      "id": "bioicons-cc0:flow-cytometer-cell-sorter",
+      "name": "Flow Cytometer Cell Sorter",
+      "category": "lab-apparatus-icon",
+      "keywords": [
+        "apparatus",
+        "bioicons",
+        "biology",
+        "cell",
+        "chemistry",
+        "cytometer",
+        "flow",
+        "flow-cytometer-cell-sorter",
+        "icon",
+        "lab apparatus icon",
+        "laboratory",
+        "sorter"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-cc0/flow-cytometer-cell-sorter.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/cc-0/Lab_apparatus/Derek-Croote/flow-cytometer-cell-sorter.svg"
+      },
+      "license": "CC0-1.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-CC0-1.0.txt",
+      "attribution": "CC0 1.0 (no attribution required); courtesy credit: Derek Croote via Bioicons (Simon Duerr).",
+      "sanitized": true,
+      "author": "Derek Croote"
+    },
+    {
+      "id": "bioicons-cc0:inverted-microscope",
+      "name": "Inverted Microscope",
+      "category": "lab-apparatus-icon",
+      "keywords": [
+        "apparatus",
+        "bioicons",
+        "biology",
+        "chemistry",
+        "icon",
+        "inverted",
+        "inverted_microscope",
+        "lab apparatus icon",
+        "laboratory",
+        "microscope"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-cc0/inverted_microscope.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/cc-0/Microbiology/Divakar-Badal/inverted_microscope.svg"
+      },
+      "license": "CC0-1.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-CC0-1.0.txt",
+      "attribution": "CC0 1.0 (no attribution required); courtesy credit: Divakar Badal via Bioicons (Simon Duerr).",
+      "sanitized": true,
+      "author": "Divakar Badal"
+    },
+    {
+      "id": "bioicons-cc0:microscope-cartoon",
+      "name": "Microscope Cartoon",
+      "category": "lab-apparatus-icon",
+      "keywords": [
+        "apparatus",
+        "bioicons",
+        "biology",
+        "cartoon",
+        "chemistry",
+        "icon",
+        "lab apparatus icon",
+        "laboratory",
+        "microscope",
+        "microscope-cartoon"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-cc0/microscope-cartoon.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/cc-0/Lab_apparatus/Derek-Croote/microscope-cartoon.svg"
+      },
+      "license": "CC0-1.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-CC0-1.0.txt",
+      "attribution": "CC0 1.0 (no attribution required); courtesy credit: Derek Croote via Bioicons (Simon Duerr).",
+      "sanitized": true,
+      "author": "Derek Croote"
+    },
+    {
+      "id": "bioicons-cc0:particles-solution-gasbubbles",
+      "name": "Particles Solution Gasbubbles",
+      "category": "lab-apparatus-icon",
+      "keywords": [
+        "apparatus",
+        "bioicons",
+        "biology",
+        "chemistry",
+        "gasbubbles",
+        "icon",
+        "lab apparatus icon",
+        "laboratory",
+        "particles",
+        "particles-solution-gasbubbles",
+        "solution"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-cc0/particles-solution-gasbubbles.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/cc-0/Chemistry/OpenClipart/particles-solution-gasbubbles.svg"
+      },
+      "license": "CC0-1.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-CC0-1.0.txt",
+      "attribution": "CC0 1.0 (no attribution required); courtesy credit: OpenClipart via Bioicons (Simon Duerr).",
+      "sanitized": true,
+      "author": "OpenClipart"
+    },
+    {
+      "id": "bioicons-cc0:round-bottomed-flask-cartoon",
+      "name": "Round Bottomed Flask Cartoon",
+      "category": "lab-apparatus-icon",
+      "keywords": [
+        "apparatus",
+        "bioicons",
+        "biology",
+        "bottomed",
+        "cartoon",
+        "chemistry",
+        "flask",
+        "icon",
+        "lab apparatus icon",
+        "laboratory",
+        "round",
+        "round-bottomed-flask-cartoon"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-cc0/round-bottomed-flask-cartoon.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/cc-0/Lab_apparatus/Derek-Croote/round-bottomed-flask-cartoon.svg"
+      },
+      "license": "CC0-1.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-CC0-1.0.txt",
+      "attribution": "CC0 1.0 (no attribution required); courtesy credit: Derek Croote via Bioicons (Simon Duerr).",
+      "sanitized": true,
+      "author": "Derek Croote"
+    },
+    {
+      "id": "bioicons-cc0:simple-syringe-cartoon",
+      "name": "Simple Syringe Cartoon",
+      "category": "lab-apparatus-icon",
+      "keywords": [
+        "apparatus",
+        "bioicons",
+        "biology",
+        "cartoon",
+        "chemistry",
+        "icon",
+        "lab apparatus icon",
+        "laboratory",
+        "simple",
+        "simple-syringe-cartoon",
+        "syringe"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-cc0/simple-syringe-cartoon.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/cc-0/Lab_apparatus/Derek-Croote/simple-syringe-cartoon.svg"
+      },
+      "license": "CC0-1.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-CC0-1.0.txt",
+      "attribution": "CC0 1.0 (no attribution required); courtesy credit: Derek Croote via Bioicons (Simon Duerr).",
+      "sanitized": true,
+      "author": "Derek Croote"
+    },
+    {
+      "id": "bioicons-cc0:u-tube",
+      "name": "U Tube",
+      "category": "lab-apparatus-icon",
+      "keywords": [
+        "apparatus",
+        "bioicons",
+        "biology",
+        "chemistry",
+        "icon",
+        "lab apparatus icon",
+        "laboratory",
+        "tube",
+        "u",
+        "u-tube"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-cc0/u-tube.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/cc-0/Chemistry/OpenClipart/u-tube.svg"
+      },
+      "license": "CC0-1.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-CC0-1.0.txt",
+      "attribution": "CC0 1.0 (no attribution required); courtesy credit: OpenClipart via Bioicons (Simon Duerr).",
+      "sanitized": true,
+      "author": "OpenClipart"
+    },
+    {
+      "id": "bioicons-mit:amplicons",
+      "name": "Amplicons",
+      "category": "molecular-biology-icon",
+      "keywords": [
+        "amplicons",
+        "bioicons",
+        "biology",
+        "dna",
+        "icon",
+        "molecular",
+        "molecular biology icon",
+        "science"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/amplicons.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Molecular_Biology/Michael-Swift/amplicons.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: Michael-Swift; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "Michael-Swift"
+    },
+    {
+      "id": "bioicons-mit:aortic-dissection",
+      "name": "Aortic Dissection",
+      "category": "human-physiology-icon",
+      "keywords": [
+        "anatomy",
+        "aortic",
+        "aortic_dissection",
+        "bioicons",
+        "dissection",
+        "human",
+        "human physiology icon",
+        "icon",
+        "medical",
+        "physiology",
+        "science"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/aortic_dissection.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Human_physiology/Kathryn_Kananen/aortic_dissection.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: Kathryn_Kananen; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "Kathryn_Kananen"
+    },
+    {
+      "id": "bioicons-mit:aortic-intramural-hematoma",
+      "name": "Aortic Intramural Hematoma",
+      "category": "human-physiology-icon",
+      "keywords": [
+        "anatomy",
+        "aortic",
+        "aortic_intramural_hematoma",
+        "bioicons",
+        "hematoma",
+        "human",
+        "human physiology icon",
+        "icon",
+        "intramural",
+        "medical",
+        "physiology",
+        "science"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/aortic_intramural_hematoma.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Human_physiology/Kathryn_Kananen/aortic_intramural_hematoma.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: Kathryn_Kananen; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "Kathryn_Kananen"
+    },
+    {
+      "id": "bioicons-mit:area",
+      "name": "Area",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "area",
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/area.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/area.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:bar",
+      "name": "Bar",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bar",
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/bar.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/bar.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:bar-grouped",
+      "name": "Bar Grouped",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bar",
+        "bar-grouped",
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "grouped",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/bar-grouped.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/bar-grouped.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:box-whisker",
+      "name": "Box Whisker",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "box",
+        "box-whisker",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg",
+        "whisker"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/box-whisker.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/box-whisker.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:bubble",
+      "name": "Bubble",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "bubble",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/bubble.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/bubble.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:calendar-heatmap",
+      "name": "Calendar Heatmap",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "calendar",
+        "calendar-heatmap",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "heatmap",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/calendar-heatmap.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/calendar-heatmap.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:column",
+      "name": "Column",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "column",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/column.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/column.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:column-grouped",
+      "name": "Column Grouped",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "column",
+        "column-grouped",
+        "data",
+        "diagram",
+        "graph",
+        "grouped",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/column-grouped.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/column-grouped.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:column-stacked",
+      "name": "Column Stacked",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "column",
+        "column-stacked",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "stacked",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/column-stacked.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/column-stacked.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:column-stacked-100",
+      "name": "Column Stacked 100",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "100",
+        "bioicons",
+        "chart",
+        "column",
+        "column-stacked-100",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "stacked",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/column-stacked-100.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/column-stacked-100.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:coxcomb",
+      "name": "Coxcomb",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "coxcomb",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/coxcomb.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/coxcomb.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:density-plot",
+      "name": "Density Plot",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "density",
+        "density-plot",
+        "diagram",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/density-plot.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/density-plot.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:donut",
+      "name": "Donut",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "donut",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/donut.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/donut.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:dot-multi-strip",
+      "name": "Dot Multi Strip",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "dot",
+        "dot-multi-strip",
+        "graph",
+        "multi",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "strip",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/dot-multi-strip.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/dot-multi-strip.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:dot-multi-strip-jitter",
+      "name": "Dot Multi Strip Jitter",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "dot",
+        "dot-multi-strip-jitter",
+        "graph",
+        "jitter",
+        "multi",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "strip",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/dot-multi-strip-jitter.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/dot-multi-strip-jitter.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:dot-strip",
+      "name": "Dot Strip",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "dot",
+        "dot-strip",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "strip",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/dot-strip.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/dot-strip.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:heatmap",
+      "name": "Heatmap",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "heatmap",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/heatmap.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/heatmap.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:histogram",
+      "name": "Histogram",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "histogram",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/histogram.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/histogram.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:line",
+      "name": "Line",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "line",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/line.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/line.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:line-dot",
+      "name": "Line Dot",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "dot",
+        "graph",
+        "line",
+        "line-dot",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/line-dot.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/line-dot.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:openmm",
+      "name": "Openmm",
+      "category": "molecular-modelling-icon",
+      "keywords": [
+        "bioicons",
+        "icon",
+        "modelling",
+        "molecular",
+        "molecular modelling icon",
+        "openmm",
+        "protein",
+        "science"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/openmm.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Molecular_modelling/OpenMM/openmm.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: OpenMM; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "OpenMM"
+    },
+    {
+      "id": "bioicons-mit:penetrating-atherosclerotic-ulcer",
+      "name": "Penetrating Atherosclerotic Ulcer",
+      "category": "human-physiology-icon",
+      "keywords": [
+        "anatomy",
+        "atherosclerotic",
+        "bioicons",
+        "human",
+        "human physiology icon",
+        "icon",
+        "medical",
+        "penetrating",
+        "penetrating_atherosclerotic_ulcer",
+        "physiology",
+        "science",
+        "ulcer"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/penetrating_atherosclerotic_ulcer.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Human_physiology/Kathryn_Kananen/penetrating_atherosclerotic_ulcer.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: Kathryn_Kananen; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "Kathryn_Kananen"
+    },
+    {
+      "id": "bioicons-mit:pie",
+      "name": "Pie",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "pie",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/pie.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/pie.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:population-pyramid",
+      "name": "Population Pyramid",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "population",
+        "population-pyramid",
+        "pyramid",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/population-pyramid.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/population-pyramid.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:radar",
+      "name": "Radar",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "radar",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/radar.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/radar.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:scatter",
+      "name": "Scatter",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "scatter",
+        "scientific",
+        "scientific graph icon",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/scatter.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/scatter.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:stackedbar",
+      "name": "Stackedbar",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "stackedbar",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/stackedbar.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/stackedbar.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:stackedbar-100",
+      "name": "Stackedbar 100",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "100",
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "stackedbar",
+        "stackedbar-100",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/stackedbar-100.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/stackedbar-100.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:stanford-a-debakey-i",
+      "name": "Stanford A Debakey I",
+      "category": "human-physiology-icon",
+      "keywords": [
+        "a",
+        "anatomy",
+        "bioicons",
+        "debakey",
+        "human",
+        "human physiology icon",
+        "i",
+        "icon",
+        "medical",
+        "physiology",
+        "science",
+        "stanford",
+        "stanford_a_debakey_i"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/stanford_a_debakey_I.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Human_physiology/Kathryn_Kananen/stanford_a_debakey_I.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: Kathryn_Kananen; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "Kathryn_Kananen"
+    },
+    {
+      "id": "bioicons-mit:stanford-a-debakey-ii",
+      "name": "Stanford A Debakey II",
+      "category": "human-physiology-icon",
+      "keywords": [
+        "a",
+        "anatomy",
+        "bioicons",
+        "debakey",
+        "human",
+        "human physiology icon",
+        "icon",
+        "ii",
+        "medical",
+        "physiology",
+        "science",
+        "stanford",
+        "stanford_a_debakey_ii"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/stanford_a_debakey_II.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Human_physiology/Kathryn_Kananen/stanford_a_debakey_II.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: Kathryn_Kananen; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "Kathryn_Kananen"
+    },
+    {
+      "id": "bioicons-mit:stanford-b-debakey-iiia",
+      "name": "Stanford B Debakey IIIa",
+      "category": "human-physiology-icon",
+      "keywords": [
+        "anatomy",
+        "b",
+        "bioicons",
+        "debakey",
+        "human",
+        "human physiology icon",
+        "icon",
+        "iiia",
+        "medical",
+        "physiology",
+        "science",
+        "stanford",
+        "stanford_b_debakey_iiia"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/stanford_b_debakey_IIIa.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Human_physiology/Kathryn_Kananen/stanford_b_debakey_IIIa.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: Kathryn_Kananen; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "Kathryn_Kananen"
+    },
+    {
+      "id": "bioicons-mit:stanford-b-debakey-iiib",
+      "name": "Stanford B Debakey IIIb",
+      "category": "human-physiology-icon",
+      "keywords": [
+        "anatomy",
+        "b",
+        "bioicons",
+        "debakey",
+        "human",
+        "human physiology icon",
+        "icon",
+        "iiib",
+        "medical",
+        "physiology",
+        "science",
+        "stanford",
+        "stanford_b_debakey_iiib"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/stanford_b_debakey_IIIb.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Human_physiology/Kathryn_Kananen/stanford_b_debakey_IIIb.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: Kathryn_Kananen; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "Kathryn_Kananen"
+    },
+    {
+      "id": "bioicons-mit:theme-river",
+      "name": "Theme River",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "river",
+        "scientific",
+        "scientific graph icon",
+        "svg",
+        "theme",
+        "theme-river"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/theme-river.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/theme-river.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:tree-map",
+      "name": "Tree Map",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "map",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg",
+        "tree",
+        "tree-map"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/tree-map.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/tree-map.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:violin",
+      "name": "Violin",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg",
+        "violin"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/violin.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/violin.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "bioicons-mit:waterfall",
+      "name": "Waterfall",
+      "category": "scientific-graph-icon",
+      "keywords": [
+        "bioicons",
+        "chart",
+        "data",
+        "diagram",
+        "graph",
+        "plot",
+        "scientific",
+        "scientific graph icon",
+        "svg",
+        "waterfall"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/bioicons-mit/waterfall.svg",
+      "source": {
+        "repository": "https://github.com/duerrsimon/bioicons",
+        "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+        "source_path": "static/icons/mit/Scientific_graphs/dbs-sticky/waterfall.svg"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/Bioicons-MIT.txt",
+      "attribution": "MIT (Bioicons); author/copyright folder: dbs-sticky; include LICENSES/Bioicons-MIT.txt.",
+      "sanitized": true,
+      "author": "dbs-sticky"
+    },
+    {
+      "id": "svgcollection:12wellplate",
+      "name": "12well Plate",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "12well",
+        "12wellplate",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "plate",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/12wellPlate.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/12wellPlate.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:24wellplate",
+      "name": "24well Plate",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "24well",
+        "24wellplate",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "plate",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/24wellPlate.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/24wellPlate.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:6wellplate",
+      "name": "6well Plate",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "6well",
+        "6wellplate",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "plate",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/6wellPlate.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/6wellPlate.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:96wellplate",
+      "name": "96well Plate",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "96well",
+        "96wellplate",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "plate",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/96wellPlate.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/96wellPlate.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:bacteriaspreader",
+      "name": "Bacteria Spreader",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "bacteria",
+        "bacteriaspreader",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "spreader",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/BacteriaSpreader.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/BacteriaSpreader.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:beaker",
+      "name": "Beaker",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "beaker",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/Beaker.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/Beaker.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:burette",
+      "name": "Burette",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "burette",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/Burette.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/Burette.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:columncap",
+      "name": "Column Cap",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "cap",
+        "chemistry",
+        "column",
+        "columncap",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/ColumnCap.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/ColumnCap.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:columnopen",
+      "name": "Column Open",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "column",
+        "columnopen",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "open",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/ColumnOpen.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/ColumnOpen.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:columnpacked",
+      "name": "Column Packed",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "column",
+        "columnpacked",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "packed",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/ColumnPacked.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/ColumnPacked.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:columnpackedcapped",
+      "name": "Column Packed Capped",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "capped",
+        "chemistry",
+        "column",
+        "columnpackedcapped",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "packed",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/ColumnPackedCapped.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/ColumnPackedCapped.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:columnpackedsmall",
+      "name": "Column Packed Small",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "column",
+        "columnpackedsmall",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "packed",
+        "science",
+        "small",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/ColumnPackedSmall.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/ColumnPackedSmall.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:columnpackedsmallcapped",
+      "name": "Column Packed Small Capped",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "capped",
+        "chemistry",
+        "column",
+        "columnpackedsmallcapped",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "packed",
+        "science",
+        "small",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/ColumnPackedSmallCapped.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/ColumnPackedSmallCapped.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:culturedish",
+      "name": "Culture Dish",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "culture",
+        "culturedish",
+        "diagram",
+        "dish",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/CultureDish.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/CultureDish.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:culturedishbottom",
+      "name": "Culture Dish Bottom",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "bottom",
+        "chemistry",
+        "culture",
+        "culturedishbottom",
+        "diagram",
+        "dish",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/CultureDishBottom.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/CultureDishBottom.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:culturedishlid",
+      "name": "Culture Dish Lid",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "culture",
+        "culturedishlid",
+        "diagram",
+        "dish",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "lid",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/CultureDishLid.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/CultureDishLid.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:culturedishopen",
+      "name": "Culture Dish Open",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "culture",
+        "culturedishopen",
+        "diagram",
+        "dish",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "open",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/CultureDishOpen.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/CultureDishOpen.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:culturedishreverse",
+      "name": "Culture Dish Reverse",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "culture",
+        "culturedishreverse",
+        "diagram",
+        "dish",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "reverse",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/CultureDishReverse.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/CultureDishReverse.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:cyclicvoltammetry",
+      "name": "Cyclic Voltammetry",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "cyclic",
+        "cyclicvoltammetry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg",
+        "voltammetry"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/CyclicVoltammetry.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/CyclicVoltammetry.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:cyclicvoltammetrycap",
+      "name": "Cyclic Voltammetry Cap",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "cap",
+        "chemistry",
+        "cyclic",
+        "cyclicvoltammetrycap",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg",
+        "voltammetry"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/CyclicVoltammetryCap.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/CyclicVoltammetryCap.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:cyclicvoltammetrycarbon",
+      "name": "Cyclic Voltammetry Carbon",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "carbon",
+        "chemistry",
+        "cyclic",
+        "cyclicvoltammetrycarbon",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg",
+        "voltammetry"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/CyclicVoltammetryCarbon.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/CyclicVoltammetryCarbon.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:cyclicvoltammetrycell",
+      "name": "Cyclic Voltammetry Cell",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "cell",
+        "chemistry",
+        "cyclic",
+        "cyclicvoltammetrycell",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg",
+        "voltammetry"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/CyclicVoltammetryCell.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/CyclicVoltammetryCell.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:cyclicvoltammetrycellclosed",
+      "name": "Cyclic Voltammetry Cell Closed",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "cell",
+        "chemistry",
+        "closed",
+        "cyclic",
+        "cyclicvoltammetrycellclosed",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg",
+        "voltammetry"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/CyclicVoltammetryCellClosed.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/CyclicVoltammetryCellClosed.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:cyclicvoltammetryconsttempcell",
+      "name": "Cyclic Voltammetry Const Temp Cell",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "cell",
+        "chemistry",
+        "const",
+        "cyclic",
+        "cyclicvoltammetryconsttempcell",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg",
+        "temp",
+        "voltammetry"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/CyclicVoltammetryConstTempCell.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/CyclicVoltammetryConstTempCell.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:cyclicvoltammetrysce",
+      "name": "Cyclic Voltammetry SCE",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "cyclic",
+        "cyclicvoltammetrysce",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "sce",
+        "science",
+        "svg",
+        "voltammetry"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/CyclicVoltammetrySCE.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/CyclicVoltammetrySCE.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:dimrothcondenser",
+      "name": "Dimroth Condenser",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "condenser",
+        "diagram",
+        "dimroth",
+        "dimrothcondenser",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/DimrothCondenser.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/DimrothCondenser.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:flaskstopperballhead",
+      "name": "Flask Stopper Ball Head",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "ball",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "flask",
+        "flaskstopperballhead",
+        "head",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "stopper",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/FlaskStopperBallHead.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/FlaskStopperBallHead.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:flaskstopperflathead",
+      "name": "Flask Stopper Flat Head",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "flask",
+        "flaskstopperflathead",
+        "flat",
+        "head",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "stopper",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/FlaskStopperFlatHead.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/FlaskStopperFlatHead.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:funnel",
+      "name": "Funnel",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "funnel",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/Funnel.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/Funnel.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:glasssyringe",
+      "name": "Glass Syringe",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "glass",
+        "glasssyringe",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg",
+        "syringe"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/GlassSyringe.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/GlassSyringe.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:glasssyringebarrel",
+      "name": "Glass Syringe Barrel",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "barrel",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "glass",
+        "glasssyringebarrel",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg",
+        "syringe"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/GlassSyringeBarrel.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/GlassSyringeBarrel.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:glasssyringeneedle",
+      "name": "Glass Syringe Needle",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "glass",
+        "glasssyringeneedle",
+        "lab equipment svg",
+        "laboratory",
+        "needle",
+        "science",
+        "svg",
+        "syringe"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/GlassSyringeNeedle.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/GlassSyringeNeedle.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:glasssyringeplunger",
+      "name": "Glass Syringe Plunger",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "glass",
+        "glasssyringeplunger",
+        "lab equipment svg",
+        "laboratory",
+        "plunger",
+        "science",
+        "svg",
+        "syringe"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/GlassSyringePlunger.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/GlassSyringePlunger.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:glasssyringepull",
+      "name": "Glass Syringe Pull",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "glass",
+        "glasssyringepull",
+        "lab equipment svg",
+        "laboratory",
+        "pull",
+        "science",
+        "svg",
+        "syringe"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/GlassSyringePull.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/GlassSyringePull.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:graduatedcylinder",
+      "name": "Graduated Cylinder",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "cylinder",
+        "diagram",
+        "equipment",
+        "graduated",
+        "graduatedcylinder",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/GraduatedCylinder.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/GraduatedCylinder.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:kiriyamafunnel",
+      "name": "Kiriyama Funnel",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "funnel",
+        "kiriyama",
+        "kiriyamafunnel",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/KiriyamaFunnel.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/KiriyamaFunnel.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:kiriyamafunnelreverse",
+      "name": "Kiriyama Funnel Reverse",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "funnel",
+        "kiriyama",
+        "kiriyamafunnelreverse",
+        "lab equipment svg",
+        "laboratory",
+        "reverse",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/KiriyamaFunnelReverse.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/KiriyamaFunnelReverse.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:labtowel",
+      "name": "Lab Towel",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab",
+        "lab equipment svg",
+        "laboratory",
+        "labtowel",
+        "science",
+        "svg",
+        "towel"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/LabTowel.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/LabTowel.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:liebigcondenser",
+      "name": "Liebig Condenser",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "condenser",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "liebig",
+        "liebigcondenser",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/LiebigCondenser.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/LiebigCondenser.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:micropipettetip",
+      "name": "Micro Pipette Tip",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "micro",
+        "micropipettetip",
+        "pipette",
+        "science",
+        "svg",
+        "tip"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/MicroPipetteTip.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/MicroPipetteTip.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:microspatula",
+      "name": "Micro Spatula",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "micro",
+        "microspatula",
+        "science",
+        "spatula",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/MicroSpatula.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/MicroSpatula.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:microspatulatip",
+      "name": "Micro Spatula Tip",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "micro",
+        "microspatulatip",
+        "science",
+        "spatula",
+        "svg",
+        "tip"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/MicroSpatulaTip.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/MicroSpatulaTip.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:microtube",
+      "name": "Micro Tube",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "micro",
+        "microtube",
+        "science",
+        "svg",
+        "tube"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/MicroTube.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/MicroTube.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:microtubecent",
+      "name": "Micro Tube Cent",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "cent",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "micro",
+        "microtubecent",
+        "science",
+        "svg",
+        "tube"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/MicroTubeCent.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/MicroTubeCent.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:microtubeclosed",
+      "name": "Micro Tube Closed",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "closed",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "micro",
+        "microtubeclosed",
+        "science",
+        "svg",
+        "tube"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/MicroTubeClosed.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/MicroTubeClosed.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:microtubeclosedcent",
+      "name": "Micro Tube Closed Cent",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "cent",
+        "chemistry",
+        "closed",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "micro",
+        "microtubeclosedcent",
+        "science",
+        "svg",
+        "tube"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/MicroTubeClosedCent.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/MicroTubeClosedCent.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:microtubeclosedfull",
+      "name": "Micro Tube Closed Full",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "closed",
+        "diagram",
+        "equipment",
+        "full",
+        "lab equipment svg",
+        "laboratory",
+        "micro",
+        "microtubeclosedfull",
+        "science",
+        "svg",
+        "tube"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/MicroTubeClosedFull.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/MicroTubeClosedFull.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:microtubeclosedlow",
+      "name": "Micro Tube Closed Low",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "closed",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "low",
+        "micro",
+        "microtubeclosedlow",
+        "science",
+        "svg",
+        "tube"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/MicroTubeClosedLow.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/MicroTubeClosedLow.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:microtubefull",
+      "name": "Micro Tube Full",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "full",
+        "lab equipment svg",
+        "laboratory",
+        "micro",
+        "microtubefull",
+        "science",
+        "svg",
+        "tube"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/MicroTubeFull.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/MicroTubeFull.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:microtubeside",
+      "name": "Micro Tube Side",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "micro",
+        "microtubeside",
+        "science",
+        "side",
+        "svg",
+        "tube"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/MicroTubeSide.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/MicroTubeSide.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:microtubezoom",
+      "name": "Micro Tube Zoom",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "micro",
+        "microtubezoom",
+        "science",
+        "svg",
+        "tube",
+        "zoom"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/MicroTubeZoom.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/MicroTubeZoom.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:niaffinitycolumn",
+      "name": "Ni Affinity Column",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "affinity",
+        "chemistry",
+        "column",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "ni",
+        "niaffinitycolumn",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/NiAffinityColumn.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/NiAffinityColumn.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:pearshapedflask2way",
+      "name": "Pear Shaped Flask2way",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "flask2way",
+        "lab equipment svg",
+        "laboratory",
+        "pear",
+        "pearshapedflask2way",
+        "science",
+        "shaped",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/PearShapedFlask2way.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/PearShapedFlask2way.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:pearshapedflask2waycapped",
+      "name": "Pear Shaped Flask2way Capped",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "capped",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "flask2way",
+        "lab equipment svg",
+        "laboratory",
+        "pear",
+        "pearshapedflask2waycapped",
+        "science",
+        "shaped",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/PearShapedFlask2wayCapped.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/PearShapedFlask2wayCapped.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:plasticsyringe",
+      "name": "Plastic Syringe",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "plastic",
+        "plasticsyringe",
+        "science",
+        "svg",
+        "syringe"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/PlasticSyringe.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/PlasticSyringe.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:plasticsyringebarrel",
+      "name": "Plastic Syringe Barrel",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "barrel",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "plastic",
+        "plasticsyringebarrel",
+        "science",
+        "svg",
+        "syringe"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/PlasticSyringeBarrel.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/PlasticSyringeBarrel.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:plasticsyringeneedle",
+      "name": "Plastic Syringe Needle",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "needle",
+        "plastic",
+        "plasticsyringeneedle",
+        "science",
+        "svg",
+        "syringe"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/PlasticSyringeNeedle.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/PlasticSyringeNeedle.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:plasticsyringeplunger",
+      "name": "Plastic Syringe Plunger",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "plastic",
+        "plasticsyringeplunger",
+        "plunger",
+        "science",
+        "svg",
+        "syringe"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/PlasticSyringePlunger.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/PlasticSyringePlunger.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:plasticsyringepull",
+      "name": "Plastic Syringe Pull",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "plastic",
+        "plasticsyringepull",
+        "pull",
+        "science",
+        "svg",
+        "syringe"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/PlasticSyringePull.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/PlasticSyringePull.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:plasticsyringewithneedle",
+      "name": "Plastic Syringe With Needle",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "needle",
+        "plastic",
+        "plasticsyringewithneedle",
+        "science",
+        "svg",
+        "syringe",
+        "with"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/PlasticSyringeWithNeedle.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/PlasticSyringeWithNeedle.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:recoveryflask",
+      "name": "Recovery Flask",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "flask",
+        "lab equipment svg",
+        "laboratory",
+        "recovery",
+        "recoveryflask",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/RecoveryFlask.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/RecoveryFlask.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:recoveryflask2way",
+      "name": "Recovery Flask2way",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "flask2way",
+        "lab equipment svg",
+        "laboratory",
+        "recovery",
+        "recoveryflask2way",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/RecoveryFlask2way.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/RecoveryFlask2way.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:recoveryflask2waycapped",
+      "name": "Recovery Flask2way Capped",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "capped",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "flask2way",
+        "lab equipment svg",
+        "laboratory",
+        "recovery",
+        "recoveryflask2waycapped",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/RecoveryFlask2wayCapped.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/RecoveryFlask2wayCapped.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:recoveryflaskillust-add",
+      "name": "Recovery Flask Illust Add",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "add",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "flask",
+        "illust",
+        "lab equipment svg",
+        "laboratory",
+        "recovery",
+        "recoveryflaskillust_add",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/RecoveryFlaskIllust_add.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/RecoveryFlaskIllust_add.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:recoveryflaskillust-empty",
+      "name": "Recovery Flask Illust Empty",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "empty",
+        "equipment",
+        "flask",
+        "illust",
+        "lab equipment svg",
+        "laboratory",
+        "recovery",
+        "recoveryflaskillust_empty",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/RecoveryFlaskIllust_empty.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/RecoveryFlaskIllust_empty.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:recoveryflaskillust-full",
+      "name": "Recovery Flask Illust Full",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "flask",
+        "full",
+        "illust",
+        "lab equipment svg",
+        "laboratory",
+        "recovery",
+        "recoveryflaskillust_full",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/RecoveryFlaskIllust_full.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/RecoveryFlaskIllust_full.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:recoveryflaskillust-low",
+      "name": "Recovery Flask Illust Low",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "flask",
+        "illust",
+        "lab equipment svg",
+        "laboratory",
+        "low",
+        "recovery",
+        "recoveryflaskillust_low",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/RecoveryFlaskIllust_low.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/RecoveryFlaskIllust_low.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:recoveryflaskillust-lowadd",
+      "name": "Recovery Flask Illust Low Add",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "add",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "flask",
+        "illust",
+        "lab equipment svg",
+        "laboratory",
+        "low",
+        "recovery",
+        "recoveryflaskillust_lowadd",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/RecoveryFlaskIllust_lowAdd.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/RecoveryFlaskIllust_lowAdd.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:recoveryflasksoluvent",
+      "name": "Recovery Flask Soluvent",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "flask",
+        "lab equipment svg",
+        "laboratory",
+        "recovery",
+        "recoveryflasksoluvent",
+        "science",
+        "soluvent",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/RecoveryFlaskSoluvent.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/RecoveryFlaskSoluvent.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:recoveryflaskwithschlenkcock",
+      "name": "Recovery Flask With Schlenk Cock",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "cock",
+        "diagram",
+        "equipment",
+        "flask",
+        "lab equipment svg",
+        "laboratory",
+        "recovery",
+        "recoveryflaskwithschlenkcock",
+        "schlenk",
+        "science",
+        "svg",
+        "with"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/RecoveryFlaskWithSchlenkCock.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/RecoveryFlaskWithSchlenkCock.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:rubberstopper",
+      "name": "Rubber Stopper",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "rubber",
+        "rubberstopper",
+        "science",
+        "stopper",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/RubberStopper.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/RubberStopper.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:schlenkcock3way",
+      "name": "Schlenk Cock3way",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "cock3way",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "schlenk",
+        "schlenkcock3way",
+        "science",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/SchlenkCock3way.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/SchlenkCock3way.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:separatoryfunnel",
+      "name": "Separatory Funnel",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "funnel",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "separatory",
+        "separatoryfunnel",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/SeparatoryFunnel.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/SeparatoryFunnel.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:separatoryfunnelfull",
+      "name": "Separatory Funnel Full",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "full",
+        "funnel",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "separatory",
+        "separatoryfunnelfull",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/SeparatoryFunnelFull.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/SeparatoryFunnelFull.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:septumstopper",
+      "name": "Septum Stopper",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "septum",
+        "septumstopper",
+        "stopper",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/SeptumStopper.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/SeptumStopper.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:septumstopperflip",
+      "name": "Septum Stopper Flip",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "flip",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "septum",
+        "septumstopperflip",
+        "stopper",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/SeptumStopperFlip.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/SeptumStopperFlip.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:sponge",
+      "name": "Sponge",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "sponge",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/Sponge.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/Sponge.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:stirrerbar",
+      "name": "Stirrer Bar",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "bar",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "stirrer",
+        "stirrerbar",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/StirrerBar.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/StirrerBar.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:stirrerbarround",
+      "name": "Stirrer Bar Round",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "bar",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "round",
+        "science",
+        "stirrer",
+        "stirrerbarround",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/StirrerBarRound.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/StirrerBarRound.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:summary",
+      "name": "Summary",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "summary",
+        "svg"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/Summary.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/Summary.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:testtube",
+      "name": "Test Tube",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg",
+        "test",
+        "testtube",
+        "tube"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/TestTube.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/TestTube.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:testtubeempty",
+      "name": "Test Tube Empty",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "empty",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg",
+        "test",
+        "testtubeempty",
+        "tube"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/TestTubeEmpty.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/TestTubeEmpty.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:tubeforspps",
+      "name": "Tube For SPPS",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "for",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "spps",
+        "svg",
+        "tube",
+        "tubeforspps"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/TubeForSPPS.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/TubeForSPPS.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:tubeforsppswedge",
+      "name": "Tube For SPPSw Edge",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "edge",
+        "equipment",
+        "for",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "sppsw",
+        "svg",
+        "tube",
+        "tubeforsppswedge"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/TubeForSPPSwEdge.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/TubeForSPPSwEdge.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:tubeforsppswocap",
+      "name": "Tube For SPPSwo Cap",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "cap",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "for",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "sppswo",
+        "svg",
+        "tube",
+        "tubeforsppswocap"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/TubeForSPPSwoCap.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/TubeForSPPSwoCap.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:vacuumadapter",
+      "name": "Vacuum Adapter",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "adapter",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg",
+        "vacuum",
+        "vacuumadapter"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/VacuumAdapter.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/VacuumAdapter.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:vial",
+      "name": "Vial",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg",
+        "vial"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/Vial.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/Vial.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:vialclosed",
+      "name": "Vial Closed",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "closed",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg",
+        "vial",
+        "vialclosed"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/VialClosed.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/VialClosed.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:vialopen",
+      "name": "Vial Open",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "open",
+        "science",
+        "svg",
+        "vial",
+        "vialopen"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/VialOpen.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/VialOpen.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:vialsoluvent",
+      "name": "Vial Soluvent",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "soluvent",
+        "svg",
+        "vial",
+        "vialsoluvent"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/VialSoluvent.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/VialSoluvent.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    },
+    {
+      "id": "svgcollection:washbottle",
+      "name": "Wash Bottle",
+      "category": "lab-equipment-svg",
+      "keywords": [
+        "bottle",
+        "chemistry",
+        "diagram",
+        "equipment",
+        "lab equipment svg",
+        "laboratory",
+        "science",
+        "svg",
+        "wash",
+        "washbottle"
+      ],
+      "path": "remotion-entry/src/educational/external/assets/svgcollection/WashBottle.svg",
+      "source": {
+        "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
+        "commit": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "source_path": "svg/WashBottle.svg"
+      },
+      "license": "CC-BY-4.0",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/SvgCollectionOfLabEquipment-CC-BY-4.0.txt",
+      "attribution": "Credit KYU49 / SvgCollectionOfLabEquipment (https://github.com/KYU49/SvgCollectionOfLabEquipment), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sanitized": true
+    }
+  ],
+  "components": [
+    {
+      "id": "opus:gears",
+      "name": "Meshing gears",
+      "category": "mechanism-animation",
+      "keywords": [
+        "gears",
+        "gear",
+        "mechanism",
+        "machine",
+        "cog",
+        "ratio",
+        "hatch",
+        "engineering",
+        "process",
+        "explainer",
+        "animation"
+      ],
+      "path": "remotion-entry/src/educational/external/opus/src/motions/shape/gears.tsx",
+      "source": {
+        "repository": "https://github.com/GovinduSasanka/opus-motion-library",
+        "commit": "7bde15aa904671fb0a1a06c2d88e7012dbab2069",
+        "source_path": "src/motions/shape/gears.tsx"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/opus-motion-library-MIT.txt",
+      "attribution": "Include LICENSES/opus-motion-library-MIT.txt; © 2026 Govindu Sasanka (Opus Motion Library).",
+      "props": {
+        "style": "\"filled\" or \"line\"",
+        "gears": "list of {teeth, parent, angle, color?}; [] = built-in 8-gear train",
+        "module": "tooth size in u; pitch radius = module x teeth / 2",
+        "speed": "root gear speed in degrees per second",
+        "colors": "gear fill colours cycled; [] = style palette",
+        "background": "background colour; \"\" = style default",
+        "inkColor": "outline colour; \"\" = style default",
+        "hatch": "pencil hatching on faces (boolean)",
+        "origin": "[x, y] root position as frame fractions; [] = default"
+      },
+      "usage": "import { gears } from \"./educational/external/opus/src/motions/shape/gears\";\nconst Gears = gears.component;\n<Gears {...gears.defaultProps} style=\"filled\" speed={14} />"
+    },
+    {
+      "id": "opus:textbook-energy-lab",
+      "name": "Textbook energy lab",
+      "category": "physics-document-animation",
+      "keywords": [
+        "textbook",
+        "book",
+        "energy",
+        "physics",
+        "potential",
+        "kinetic",
+        "heat",
+        "beakers",
+        "u-track",
+        "transfer",
+        "explainer",
+        "animation"
+      ],
+      "path": "remotion-entry/src/educational/external/opus/src/motions/document/textbook-energy-lab.tsx",
+      "source": {
+        "repository": "https://github.com/GovinduSasanka/opus-motion-library",
+        "commit": "7bde15aa904671fb0a1a06c2d88e7012dbab2069",
+        "source_path": "src/motions/document/textbook-energy-lab.tsx"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/opus-motion-library-MIT.txt",
+      "attribution": "Include LICENSES/opus-motion-library-MIT.txt; © 2026 Govindu Sasanka (Opus Motion Library).",
+      "props": {
+        "heading": "left-page title",
+        "formula": "formula line under heading",
+        "bodyLines": "array of left-page body text lines",
+        "caption": "handwritten note in answer box",
+        "labels": "three beaker labels",
+        "liquidColors": "three liquid colours",
+        "desk": "desk colour",
+        "paper": "page colour",
+        "ink": "pencil line colour",
+        "accent": "handwriting colour",
+        "releaseFrame": "frame the ball is released",
+        "speed": "rolling speed multiplier",
+        "friction": "energy lost to heat per frame (0 = none)",
+        "startAt": "start position along track 0..1",
+        "formulaNote": "handwritten note under pendulum diagram",
+        "figLabel": "figure label in bottom corner"
+      },
+      "usage": "import { textbookEnergyLab } from \"./educational/external/opus/src/motions/document/textbook-energy-lab\";\nconst TextbookEnergyLab = textbookEnergyLab.component;\n<TextbookEnergyLab {...textbookEnergyLab.defaultProps} heading=\"Up and down\" />"
+    },
+    {
+      "id": "free-remotion:pourover-drip-fill-gauge",
+      "name": "Pourover drip fill gauge",
+      "category": "gauge-animation",
+      "keywords": [
+        "pourover",
+        "drip",
+        "fill",
+        "gauge",
+        "liquid",
+        "level",
+        "percent",
+        "readout",
+        "pixel",
+        "amber",
+        "water",
+        "animation"
+      ],
+      "path": "remotion-entry/src/educational/external/free-remotion/src/components/pourover-drip-fill-gauge/PouroverDripFillGauge.tsx",
+      "source": {
+        "repository": "https://github.com/RenderComp/free-remotion-templates",
+        "commit": "f648980e528defb7594e24c6447055f0540f340b",
+        "source_path": "src/components/pourover-drip-fill-gauge/PouroverDripFillGauge.tsx"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/free-remotion-templates-MIT.txt",
+      "attribution": "Include LICENSES/free-remotion-templates-MIT.txt; © 2026 Trimora Inc. (RenderComp free-remotion-templates).",
+      "props": {
+        "toneBg": "darkest four-tone amber colour",
+        "toneDark": "mid-dark colour",
+        "toneMid": "mid-light liquid/accent colour",
+        "toneLight": "lightest highlight/readout colour",
+        "fillSpeed": "fraction of duration spent rising (0..1)",
+        "showDrips": "boolean animated drip particles",
+        "beats": "optional BeatEvent[] onsets",
+        "waveform": "optional number[] 0..1 levels"
+      },
+      "usage": "import { PouroverDripFillGauge, defaultPouroverDripFillGaugeProps } from \"./educational/external/free-remotion/src/components/pourover-drip-fill-gauge/PouroverDripFillGauge\";\n<PouroverDripFillGauge {...defaultPouroverDripFillGaugeProps} />"
+    },
+    {
+      "id": "free-remotion:pencil-draw",
+      "name": "Pencil draw",
+      "category": "drawing-animation",
+      "keywords": [
+        "pencil",
+        "draw",
+        "line",
+        "stroke",
+        "path",
+        "hand-drawn",
+        "diagram",
+        "explainer",
+        "animation"
+      ],
+      "path": "remotion-entry/src/educational/external/free-remotion/src/components/pencil-draw/PencilDraw.tsx",
+      "source": {
+        "repository": "https://github.com/RenderComp/free-remotion-templates",
+        "commit": "f648980e528defb7594e24c6447055f0540f340b",
+        "source_path": "src/components/pencil-draw/PencilDraw.tsx"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/free-remotion-templates-MIT.txt",
+      "attribution": "Include LICENSES/free-remotion-templates-MIT.txt; © 2026 Trimora Inc. (RenderComp free-remotion-templates).",
+      "props": {
+        "backgroundColor": "page background colour",
+        "pencilColor": "pencil body colour",
+        "lineColor": "drawn line colour",
+        "eraserColor": "eraser colour",
+        "textColor": "primary text colour",
+        "subColor": "secondary text colour",
+        "messageText": "primary message text",
+        "subText": "secondary message text"
+      },
+      "usage": "import { PencilDraw, defaultPencilDrawProps } from \"./educational/external/free-remotion/src/components/pencil-draw/PencilDraw\";\n<PencilDraw {...defaultPencilDrawProps} messageText=\"Drawing...\" />"
+    },
+    {
+      "id": "free-remotion:line-chart-anim",
+      "name": "Line chart anim",
+      "category": "data-chart-animation",
+      "keywords": [
+        "line",
+        "chart",
+        "graph",
+        "data",
+        "plot",
+        "axis",
+        "chart-animation",
+        "explainer",
+        "animation"
+      ],
+      "path": "remotion-entry/src/educational/external/free-remotion/src/components/line-chart-anim/LineChartAnim.tsx",
+      "source": {
+        "repository": "https://github.com/RenderComp/free-remotion-templates",
+        "commit": "f648980e528defb7594e24c6447055f0540f340b",
+        "source_path": "src/components/line-chart-anim/LineChartAnim.tsx"
+      },
+      "license": "MIT",
+      "license_file": "remotion-entry/src/educational/external/LICENSES/free-remotion-templates-MIT.txt",
+      "attribution": "Include LICENSES/free-remotion-templates-MIT.txt; © 2026 Trimora Inc. (RenderComp free-remotion-templates).",
+      "props": {
+        "title": "chart title",
+        "subtitle": "optional subtitle",
+        "points": "array of {label, value}",
+        "background": "background colour",
+        "titleColor": "title colour",
+        "lineColor": "line colour",
+        "gridColor": "grid colour"
+      },
+      "usage": "import { LineChartAnim, defaultLineChartAnimProps } from \"./educational/external/free-remotion/src/components/line-chart-anim/LineChartAnim\";\n<LineChartAnim {...defaultLineChartAnimProps} title=\"Water level\" />"
+    }
+  ]
+}

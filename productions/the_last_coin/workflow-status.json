@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-28T15:24:11.204+00:00",
+  "generated_at": "2026-12-28T15:41:16.251+00:00",
   "derived_not_authoritative": true,
   "production": {
     "id": "the_last_coin",
@@ -12,22 +12,22 @@
     "studio_production_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/studio_production.json",
     "shot_manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/shot_manifest.json"
   },
-  "current_stage": "review",
+  "current_stage": "production",
   "completed_stages": [
     "spec",
     "stills",
+    "review",
     "audio"
   ],
   "pending_operations": [
-    "review_approvals",
     "finalize",
     "verify_delivery"
   ],
   "blockers": [
     {
-      "stage": "review",
-      "code": "review_pending",
-      "message": "8 frame(s) still require visual review and approval",
+      "stage": "production",
+      "code": "thermal_aborted",
+      "message": "Production render was aborted by thermal protection; it is never retried automatically",
       "severity": "error"
     }
   ],
@@ -101,22 +101,21 @@
     },
     "review": {
       "stage": "review",
-      "status": "needs_review",
-      "verified": false,
+      "status": "completed",
+      "verified": true,
       "stale": false,
       "review_root": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review",
       "ledger_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/review-ledger.json",
       "contact_sheet_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/reports/stage3-run-2-20261228T152304-a8b9d70f/contact-sheet.json",
       "counts": {
-        "approved": 0,
+        "approved": 8,
         "rejected": 0,
-        "needs_review": 8,
+        "needs_review": 0,
         "approval_stale": 0,
         "unavailable": 0,
         "total": 8
       },
-      "approved_frames": [],
-      "pending_frames": [
+      "approved_frames": [
         22,
         68,
         112,
@@ -126,14 +125,10 @@
         256,
         299
       ],
+      "pending_frames": [],
       "stale_frames": [],
       "rejected_frames": [],
-      "issues": [
-        {
-          "code": "review_pending_approval",
-          "message": "0/8 selected frame(s) approved"
-        }
-      ]
+      "issues": []
     },
     "audio": {
       "status": "completed",
@@ -153,31 +148,50 @@
       "reasons": []
     },
     "production": {
-      "status": "pending",
+      "status": "thermal_aborted",
       "verified": false,
       "stale": false,
       "resumable": false,
-      "thermal_aborted": false,
-      "run_dir": null,
-      "run_id": null,
-      "workspace_root": null,
+      "thermal_aborted": true,
+      "run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run",
+      "run_id": "stage6-run",
+      "workspace_root": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work",
+      "plan_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/plan.json",
+      "request_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/request.json",
+      "report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/reports/production-report.json",
+      "manifest_path": null,
+      "gate_report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/reports/gate-report.json",
+      "thermal_report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/reports/thermal.json",
       "output_path": null,
       "output_sha256": null,
       "output_size_bytes": null,
+      "video_path": null,
+      "video_reused": null,
+      "gate_ok": null,
+      "final_qa_ok": null,
+      "video_cache": null,
+      "remux_cache": null,
       "reasons": [
-        "production_run_missing"
+        "thermal_aborted"
       ],
-      "failures": []
+      "failures": [
+        {
+          "stage": "production",
+          "code": "thermal_aborted",
+          "message": "Production render aborted: cpu_temperature"
+        }
+      ],
+      "candidate_count": 1
     },
     "delivery": {
-      "status": "pending",
+      "status": "blocked",
       "verified": false,
       "output_path": null,
       "output_sha256": null,
       "output_size_bytes": null,
       "verification_source": null,
       "reasons": [
-        "delivery_pending"
+        "thermal_aborted"
       ]
     }
   },
@@ -254,13 +268,23 @@
     },
     {
       "stage": "review",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/review-ledger.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 26764,
+      "sha256": "eeeb3af5dc1444f45c56cd27033c3a3ba3c7fb1f86b97c1be8d3c3daf7e42c42",
+      "role": "review_ledger",
+      "verified": true
+    },
+    {
+      "stage": "review",
       "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/reports/stage3-run-2-20261228T152304-a8b9d70f/contact-sheet.json",
       "exists": true,
       "is_file": true,
       "size_bytes": 11547,
       "sha256": "5e82a45c2ee4fb2138301f45e989a7e0d28b0c294c8be322d1d76fc6e1ae61fc",
       "role": "contact_sheet_report",
-      "verified": false
+      "verified": true
     },
     {
       "stage": "audio",
@@ -301,20 +325,79 @@
       "sha256": "0a2c6a16a6eb742b6cdcf0e35520ba966f6b100057fb76b3aa9293a5f6b3e364",
       "role": "audio_plan",
       "verified": true
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/plan.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 4919,
+      "sha256": "73120a7c81cb313cb3103ff2f33ad5d437dbda3a90c6fe710274a58049dea236",
+      "role": "production_plan",
+      "verified": false
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/request.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 785,
+      "sha256": "e150a5544cfa13670cec39fdcb09daf79edd51330850ea2719cfb7352dd5300d",
+      "role": "production_request",
+      "verified": false
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/state/production-state.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 696,
+      "sha256": "e20e94182876c862adeb13d11649f5a03730e228dd53cfa5e0efaa35d9f57c69",
+      "role": "production_state",
+      "verified": false
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/reports/production-report.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 13210,
+      "sha256": "3387f0d800b966c1b5f93bce121d2165a1b390c2253d8aec04841034521e5b93",
+      "role": "production_report",
+      "verified": false
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/reports/gate-report.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 6056,
+      "sha256": "da11a747eaf83cf2913e8e4913752060cffcf154ec5803589eefded00d467950",
+      "role": "production_gate_report",
+      "verified": false
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/reports/thermal.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 2371,
+      "sha256": "142e153b83831128bf73cdb4ea25dff849381da8a3559f17d45e3f92b3e40da4",
+      "role": "production_thermal_report",
+      "verified": false
     }
   ],
   "review_status": {
-    "status": "needs_review",
+    "status": "completed",
     "counts": {
-      "approved": 0,
+      "approved": 8,
       "rejected": 0,
-      "needs_review": 8,
+      "needs_review": 0,
       "approval_stale": 0,
       "unavailable": 0,
       "total": 8
     },
-    "approved_frames": [],
-    "pending_frames": [
+    "approved_frames": [
       22,
       68,
       112,
@@ -324,6 +407,7 @@
       256,
       299
     ],
+    "pending_frames": [],
     "stale_frames": [],
     "rejected_frames": [],
     "review_root": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review",
@@ -344,28 +428,34 @@
     "issues": []
   },
   "video_status": {
-    "status": "pending",
+    "status": "thermal_aborted",
     "delivery_verified": false,
-    "delivery_status": "pending",
+    "delivery_status": "blocked",
     "output_path": null,
     "output_sha256": null,
     "output_size_bytes": null,
     "verification_source": null,
-    "production_run_dir": null,
-    "production_report_path": null,
+    "production_run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run",
+    "production_report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/reports/production-report.json",
     "production_manifest_path": null,
     "video_reused": null,
-    "thermal_aborted": false,
+    "thermal_aborted": true,
     "stale": false,
     "video_cache": null,
     "remux_cache": null
   },
-  "next_recommended_action": "Inspect contact sheets and approve or reject selected frames; approval is a human decision and is never automatic. Pending review frames: 22, 68, 112, 138, 186, 226, 256, 299",
-  "next_valid_command": "python -m stickman_studio.pipeline.workflow review /home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin --action status --json",
+  "next_recommended_action": "Wait for host cooldown, inspect thermal reports, and explicitly start a new final production run; thermal-aborted runs are not retried.",
+  "next_valid_command": "python -m stickman_studio.pipeline.workflow status /home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin --json",
   "evidence_verification": {
-    "state": "partial",
-    "verified_at": "2026-12-28T15:24:11.204+00:00",
-    "failures": [],
+    "state": "failed",
+    "verified_at": "2026-12-28T15:41:16.251+00:00",
+    "failures": [
+      {
+        "stage": "production",
+        "code": "thermal_aborted",
+        "message": "Production render aborted: cpu_temperature"
+      }
+    ],
     "checks": {
       "spec": {
         "status": "completed",
@@ -376,19 +466,19 @@
         "verified": true
       },
       "review": {
-        "status": "needs_review",
-        "verified": false
+        "status": "completed",
+        "verified": true
       },
       "audio": {
         "status": "completed",
         "verified": true
       },
       "production": {
-        "status": "pending",
+        "status": "thermal_aborted",
         "verified": false
       },
       "delivery": {
-        "status": "pending",
+        "status": "blocked",
         "verified": false
       }
     }
@@ -396,6 +486,6 @@
   "integrity": {
     "schema_version": "1.0",
     "algorithm": "sha256",
-    "canonical_sha256": "51dc1b5c0df6401deac1584d1ae9bbf6b3d56a068a5823115382e389f96819a4"
+    "canonical_sha256": "d80ae32c50436e0b1ce9f158d4b3046f1f9c6228a62e62034e5c0ac5af2cb54d"
   }
 }

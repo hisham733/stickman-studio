@@ -135,6 +135,11 @@ def test_plan_cue_mix_generates_explicit_mix_timing(tmp_path: Path) -> None:
     assert report.wav_validation.metrics.duration_seconds is not None
     assert abs((report.wav_validation.metrics.duration_seconds or 0.0) - 3.0) < 0.05
     assert report.handoff_path is not None
+    handoff = load_handoff(Path(report.handoff_path))
+    assert [window.to_dict() for window in handoff.allowed_silence_windows] == [
+        {"start_seconds": 1.0, "end_seconds": 1.5, "reason": None},
+        {"start_seconds": 2.5, "end_seconds": 3.0, "reason": None},
+    ]
 
 
 def test_master_cache_key_changes_when_audio_content_changes(tmp_path: Path) -> None:

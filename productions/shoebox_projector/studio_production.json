@@ -1,0 +1,538 @@
+{
+  "schema_version": "1.0",
+  "id": "shoebox_projector",
+  "title": "Turn Your Phone Into a Projector",
+  "subtitle": "The Shoebox Projector",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "backgroundColor": "#0B1320",
+  "characters": {
+    "maker": {
+      "libraryId": "hero",
+      "name": "Maker",
+      "accessory": "none",
+      "palette": {
+        "body": "#1B2433",
+        "skin": "#F2C39A",
+        "accent": "#23C9B7",
+        "outline": "#0A101B"
+      },
+      "headShape": "round",
+      "scale": 1.0,
+      "defaultPose": "stand",
+      "defaultExpression": "curious",
+      "defaultMotion": "idle"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01-cozy_launch",
+      "template": "insert",
+      "title": "A tiny screen",
+      "subtitle": "The Shoebox Projector",
+      "caption": "A rocket launch, on a phone too small.",
+      "durationInFrames": 50,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 1,
+        "localReview": 30,
+        "duration": 50,
+        "scene": 1
+      }
+    },
+    {
+      "id": "s02-squint_close",
+      "template": "insert",
+      "title": "Too small",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Closer. Still tiny.",
+      "durationInFrames": 50,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 2,
+        "localReview": 32,
+        "duration": 50,
+        "scene": 1
+      }
+    },
+    {
+      "id": "s03-idea_wall",
+      "template": "insert",
+      "title": "The idea",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Can a phone become a projector?",
+      "durationInFrames": 50,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 3,
+        "localReview": 35,
+        "duration": 50,
+        "scene": 1
+      }
+    },
+    {
+      "id": "s04-workshop_box",
+      "template": "insert",
+      "title": "The workshop",
+      "subtitle": "The Shoebox Projector",
+      "caption": "A cardboard shoebox lands on the bench.",
+      "durationInFrames": 50,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 4,
+        "localReview": 28,
+        "duration": 50,
+        "scene": 2
+      }
+    },
+    {
+      "id": "s05-materials_drop",
+      "template": "insert",
+      "title": "The materials",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Lens, phone, tape, pencil and scissors arrive.",
+      "durationInFrames": 50,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 5,
+        "localReview": 39,
+        "duration": 50,
+        "scene": 2
+      }
+    },
+    {
+      "id": "s06-overhead_setup",
+      "template": "insert",
+      "title": "Flat lay",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Folded cardboard joins the build.",
+      "durationInFrames": 50,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 6,
+        "localReview": 32,
+        "duration": 50,
+        "scene": 2
+      }
+    },
+    {
+      "id": "s07-place_lens",
+      "template": "insert",
+      "title": "Step 1: position lens",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Hold the magnifier against the box.",
+      "durationInFrames": 60,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 7,
+        "localReview": 46,
+        "duration": 60,
+        "scene": 3
+      }
+    },
+    {
+      "id": "s08-trace_circle",
+      "template": "insert",
+      "title": "Step 2: trace",
+      "subtitle": "The Shoebox Projector",
+      "caption": "The pencil follows the circular rim.",
+      "durationInFrames": 64,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 8,
+        "localReview": 47,
+        "duration": 64,
+        "scene": 3
+      }
+    },
+    {
+      "id": "s09-cut_circle",
+      "template": "insert",
+      "title": "Step 3: cut",
+      "subtitle": "The Shoebox Projector",
+      "caption": "The opening grows as the scissors travel.",
+      "durationInFrames": 68,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 9,
+        "localReview": 47,
+        "duration": 68,
+        "scene": 3
+      }
+    },
+    {
+      "id": "s10-fit_lens",
+      "template": "insert",
+      "title": "Step 4: fit lens",
+      "subtitle": "The Shoebox Projector",
+      "caption": "The convex lens seats into the opening.",
+      "durationInFrames": 64,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 10,
+        "localReview": 45,
+        "duration": 64,
+        "scene": 3
+      }
+    },
+    {
+      "id": "s11-tape_lens",
+      "template": "insert",
+      "title": "Step 5: tape",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Black tape wraps the lens edge.",
+      "durationInFrames": 66,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 11,
+        "localReview": 51,
+        "duration": 66,
+        "scene": 3
+      }
+    },
+    {
+      "id": "s12-fold_stand",
+      "template": "insert",
+      "title": "Step 6: fold stand",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Scored cardboard folds into a phone cradle.",
+      "durationInFrames": 64,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 12,
+        "localReview": 48,
+        "duration": 64,
+        "scene": 3
+      }
+    },
+    {
+      "id": "s13-phone_inside",
+      "template": "insert",
+      "title": "Step 7: phone inside",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Phone in, screen facing the lens.",
+      "durationInFrames": 64,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 13,
+        "localReview": 49,
+        "duration": 64,
+        "scene": 3
+      }
+    },
+    {
+      "id": "s14-living_setup",
+      "template": "insert",
+      "title": "Curtains closed",
+      "subtitle": "The Shoebox Projector",
+      "caption": "The room is prepared for a test.",
+      "durationInFrames": 65,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 14,
+        "localReview": 45,
+        "duration": 65,
+        "scene": 4
+      }
+    },
+    {
+      "id": "s15-lights_off",
+      "template": "insert",
+      "title": "Lights off",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Lamp off, projector on: dim and blurry.",
+      "durationInFrames": 70,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 15,
+        "localReview": 50,
+        "duration": 70,
+        "scene": 4
+      }
+    },
+    {
+      "id": "s16-focus_first",
+      "template": "insert",
+      "title": "First focus",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Sliding the phone holder sharpens the image.",
+      "durationInFrames": 70,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 16,
+        "localReview": 54,
+        "duration": 70,
+        "scene": 4
+      }
+    },
+    {
+      "id": "s17-upside_down",
+      "template": "insert",
+      "title": "Upside down",
+      "subtitle": "The Shoebox Projector",
+      "caption": "The rocket is inverted!",
+      "durationInFrames": 65,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 17,
+        "localReview": 46,
+        "duration": 65,
+        "scene": 4
+      }
+    },
+    {
+      "id": "s18-science_lens",
+      "template": "insert",
+      "title": "Inside the box",
+      "subtitle": "The Shoebox Projector",
+      "caption": "A convex lens sits between phone and wall.",
+      "durationInFrames": 70,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 18,
+        "localReview": 46,
+        "duration": 70,
+        "scene": 5
+      }
+    },
+    {
+      "id": "s19-ray_top",
+      "template": "insert",
+      "title": "Top rays",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Two rays from the top meet below the axis.",
+      "durationInFrames": 70,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 19,
+        "localReview": 54,
+        "duration": 70,
+        "scene": 5
+      }
+    },
+    {
+      "id": "s20-ray_bottom_full",
+      "template": "insert",
+      "title": "Real inverted image",
+      "subtitle": "The Shoebox Projector",
+      "caption": "The bottom rays complete the inverted image.",
+      "durationInFrames": 70,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 20,
+        "localReview": 55,
+        "duration": 70,
+        "scene": 5
+      }
+    },
+    {
+      "id": "s21-focus_slide",
+      "template": "insert",
+      "title": "Thin lens focus",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Move the phone; keep the wall fixed.",
+      "durationInFrames": 70,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 21,
+        "localReview": 44,
+        "duration": 70,
+        "scene": 5
+      }
+    },
+    {
+      "id": "s22-lens_closeup",
+      "template": "insert",
+      "title": "Convex lens",
+      "subtitle": "The Shoebox Projector",
+      "caption": "A convex lens converges parallel rays.",
+      "durationInFrames": 70,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 22,
+        "localReview": 43,
+        "duration": 70,
+        "scene": 5
+      }
+    },
+    {
+      "id": "s23-science_recap",
+      "template": "insert",
+      "title": "Optics recap",
+      "subtitle": "The Shoebox Projector",
+      "caption": "1/f = 1/u + 1/v; m = v/u = 3x.",
+      "durationInFrames": 70,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 23,
+        "localReview": 50,
+        "duration": 70,
+        "scene": 5
+      }
+    },
+    {
+      "id": "s24-lock_rotation",
+      "template": "insert",
+      "title": "Lock rotation",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Lock the phone's screen orientation.",
+      "durationInFrames": 70,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 24,
+        "localReview": 52,
+        "duration": 70,
+        "scene": 6
+      }
+    },
+    {
+      "id": "s25-rotate_phone",
+      "template": "insert",
+      "title": "Rotate 180",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Turn the phone; the projection flips upright.",
+      "durationInFrames": 70,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 25,
+        "localReview": 50,
+        "duration": 70,
+        "scene": 6
+      }
+    },
+    {
+      "id": "s26-focus_sharp_done",
+      "template": "insert",
+      "title": "Sharp and upright",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Adjust the holder until crisp.",
+      "durationInFrames": 70,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 26,
+        "localReview": 54,
+        "duration": 70,
+        "scene": 6
+      }
+    },
+    {
+      "id": "s27-popcorn_celebration",
+      "template": "insert",
+      "title": "Launch night",
+      "subtitle": "The Shoebox Projector",
+      "caption": "Popcorn flies as the rocket lifts off.",
+      "durationInFrames": 75,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 27,
+        "localReview": 49,
+        "duration": 75,
+        "scene": 7
+      }
+    },
+    {
+      "id": "s28-final_hero",
+      "template": "insert",
+      "title": "DIY Projector",
+      "subtitle": "The Shoebox Projector",
+      "caption": "One lens. One box. One phone.",
+      "durationInFrames": 75,
+      "backdrop": "studio",
+      "accent": "#FFB45C",
+      "characters": [],
+      "props": [],
+      "params": {
+        "shot": 28,
+        "localReview": 53,
+        "duration": 75,
+        "scene": 7
+      }
+    }
+  ],
+  "reviewPolicy": {
+    "include_first_final": true,
+    "preferred_fraction": 0.7
+  }
+}

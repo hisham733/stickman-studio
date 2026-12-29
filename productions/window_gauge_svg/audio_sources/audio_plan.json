@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "timeline": {
+    "duration_seconds": 6.0,
+    "fps": 30.0,
+    "frame_count": 180
+  },
+  "cues": [
+    {
+      "cue_id": "card_cutting",
+      "kind": "sfx",
+      "path": "cut.wav",
+      "start_seconds": 0.0,
+      "duration_seconds": 1.5,
+      "gain_db": 0.0,
+      "loop": false
+    },
+    {
+      "cue_id": "plug_release",
+      "kind": "sfx",
+      "path": "plug_release.wav",
+      "start_seconds": 1.5,
+      "duration_seconds": 0.55,
+      "gain_db": 0.0,
+      "loop": false
+    },
+    {
+      "cue_id": "card_insertion",
+      "kind": "sfx",
+      "path": "insertion.wav",
+      "start_seconds": 1.8,
+      "duration_seconds": 0.72,
+      "gain_db": 0.0,
+      "loop": false
+    },
+    {
+      "cue_id": "water_filling",
+      "kind": "sfx",
+      "path": "water_fill.wav",
+      "start_seconds": 3.2,
+      "duration_seconds": 2.8,
+      "gain_db": 0.0,
+      "loop": false
+    }
+  ],
+  "allowed_silence_windows": [
+    {
+      "start_seconds": 2.52,
+      "end_seconds": 3.2,
+      "reason": "Camera turn with no added sound effect."
+    }
+  ],
+  "voice_overlap_policy": {
+    "mode": "allow",
+    "max_overlap_seconds": 0,
+    "allowed_pairs": []
+  },
+  "scene_voice_overlap_policies": {}
+}

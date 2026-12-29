@@ -814,6 +814,7 @@ class AudioHandoff:
     true_peak_dbtp: float | None
     created_at: str = field(default_factory=_utc_now)
     schema_version: str = AUDIO_SCHEMA_VERSION
+    allowed_silence_windows: tuple[AudioSilenceWindow, ...] = ()
 
     @property
     def ok(self) -> bool:
@@ -826,6 +827,9 @@ class AudioHandoff:
             "created_at": self.created_at,
             "status": self.status,
             "plan_digest": self.plan_digest,
+            "allowed_silence_windows": [
+                window.to_dict() for window in self.allowed_silence_windows
+            ],
             "profile": self.profile.to_dict(),
             "toolchain_fingerprint": self.toolchain_fingerprint,
             "master_key": self.master_key,
@@ -856,6 +860,14 @@ class AudioHandoff:
         status = data.get("status")
         if status not in ("passed", "failed"):
             raise ValueError("invalid audio handoff status")
+        windows_raw = data.get("allowed_silence_windows", [])
+        if not isinstance(windows_raw, list):
+            raise ValueError("audio handoff allowed_silence_windows must be a list")
+        windows = tuple(
+            AudioSilenceWindow.from_dict(item) for item in windows_raw if isinstance(item, dict)
+        )
+        if len(windows) != len(windows_raw):
+            raise ValueError("every allowed silence window must be an object")
         return cls(
             handoff_id=str(data["handoff_id"]),
             status=status,
@@ -892,6 +904,7 @@ class AudioHandoff:
             ),
             created_at=str(data.get("created_at", _utc_now())),
             schema_version=str(data["schema_version"]),
+            allowed_silence_windows=windows,
         )
 
 

@@ -444,7 +444,8 @@ def perform_audio_remux(
                 validation_plan = AudioPlan(
                     timeline=AudioTimeline(
                         duration_seconds=float(duration), fps=handoff.profile.fps
-                    )
+                    ),
+                    allowed_silence_windows=handoff.allowed_silence_windows,
                 )
             analyzed = analyze_audio(
                 staged_output,

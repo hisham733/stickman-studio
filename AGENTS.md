@@ -4,16 +4,23 @@ Short, model-independent entrypoint. Read this, the relevant section of
 `docs/PRODUCTION_QUICKSTART.md`, and one `workflow status` result before opening
 historical reports.
 
-## Purpose and architecture
+## New educational productions
 
-Stickman Studio is a Python-controlled animation pipeline driving a Remotion
-(`remotion-entry/`) studio renderer plus optional legacy Pillow comedy backend.
-Stage 1–2 define/validate productions; Stage 3 renders selected stills; Stage 4
-builds contact sheets and records explicit visual approvals; Stage 5 validates,
-masters and hands off AAC audio; Stage 6 gates, renders, remuxes, QAs and
-publishes final video; Stage 7 adds caches, thermal protection, concurrency
-controls and workflow tooling. Reuse this architecture — do not build another
-render engine.
+Read `docs/MASTER_STYLE_GUIDE.md` (the visual authority) and
+`prompts/OPENCODE_STYLE_PROMPT.txt` before planning. The current brief wins.
+Use `templates/educational/shot-list.md` and `templates/educational/build_spec.py`.
+Start on contact, preserve changes across views and show the working result.
+Keep existing films and other genres unchanged. Reuse Python-controlled
+Remotion (`remotion-entry/`) or legacy Pillow comedy. Stages 1–2 validate,
+3–4 render and review stills, 5 masters audio, 6 gates and delivers video.
+Stage 7 caches, concurrency and thermal safeguards apply to Stage 8. No new engine.
+Before drawing new artwork or building animation components, search the audited
+catalog: `python3 remotion-entry/src/educational/external/search_assets.py <query>`
+(add `--type components`). Reuse suitable assets/components with required attribution
+(`remotion-entry/src/educational/external/ATTRIBUTION.md` and `LICENSES/`); reuse
+only when it serves the subject and never sacrifice visual quality. After editing
+the vendored tree, run `python3 remotion-entry/src/educational/external/validate_assets.py`
+and the educational tests in `remotion-entry/`.
 
 ## Canonical production workflow
 

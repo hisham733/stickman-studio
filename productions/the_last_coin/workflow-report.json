@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-28T15:24:12.031+00:00",
+  "generated_at": "2026-12-28T15:40:31.549+00:00",
   "ok": true,
   "derived_not_authoritative": true,
   "production": {
@@ -29,6 +29,13 @@
     },
     "delivery_artifacts": [
       {
+        "kind": "production_report",
+        "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/reports/production-report.json",
+        "exists": true,
+        "verified": false,
+        "source": "workflow_status.video_status"
+      },
+      {
         "kind": "audio_handoff",
         "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/audio_master/audio-handoff.json",
         "exists": true,
@@ -39,15 +46,15 @@
       {
         "kind": "review_ledger",
         "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/review-ledger.json",
-        "exists": false,
-        "verified": false,
+        "exists": true,
+        "verified": true,
         "source": "workflow_status.review_status.ledger_path"
       },
       {
         "kind": "contact_sheet_report",
         "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/reports/stage3-run-2-20261228T152304-a8b9d70f/contact-sheet.json",
         "exists": true,
-        "verified": false,
+        "verified": true,
         "source": "workflow_status.review_status.contact_sheet_report"
       },
       {
@@ -66,37 +73,36 @@
       }
     ]
   },
-  "current_stage": "review",
+  "current_stage": "production",
   "completed_stages": [
     "spec",
     "stills",
+    "review",
     "audio"
   ],
   "pending_operations": [
-    "review_approvals",
     "finalize",
     "verify_delivery"
   ],
   "blockers": [
     {
-      "stage": "review",
-      "code": "review_pending",
-      "message": "8 frame(s) still require visual review and approval",
+      "stage": "production",
+      "code": "thermal_aborted",
+      "message": "Production render was aborted by thermal protection; it is never retried automatically",
       "severity": "error"
     }
   ],
   "review": {
-    "status": "needs_review",
+    "status": "completed",
     "counts": {
-      "approved": 0,
+      "approved": 8,
       "rejected": 0,
-      "needs_review": 8,
+      "needs_review": 0,
       "approval_stale": 0,
       "unavailable": 0,
       "total": 8
     },
-    "approved_frames": [],
-    "pending_frames": [
+    "approved_frames": [
       22,
       68,
       112,
@@ -106,6 +112,7 @@
       256,
       299
     ],
+    "pending_frames": [],
     "stale_frames": [],
     "rejected_frames": [],
     "review_root": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review",
@@ -119,19 +126,19 @@
     "rebuilt_review_pages": 1,
     "reused_review_pages": 0,
     "approvals": {
-      "approved": 0,
+      "approved": 8,
       "rejected": 0,
-      "pending": 8,
+      "pending": 0,
       "stale": 0,
-      "needs_review": 8,
+      "needs_review": 0,
       "unavailable": 0,
       "total": 8
     },
     "preview_ranges": [],
     "review_coverage": {
-      "approved_fraction": 0.0,
+      "approved_fraction": 1.0,
       "selected_frames": 8,
-      "approved_frames": 0,
+      "approved_frames": 8,
       "planned_selected_frames": 9,
       "motion_coverage_fraction": 0.0,
       "stills_do_not_verify_motion": true
@@ -181,17 +188,8 @@
         "priority": "existing_verified_artifacts_then_contact_sheet_before_motion_preview"
       },
       "missing_or_stale_reviews": {
-        "review_status": "needs_review",
-        "pending_frames": [
-          22,
-          68,
-          112,
-          138,
-          186,
-          226,
-          256,
-          299
-        ],
+        "review_status": "completed",
+        "pending_frames": [],
         "stale_frames": [],
         "rejected_frames": [],
         "missing_selected_frames": [
@@ -199,9 +197,9 @@
         ],
         "stale_review": false,
         "counts": {
-          "approved": 0,
+          "approved": 8,
           "rejected": 0,
-          "needs_review": 8,
+          "needs_review": 0,
           "approval_stale": 0,
           "unavailable": 0,
           "total": 8
@@ -221,7 +219,17 @@
           256,
           299
         ],
-        "changed_or_pending_review_frames": [
+        "changed_or_pending_review_frames": [],
+        "preserve_existing_stills": true,
+        "reuse_incremental_still_cache": true,
+        "reuse_review_page_cache": true
+      },
+      "targeted_affected_pages": {
+        "affected_pages": [],
+        "rebuild_scope": "only pages whose tile inputs changed"
+      },
+      "preserved_approvals": {
+        "approved_frames": [
           22,
           68,
           112,
@@ -231,33 +239,7 @@
           256,
           299
         ],
-        "preserve_existing_stills": true,
-        "reuse_incremental_still_cache": true,
-        "reuse_review_page_cache": true
-      },
-      "targeted_affected_pages": {
-        "affected_pages": [
-          {
-            "page_index": 1,
-            "frames": [
-              22,
-              68,
-              112,
-              138,
-              186,
-              226,
-              256,
-              299
-            ],
-            "reason": "pending_or_stale_review_frames",
-            "targeted_rebuild_only_if_page_content_changes": true
-          }
-        ],
-        "rebuild_scope": "only pages whose tile inputs changed"
-      },
-      "preserved_approvals": {
-        "approved_frames": [],
-        "approved_count": 0,
+        "approved_count": 8,
         "preserve_valid_approvals": true,
         "approval_identity_version": "2.0"
       },
@@ -298,51 +280,51 @@
     "issues": []
   },
   "video": {
-    "status": "pending",
+    "status": "thermal_aborted",
     "delivery_verified": false,
-    "delivery_status": "pending",
+    "delivery_status": "blocked",
     "output_path": null,
     "output_sha256": null,
     "output_size_bytes": null,
     "verification_source": null,
-    "production_run_dir": null,
-    "production_report_path": null,
+    "production_run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run",
+    "production_report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/reports/production-report.json",
     "production_manifest_path": null,
     "video_reused": null,
-    "thermal_aborted": false,
+    "thermal_aborted": true,
     "stale": false,
     "video_cache": null,
     "remux_cache": null
   },
   "timing": {
-    "stage6_seconds": null,
-    "automated_processing_seconds": null,
+    "stage6_seconds": 18.737208,
+    "automated_processing_seconds": 18.737208,
     "human_authoring_seconds": null,
     "human_review_seconds": null,
     "total_production_seconds": null,
-    "video_render_measured": null
+    "video_render_measured": true
   },
   "performance": {
     "production_wall_seconds": {
-      "value": null,
+      "value": 18.737208,
       "unit": "seconds",
-      "kind": "unavailable",
-      "source": "stage6 production-report timing",
-      "note": "no completed or partial Stage 6 timing report"
+      "kind": "measured",
+      "source": "stage6 production-report timing.stage6_seconds",
+      "note": "total production time unavailable; Stage 6 measured wall used"
     },
     "stage6_wall_seconds": {
-      "value": null,
+      "value": 18.737208,
       "unit": "seconds",
-      "kind": "unavailable",
+      "kind": "measured",
       "source": "stage6 production-report timing.stage6_seconds",
-      "note": "evidence unavailable"
+      "note": null
     },
     "automated_processing_seconds": {
-      "value": null,
+      "value": 18.737208,
       "unit": "seconds",
-      "kind": "unavailable",
+      "kind": "derived",
       "source": "stage6 production-report timing.automated_processing_seconds",
-      "note": "evidence unavailable"
+      "note": null
     },
     "authoring_seconds": {
       "value": null,
@@ -359,11 +341,11 @@
       "note": "human review duration was not recorded"
     },
     "review_action_seconds": {
-      "value": null,
+      "value": 0.004801,
       "unit": "seconds",
-      "kind": "unavailable",
-      "source": "review-timing.json",
-      "note": "no recorded review action timing events"
+      "kind": "derived",
+      "source": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/review-timing.json:events.action_elapsed_seconds",
+      "note": "sum of recorded review command action durations"
     },
     "bundling_seconds": {
       "value": 0.0,
@@ -380,16 +362,16 @@
       "note": "measured Stage 3 batch browser startup time when batch path was used"
     },
     "frame_rendering_seconds": {
-      "value": null,
+      "value": 18.617651,
       "unit": "seconds",
-      "kind": "unavailable",
-      "source": "stage6 production-report video_render",
-      "note": "no measured final video rendering timing"
+      "kind": "measured",
+      "source": "stage6 production-report timing.video_render.elapsed_seconds",
+      "note": "Stage 6 video_render stage elapsed"
     },
     "video_render_stage_seconds": {
-      "value": null,
+      "value": 18.617651,
       "unit": "seconds",
-      "kind": "unavailable",
+      "kind": "measured",
       "source": "stage6 production-report timing.video_render.elapsed_seconds",
       "note": "includes bundle preparation/browser startup nested inside Stage 6 render stage"
     },
@@ -415,17 +397,17 @@
       "note": "no remux timing evidence"
     },
     "validation_qa_seconds": {
-      "value": null,
+      "value": 0.066079,
       "unit": "seconds",
-      "kind": "unavailable",
-      "source": "stage6 production-report QA stages",
-      "note": "no measured Stage 6 validation/QA timing"
+      "kind": "derived",
+      "source": "stage6 production-report non-overlapping QA components: gate",
+      "note": "sum of gate/QA/remux validation components; audio remux stage elapsed excluded to avoid nesting"
     },
     "cache_lookup_verification_seconds": {
       "value": 0.0035,
       "unit": "seconds",
       "kind": "derived",
-      "source": "stage3 incremental cache lookup/verification; stage4 page cache lookup/verification",
+      "source": "stage3 incremental cache lookup/verification; stage4 page cache lookup/verification; stage6 video cache lookup/verification; stage6 final mux cache lookup/verification",
       "note": "sum of non-overlapping cache lookup/verification measurements"
     },
     "cache_hits": {
@@ -448,7 +430,11 @@
       "stage3_bundle_lookup": 0.0,
       "stage3_bundle_verification": 0.0,
       "stage4_page_cache_lookup": 0.439,
-      "stage4_page_cache_verification": 0.0
+      "stage4_page_cache_verification": 0.0,
+      "stage6_video_cache_lookup": 0.0,
+      "stage6_video_cache_verification": 0.0,
+      "stage6_final_mux_cache_lookup": 0.0,
+      "stage6_final_mux_cache_verification": 0.0
     },
     "graphics_backend": {
       "requested_profile": null,
@@ -470,38 +456,39 @@
       "note": "evidence unavailable"
     },
     "thermal": {
-      "status": null,
+      "status": "aborted",
       "start_temp_c": {
-        "value": null,
+        "value": 53.0,
         "unit": "degrees_c",
-        "kind": "unavailable",
-        "source": "stage6 thermal report",
-        "note": "no thermal report"
+        "kind": "measured",
+        "source": "stage6 production-report thermal",
+        "note": null
       },
       "max_temp_c": {
-        "value": null,
+        "value": 90.0,
         "unit": "degrees_c",
-        "kind": "unavailable",
-        "source": "stage6 thermal report",
-        "note": "no thermal report"
+        "kind": "measured",
+        "source": "stage6 production-report thermal",
+        "note": null
       },
       "end_temp_c": {
-        "value": null,
+        "value": 90.0,
         "unit": "degrees_c",
-        "kind": "unavailable",
-        "source": "stage6 thermal report",
-        "note": "no thermal report"
+        "kind": "measured",
+        "source": "stage6 production-report thermal",
+        "note": null
       },
       "interruptions": {
-        "value": null,
+        "value": 1,
         "unit": "count",
-        "kind": "unavailable",
-        "source": "stage6 thermal report",
-        "note": "evidence unavailable"
+        "kind": "measured",
+        "source": "stage6 production-report thermal",
+        "note": null
       },
-      "aborted": null,
-      "source": null,
-      "available": false
+      "abort_reason": "cpu_temperature",
+      "aborted": true,
+      "source": "stage6 production-report thermal",
+      "available": true
     },
     "measurement_notes": [
       "Nested Stage 6 video_render stage time is not added to frame_rendering_seconds.",
@@ -577,86 +564,70 @@
     "production": {
       "id": "the_last_coin",
       "title": "THE LAST COIN",
-      "current_stage": "review",
+      "current_stage": "production",
       "completed_stages": [
         "spec",
         "stills",
+        "review",
         "audio"
       ],
-      "evidence_verification": "partial"
+      "evidence_verification": "failed"
     },
     "remaining_actions": [
-      "review_approvals",
       "finalize",
       "verify_delivery"
     ],
-    "review_blockers": [
+    "review_blockers": [],
+    "failed_validations": [
       {
-        "code": "review_pending",
-        "message": "8 frame(s) still require visual review and approval"
+        "stage": "production",
+        "code": "thermal_aborted",
+        "message": "Production render aborted: cpu_temperature"
       }
     ],
-    "failed_validations": [],
-    "next_action": "Inspect contact sheets and approve or reject selected frames; approval is a human decision and is never automatic. Pending review frames: 22, 68, 112, 138, 186, 226, 256, 299",
-    "next_command": "python -m stickman_studio.pipeline.workflow review /home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin --action status --json",
+    "next_action": "Wait for host cooldown, inspect thermal reports, and explicitly start a new final production run; thermal-aborted runs are not retried.",
+    "next_command": "python -m stickman_studio.pipeline.workflow status /home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin --json",
     "artifacts": {
+      "production_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run/reports/production-report.json",
       "review_ledger": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/review-ledger.json",
       "contact_sheet_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/review/reports/stage3-run-2-20261228T152304-a8b9d70f/contact-sheet.json",
       "stage3_run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2",
       "stage3_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage3-run-2/reports/stills-report.json",
-      "audio_handoff": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/audio_master/audio-handoff.json"
+      "audio_handoff": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/audio_master/audio-handoff.json",
+      "production_run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin/work/stage6-run"
     },
     "review": {
-      "status": "needs_review",
+      "status": "completed",
       "counts": {
-        "approved": 0,
+        "approved": 8,
         "rejected": 0,
-        "needs_review": 8,
+        "needs_review": 0,
         "approval_stale": 0,
         "unavailable": 0,
         "total": 8
       },
-      "pending_frames": [
-        22,
-        68,
-        112,
-        138,
-        186,
-        226,
-        256,
-        299
-      ],
+      "pending_frames": [],
       "stale_frames": [],
       "rejected_frames": [],
       "planned_selected_frames": 9,
       "motion_ranges": 0,
       "initial_contact_sheet_needed": true,
-      "affected_pages": [
-        {
-          "page_index": 1,
-          "frames": [
-            22,
-            68,
-            112,
-            138,
-            186,
-            226,
-            256,
-            299
-          ],
-          "reason": "pending_or_stale_review_frames",
-          "targeted_rebuild_only_if_page_content_changes": true
-        }
-      ],
+      "affected_pages": [],
       "automatic_approval": false
     }
   },
-  "next_recommended_action": "Inspect contact sheets and approve or reject selected frames; approval is a human decision and is never automatic. Pending review frames: 22, 68, 112, 138, 186, 226, 256, 299",
-  "next_valid_command": "python -m stickman_studio.pipeline.workflow review /home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin --action status --json",
+  "next_recommended_action": "Wait for host cooldown, inspect thermal reports, and explicitly start a new final production run; thermal-aborted runs are not retried.",
+  "next_valid_command": "python -m stickman_studio.pipeline.workflow status /home/hisham/Desktop/new_div/stickman-studio/productions/the_last_coin --json",
   "evidence_verification": {
-    "state": "partial",
-    "verified_at": "2026-12-28T15:24:12.031+00:00",
-    "failures": [],
+    "state": "failed",
+    "verified_at": "2026-12-28T15:40:31.549+00:00",
+    "failures": [
+      {
+        "stage": "production",
+        "code": "thermal_aborted",
+        "message": "Production render aborted: cpu_temperature"
+      }
+    ],
     "checks": {
       "spec": {
         "status": "completed",
@@ -667,19 +638,19 @@
         "verified": true
       },
       "review": {
-        "status": "needs_review",
-        "verified": false
+        "status": "completed",
+        "verified": true
       },
       "audio": {
         "status": "completed",
         "verified": true
       },
       "production": {
-        "status": "pending",
+        "status": "thermal_aborted",
         "verified": false
       },
       "delivery": {
-        "status": "pending",
+        "status": "blocked",
         "verified": false
       }
     }
@@ -689,7 +660,7 @@
     "present": true,
     "state": "valid",
     "trusted": true,
-    "generated_at": "2026-12-28T15:24:11.204+00:00",
+    "generated_at": "2026-12-28T15:37:50.271+00:00",
     "derived_not_authoritative": true
   }
 }

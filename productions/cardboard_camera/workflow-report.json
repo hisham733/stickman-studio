@@ -1,0 +1,821 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-28T17:04:39.921+00:00",
+  "ok": true,
+  "derived_not_authoritative": true,
+  "production": {
+    "id": "cardboard_camera",
+    "title": "How Can a Tiny Hole Create an Image?",
+    "root": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera",
+    "canonical_sha256": "da1107af75553a6dcc50182c7e27d196de85f55e42e2530f696c16b8ab003c32",
+    "raw_sha256": "19ccbffca5abb746fc3d09ae61f096c9d65fda8833db74b404b529649661a4de",
+    "production_spec_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/production_spec.json",
+    "studio_production_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/studio_production.json",
+    "shot_manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/shot_manifest.json",
+    "duration_seconds": 60.0,
+    "duration_frames": 1800,
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fps": 30,
+    "shot_count": 28,
+    "scene_count": 7,
+    "counts": {
+      "scenes": 7,
+      "shots": 28,
+      "frames": 1800,
+      "selected_stills": 28
+    },
+    "delivery_artifacts": [
+      {
+        "kind": "final_mp4",
+        "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/deliverables/cardboard_camera.mp4",
+        "exists": true,
+        "verified": true,
+        "sha256": "b505acc5aa544be0f0af28c933662f7d5a57c2602023efc2e10453d16547c4f1",
+        "size_bytes": 11579607,
+        "source": "workflow_status.video_status"
+      },
+      {
+        "kind": "production_report",
+        "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage6-run/reports/production-report.json",
+        "exists": true,
+        "verified": true,
+        "source": "workflow_status.video_status"
+      },
+      {
+        "kind": "production_manifest",
+        "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage6-run/manifest.json",
+        "exists": true,
+        "verified": true,
+        "source": "workflow_status.video_status"
+      },
+      {
+        "kind": "audio_handoff",
+        "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/audio_master/audio-handoff.json",
+        "exists": true,
+        "verified": true,
+        "sha256": "f0c42ec3db9a8bf31836a4542b74253ef017d0c722b6ed72d1bd2f854ff361fe",
+        "source": "workflow_status.audio_status"
+      },
+      {
+        "kind": "review_ledger",
+        "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/review/review-ledger.json",
+        "exists": true,
+        "verified": true,
+        "source": "workflow_status.review_status.ledger_path"
+      },
+      {
+        "kind": "contact_sheet_report",
+        "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/review/reports/stage3-run-2-20261228T162125-7d669a24/contact-sheet.json",
+        "exists": true,
+        "verified": true,
+        "source": "workflow_status.review_status.contact_sheet_report"
+      },
+      {
+        "kind": "stage3_run_dir",
+        "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage3-run-2",
+        "exists": true,
+        "verified": true,
+        "source": "workflow_status.stages.stills.run_dir"
+      },
+      {
+        "kind": "stage3_report",
+        "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage3-run-2/reports/stills-report.json",
+        "exists": true,
+        "verified": true,
+        "source": "workflow_status.stages.stills.report_path"
+      }
+    ]
+  },
+  "current_stage": "completed",
+  "completed_stages": [
+    "spec",
+    "stills",
+    "review",
+    "audio",
+    "production",
+    "delivery"
+  ],
+  "pending_operations": [],
+  "blockers": [],
+  "review": {
+    "status": "completed",
+    "counts": {
+      "approved": 28,
+      "rejected": 0,
+      "needs_review": 0,
+      "approval_stale": 0,
+      "unavailable": 0,
+      "total": 28
+    },
+    "approved_frames": [
+      19,
+      65,
+      130,
+      185,
+      245,
+      291,
+      329,
+      385,
+      442,
+      495,
+      564,
+      619,
+      675,
+      736,
+      789,
+      850,
+      914,
+      967,
+      1038,
+      1127,
+      1216,
+      1316,
+      1410,
+      1480,
+      1563,
+      1626,
+      1694,
+      1770
+    ],
+    "pending_frames": [],
+    "stale_frames": [],
+    "rejected_frames": [],
+    "review_root": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/review",
+    "ledger_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/review/review-ledger.json",
+    "contact_sheet_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/review/reports/stage3-run-2-20261228T162125-7d669a24/contact-sheet.json",
+    "stale": false,
+    "requested_stills": 28,
+    "newly_rendered_stills": 28,
+    "reused_stills": 0,
+    "stills_metrics_source": "stage3 report incremental",
+    "rebuilt_review_pages": 3,
+    "reused_review_pages": 0,
+    "approvals": {
+      "approved": 28,
+      "rejected": 0,
+      "pending": 0,
+      "stale": 0,
+      "needs_review": 0,
+      "unavailable": 0,
+      "total": 28
+    },
+    "preview_ranges": [],
+    "review_coverage": {
+      "approved_fraction": 1.0,
+      "selected_frames": 28,
+      "approved_frames": 28,
+      "planned_selected_frames": 30,
+      "motion_coverage_fraction": 0.0,
+      "stills_do_not_verify_motion": true
+    },
+    "planning": {
+      "available": true,
+      "selected_frames": [
+        0,
+        19,
+        65,
+        130,
+        185,
+        245,
+        291,
+        329,
+        385,
+        442,
+        495,
+        564,
+        619,
+        675,
+        736,
+        789,
+        850,
+        914,
+        967,
+        1038,
+        1127,
+        1216,
+        1316,
+        1410,
+        1480,
+        1563,
+        1626,
+        1694,
+        1770,
+        1799
+      ],
+      "selected_count": 30,
+      "explicit_frames_preserved": [
+        19,
+        65,
+        130,
+        185,
+        245,
+        291,
+        329,
+        385,
+        442,
+        495,
+        564,
+        619,
+        675,
+        736,
+        789,
+        850,
+        914,
+        967,
+        1038,
+        1127,
+        1216,
+        1316,
+        1410,
+        1480,
+        1563,
+        1626,
+        1694,
+        1770
+      ],
+      "duplicates_eliminated": 28,
+      "category_counts": {
+        "establishing_shots": 0,
+        "character_introductions": 0,
+        "important_actions": 0,
+        "key_poses": 0,
+        "camera_movement": 0,
+        "scene_transitions": 0,
+        "caption_readability": 0,
+        "reveal_moments": 0,
+        "high_complexity_scenes": 0,
+        "first_and_final_states": 2
+      },
+      "initial_contact_sheets": {
+        "needed": true,
+        "present": true,
+        "reused": false,
+        "page_count": 3,
+        "priority": "existing_verified_artifacts_then_contact_sheet_before_motion_preview"
+      },
+      "missing_or_stale_reviews": {
+        "review_status": "completed",
+        "pending_frames": [],
+        "stale_frames": [],
+        "rejected_frames": [],
+        "missing_selected_frames": [
+          0,
+          1799
+        ],
+        "stale_review": false,
+        "counts": {
+          "approved": 28,
+          "rejected": 0,
+          "needs_review": 0,
+          "approval_stale": 0,
+          "unavailable": 0,
+          "total": 28
+        }
+      },
+      "incremental_changed_frame_regeneration": {
+        "frames_requiring_stills": [
+          0,
+          1799
+        ],
+        "existing_stage3_frames": [
+          19,
+          65,
+          130,
+          185,
+          245,
+          291,
+          329,
+          385,
+          442,
+          495,
+          564,
+          619,
+          675,
+          736,
+          789,
+          850,
+          914,
+          967,
+          1038,
+          1127,
+          1216,
+          1316,
+          1410,
+          1480,
+          1563,
+          1626,
+          1694,
+          1770
+        ],
+        "changed_or_pending_review_frames": [],
+        "preserve_existing_stills": true,
+        "reuse_incremental_still_cache": true,
+        "reuse_review_page_cache": true
+      },
+      "targeted_affected_pages": {
+        "affected_pages": [],
+        "rebuild_scope": "only pages whose tile inputs changed"
+      },
+      "preserved_approvals": {
+        "approved_frames": [
+          19,
+          65,
+          130,
+          185,
+          245,
+          291,
+          329,
+          385,
+          442,
+          495,
+          564,
+          619,
+          675,
+          736,
+          789,
+          850,
+          914,
+          967,
+          1038,
+          1127,
+          1216,
+          1316,
+          1410,
+          1480,
+          1563,
+          1626,
+          1694,
+          1770
+        ],
+        "approved_count": 28,
+        "preserve_valid_approvals": true,
+        "approval_identity_version": "2.0"
+      },
+      "motion_review": {
+        "merged_range_count": 0,
+        "ranges": [],
+        "coverage_fraction": 0.0,
+        "targeted_previews": {
+          "supported": false,
+          "commands": [],
+          "reason": "No partial-range preview command is wired in the existing renderer."
+        },
+        "full_preview": {
+          "recommended": false,
+          "reasons": [],
+          "supported": false,
+          "command": null,
+          "note": "Full final rendering remains Stage 6 workflow finalize after still approval and validated audio handoff; no separate full preview CLI is wired."
+        },
+        "suggested_static_check_frames": [],
+        "stills_do_not_verify_motion": true,
+        "motion_quality_claimed": false
+      },
+      "automatic_approval": false,
+      "requires_human_decision": true
+    }
+  },
+  "audio": {
+    "status": "completed",
+    "handoff_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/audio_master/audio-handoff.json",
+    "handoff_sha256": "f0c42ec3db9a8bf31836a4542b74253ef017d0c722b6ed72d1bd2f854ff361fe",
+    "validation_status": "passed",
+    "delivery_codec": "aac",
+    "aac_ready": true,
+    "aac_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/audio-cache/masters/entries/dd/dd4153bc43e39c6a221e0137122ed1009d77d9905c066d8dff38ed525b70d29e/delivery.m4a",
+    "aac_sha256": "ab433089e256ae00b434b92c18c4bf118889116257e2079155845659423db09d",
+    "plan_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/audio_sources/audio_plan.json",
+    "issues": []
+  },
+  "video": {
+    "status": "completed",
+    "delivery_verified": true,
+    "delivery_status": "completed",
+    "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/deliverables/cardboard_camera.mp4",
+    "output_sha256": "b505acc5aa544be0f0af28c933662f7d5a57c2602023efc2e10453d16547c4f1",
+    "output_size_bytes": 11579607,
+    "verification_source": "stage6_production",
+    "production_run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage6-run",
+    "production_report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage6-run/reports/production-report.json",
+    "production_manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage6-run/manifest.json",
+    "video_reused": false,
+    "thermal_aborted": false,
+    "stale": false,
+    "video_cache": {
+      "cache_hit": false,
+      "reason": "entry_missing",
+      "schema_version": "1.0",
+      "namespace": "stickman-video-v1",
+      "key": "64e1bdc20ca391f028ebc91cf20095177982b0d436ba9f4fa822270387646e4f",
+      "invalidation_reasons": [],
+      "video_reuse_source": "fresh_render",
+      "render_skipped": false,
+      "render_executed": true,
+      "lookup_ms": 0.235,
+      "verification_ms": 0.0,
+      "bytes_read": 0,
+      "bytes_reused": 0,
+      "bytes_stored": 10344657,
+      "measured": true,
+      "decoded_fingerprint_verified": false,
+      "dependency_complete": true,
+      "missing_dependencies": [],
+      "contract_metrics": {
+        "graphics_probe_ok": true,
+        "graphics_probe_ms": 6141.122,
+        "contract_build_ms": 15057.286,
+        "dependency_complete": true,
+        "missing_dependencies": []
+      },
+      "store": {
+        "stored": true,
+        "reason": "stored",
+        "store_ms": 1142.696,
+        "bytes_written": 10344657
+      },
+      "stored": true,
+      "store_reason": "stored"
+    },
+    "remux_cache": {
+      "cache_hit": false,
+      "reason": "entry_missing",
+      "schema_version": "1.0",
+      "key": "e073f981b1ee8fef55df7e78aa796cc028497ad633682074eb81f90e85482ae5",
+      "remux_reused": false,
+      "remux_executed": true,
+      "lookup_ms": 4.775,
+      "verification_ms": 0.0,
+      "bytes_read": 0,
+      "bytes_reused": 0,
+      "bytes_stored": 11590703,
+      "measured": true,
+      "stored": true,
+      "store_reason": "stored",
+      "store": {
+        "stored": true,
+        "reason": "stored",
+        "store_ms": 662.933,
+        "bytes_written": 11590703
+      }
+    }
+  },
+  "timing": {
+    "stage6_seconds": 2269.144371,
+    "automated_processing_seconds": 2269.144371,
+    "human_authoring_seconds": null,
+    "human_review_seconds": null,
+    "total_production_seconds": null,
+    "video_render_measured": true
+  },
+  "performance": {
+    "production_wall_seconds": {
+      "value": 2269.144371,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "stage6 production-report timing.stage6_seconds",
+      "note": "total production time unavailable; Stage 6 measured wall used"
+    },
+    "stage6_wall_seconds": {
+      "value": 2269.144371,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "stage6 production-report timing.stage6_seconds",
+      "note": null
+    },
+    "automated_processing_seconds": {
+      "value": 2269.144371,
+      "unit": "seconds",
+      "kind": "derived",
+      "source": "stage6 production-report timing.automated_processing_seconds",
+      "note": null
+    },
+    "authoring_seconds": {
+      "value": null,
+      "unit": "seconds",
+      "kind": "unavailable",
+      "source": "stage6 production-report timing.human_authoring_seconds",
+      "note": "human authoring duration was not recorded"
+    },
+    "review_seconds": {
+      "value": null,
+      "unit": "seconds",
+      "kind": "unavailable",
+      "source": "review-timing / stage6 timing",
+      "note": "human review duration was not recorded"
+    },
+    "review_action_seconds": {
+      "value": 0.012968,
+      "unit": "seconds",
+      "kind": "derived",
+      "source": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/review/review-timing.json:events.action_elapsed_seconds",
+      "note": "sum of recorded review command action durations"
+    },
+    "bundling_seconds": {
+      "value": 33.060776,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "stage3 report cache.bundle_build_ms",
+      "note": "Stage 3 measured bundle build time; Stage 6 bundle timing is not persisted in its production report"
+    },
+    "browser_startup_seconds": {
+      "value": 2.032072,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "stage3 report cache.browser_startup_ms",
+      "note": "measured Stage 3 batch browser startup time when batch path was used"
+    },
+    "frame_rendering_seconds": {
+      "value": 1977.419723,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "stage6 production-report video.elapsed_seconds",
+      "note": "final video frame render command elapsed; excludes still previews"
+    },
+    "video_render_stage_seconds": {
+      "value": 1990.642737,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "stage6 production-report timing.video_render.elapsed_seconds",
+      "note": "includes bundle preparation/browser startup nested inside Stage 6 render stage"
+    },
+    "still_rendering_seconds": {
+      "value": 204.774248,
+      "unit": "seconds",
+      "kind": "derived",
+      "source": "stage3 render_still attempts/stages (sum; may overlap under concurrency)",
+      "note": "measured per-attempt sum; overlapping concurrent attempts are not wall time"
+    },
+    "audio_processing_seconds": {
+      "value": 10.024635,
+      "unit": "seconds",
+      "kind": "derived",
+      "source": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage5-report/audio-master-report.json:timing.validation+mixing+master_generation+post_encode_validation",
+      "note": "sum of measured, non-overlapping Stage 5 top-level timing blocks"
+    },
+    "remux_seconds": {
+      "value": 0.498442,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "stage6 production-report remux.remux_elapsed_seconds",
+      "note": null
+    },
+    "validation_qa_seconds": {
+      "value": 253.851768,
+      "unit": "seconds",
+      "kind": "derived",
+      "source": "stage6 production-report non-overlapping QA components: gate, video_only_qa, final_qa, remux_post_validation, remux_integrity",
+      "note": "sum of gate/QA/remux validation components; audio remux stage elapsed excluded to avoid nesting"
+    },
+    "cache_lookup_verification_seconds": {
+      "value": 0.204251,
+      "unit": "seconds",
+      "kind": "derived",
+      "source": "stage3 incremental cache lookup/verification; stage4 page cache lookup/verification; stage6 video cache lookup/verification; stage6 final mux cache lookup/verification",
+      "note": "sum of non-overlapping cache lookup/verification measurements"
+    },
+    "cache_hits": {
+      "value": 0,
+      "unit": "count",
+      "kind": "measured",
+      "source": "stage3 still cache hits; stage4 reuse page cache",
+      "note": null
+    },
+    "cache_misses": {
+      "value": 33,
+      "unit": "count",
+      "kind": "measured",
+      "source": "stage3 newly rendered stills; stage4 rebuilt pages; stage6 video cache miss; stage6 final mux cache miss",
+      "note": null
+    },
+    "cache_components_ms": {
+      "stage3_still_cache_lookup": 198.071,
+      "stage3_still_cache_verification": 0.0,
+      "stage3_bundle_lookup": 0.239,
+      "stage3_bundle_verification": 0.0,
+      "stage4_page_cache_lookup": 0.931,
+      "stage4_page_cache_verification": 0.0,
+      "stage6_video_cache_lookup": 0.235,
+      "stage6_video_cache_verification": 0.0,
+      "stage6_final_mux_cache_lookup": 4.775,
+      "stage6_final_mux_cache_verification": 0.0
+    },
+    "graphics_backend": {
+      "requested_profile": "deterministic",
+      "requested_output_policy": "pixel_locked",
+      "resolved_profile": "deterministic",
+      "backend": "swiftshader",
+      "vendor": "SwiftShader",
+      "gl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+      "hardware_accelerated": false,
+      "fallback_reason": null,
+      "source": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage6-run/reports/graphics.json",
+      "available": true
+    },
+    "effective_concurrency": {
+      "value": 1,
+      "unit": "workers",
+      "kind": "measured",
+      "source": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage6-run/reports/concurrency.json",
+      "note": null
+    },
+    "thermal": {
+      "status": "ok",
+      "start_temp_c": {
+        "value": 54.0,
+        "unit": "degrees_c",
+        "kind": "measured",
+        "source": "stage6 production-report thermal",
+        "note": null
+      },
+      "max_temp_c": {
+        "value": 87.0,
+        "unit": "degrees_c",
+        "kind": "measured",
+        "source": "stage6 production-report thermal",
+        "note": null
+      },
+      "end_temp_c": {
+        "value": 55.0,
+        "unit": "degrees_c",
+        "kind": "measured",
+        "source": "stage6 production-report thermal",
+        "note": null
+      },
+      "interruptions": {
+        "value": 0,
+        "unit": "count",
+        "kind": "measured",
+        "source": "stage6 production-report thermal",
+        "note": null
+      },
+      "abort_reason": null,
+      "aborted": false,
+      "source": "stage6 production-report thermal",
+      "available": true
+    },
+    "measurement_notes": [
+      "Nested Stage 6 video_render stage time is not added to frame_rendering_seconds.",
+      "Still rendering attempt sums may overlap under concurrency and are not wall time.",
+      "Audio processing uses Stage 5 non-overlapping top-level measured blocks.",
+      "Validation/QA time sums Stage 6 gate, video QA, final QA and remux validation components without adding the enclosing audio_remux stage.",
+      "Missing or unmeasured values are null/unavailable; no estimate is fabricated."
+    ]
+  },
+  "agent_usage": {
+    "available": false,
+    "source": null,
+    "model_identifier": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "request_count": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "input_tokens": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "cache_read_tokens": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "cache_write_tokens": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "output_tokens": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "reasoning_tokens": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "tool_call_count": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "unattributed_elapsed_seconds": {
+      "value": null,
+      "kind": "unavailable",
+      "source": null,
+      "note": "no authorized agent usage evidence file found"
+    },
+    "billing_note": "Recorded token counts are cumulative usage evidence only; they are not subscription quota usage or provider billing.",
+    "external_access": false
+  },
+  "summary": {
+    "schema_version": "1.0",
+    "derived_not_authoritative": true,
+    "production": {
+      "id": "cardboard_camera",
+      "title": "How Can a Tiny Hole Create an Image?",
+      "current_stage": "completed",
+      "completed_stages": [
+        "spec",
+        "stills",
+        "review",
+        "audio",
+        "production",
+        "delivery"
+      ],
+      "evidence_verification": "verified"
+    },
+    "remaining_actions": [],
+    "review_blockers": [],
+    "failed_validations": [],
+    "next_action": "Production delivery is verified; no further render is required.",
+    "next_command": "python -m stickman_studio.pipeline.workflow report /home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera --json",
+    "artifacts": {
+      "final_mp4": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/deliverables/cardboard_camera.mp4",
+      "production_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage6-run/reports/production-report.json",
+      "production_manifest": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage6-run/manifest.json",
+      "review_ledger": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/review/review-ledger.json",
+      "contact_sheet_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/review/reports/stage3-run-2-20261228T162125-7d669a24/contact-sheet.json",
+      "stage3_run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage3-run-2",
+      "stage3_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage3-run-2/reports/stills-report.json",
+      "audio_handoff": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/audio_master/audio-handoff.json",
+      "production_run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/work/stage6-run"
+    },
+    "review": {
+      "status": "completed",
+      "counts": {
+        "approved": 28,
+        "rejected": 0,
+        "needs_review": 0,
+        "approval_stale": 0,
+        "unavailable": 0,
+        "total": 28
+      },
+      "pending_frames": [],
+      "stale_frames": [],
+      "rejected_frames": [],
+      "planned_selected_frames": 30,
+      "motion_ranges": 0,
+      "initial_contact_sheet_needed": true,
+      "affected_pages": [],
+      "automatic_approval": false
+    }
+  },
+  "next_recommended_action": "Production delivery is verified; no further render is required.",
+  "next_valid_command": "python -m stickman_studio.pipeline.workflow report /home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera --json",
+  "evidence_verification": {
+    "state": "verified",
+    "verified_at": "2026-12-28T17:04:39.921+00:00",
+    "failures": [],
+    "checks": {
+      "spec": {
+        "status": "completed",
+        "verified": true
+      },
+      "stills": {
+        "status": "completed",
+        "verified": true
+      },
+      "review": {
+        "status": "completed",
+        "verified": true
+      },
+      "audio": {
+        "status": "completed",
+        "verified": true
+      },
+      "production": {
+        "status": "completed",
+        "verified": true
+      },
+      "delivery": {
+        "status": "completed",
+        "verified": true
+      }
+    }
+  },
+  "persisted_status": {
+    "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/cardboard_camera/workflow-status.json",
+    "present": true,
+    "state": "valid",
+    "trusted": true,
+    "generated_at": "2026-12-28T17:04:13.987+00:00",
+    "derived_not_authoritative": true
+  }
+}

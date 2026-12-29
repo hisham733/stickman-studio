@@ -1,0 +1,8 @@
+{
+  "sample_rate": 48000,
+  "channels": 2,
+  "duration_seconds": 60.0,
+  "premaster_peak_dbfs": -3.1,
+  "premaster_rms_dbfs": -24.45,
+  "notes": "Original synthesized lo-fi music bed (96 BPM, F major) + foley aligned to the 28 shots."
+}

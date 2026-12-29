@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.stage2-tests.json",
+  "compilerOptions": {
+    "noUnusedLocals": true,
+    "outDir": ".cache/educational-tests"
+  },
+  "include": ["src/studio", "src/educational", "tests/educational.test.tsx", "tests/educational-external.test.tsx"]
+}

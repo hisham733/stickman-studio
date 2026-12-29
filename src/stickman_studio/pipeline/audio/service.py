@@ -49,6 +49,7 @@ from .models import (
     AudioProfile,
     AudioRemuxReport,
     AudioRemuxRequest,
+    AudioSilenceWindow,
     AudioTimeline,
     AudioTimingBreakdown,
     AudioToolConfig,
@@ -722,6 +723,9 @@ def build_validated_master(request: AudioMasterRequest) -> AudioMasterReport:
             aac_size_bytes=cached.aac_size_bytes,
             wav_validation=warm_wav_validation,
             aac_validation=warm_aac_validation,
+            allowed_silence_windows=(
+                plan.allowed_silence_windows if plan is not None else ()
+            ),
         )
         handoff_path = _write_handoff_checked(request, report_dir, handoff)
         report = AudioMasterReport(
@@ -966,6 +970,9 @@ def build_validated_master(request: AudioMasterRequest) -> AudioMasterReport:
                 aac_size_bytes=final_aac_size,
                 wav_validation=wav_validation,
                 aac_validation=aac_validation,
+                allowed_silence_windows=(
+                    plan.allowed_silence_windows if plan is not None else ()
+                ),
             )
             final_handoff_path = str(_write_handoff_checked(request, report_dir, handoff))
         report = AudioMasterReport(
@@ -1011,12 +1018,14 @@ def _build_handoff(
     aac_size_bytes: int | None,
     wav_validation: AudioValidationReport,
     aac_validation: AudioValidationReport | None,
+    allowed_silence_windows: tuple[AudioSilenceWindow, ...] = (),
 ) -> AudioHandoff:
     final_metrics = aac_validation.metrics if aac_validation is not None else wav_validation.metrics
     return AudioHandoff(
         handoff_id=master_key[:24],
         status=status,
         plan_digest=plan_digest,
+        allowed_silence_windows=allowed_silence_windows,
         profile=profile,
         toolchain_fingerprint=toolchain_fingerprint,
         master_key=master_key,

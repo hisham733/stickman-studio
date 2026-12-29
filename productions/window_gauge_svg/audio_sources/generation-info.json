@@ -1,0 +1,38 @@
+{
+  "sample_rate": 48000,
+  "channels": 2,
+  "sample_format": "pcm_s16le",
+  "generator": "audio_sources/generate_audio.py",
+  "deterministic_seed": 20261229,
+  "stems": {
+    "cut": {
+      "file": "cut.wav",
+      "duration_seconds": 1.5,
+      "peak_dbfs": -7.54,
+      "rms_dbfs": -22.38,
+      "scale": 0.6573
+    },
+    "plug_release": {
+      "file": "plug_release.wav",
+      "duration_seconds": 0.55,
+      "peak_dbfs": -7.97,
+      "rms_dbfs": -26.36,
+      "scale": 1.0
+    },
+    "insertion": {
+      "file": "insertion.wav",
+      "duration_seconds": 0.72,
+      "peak_dbfs": -7.54,
+      "rms_dbfs": -24.79,
+      "scale": 0.6001
+    },
+    "water_fill": {
+      "file": "water_fill.wav",
+      "duration_seconds": 2.8,
+      "peak_dbfs": -12.59,
+      "rms_dbfs": -28.42,
+      "scale": 1.0
+    }
+  },
+  "generation_seconds": 0.0768
+}

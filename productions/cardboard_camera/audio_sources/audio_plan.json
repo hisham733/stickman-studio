@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "timeline": {
+    "duration_seconds": 60,
+    "fps": 30,
+    "frame_count": 1800
+  },
+  "cues": [
+    {
+      "cue_id": "glass_and_wood",
+      "kind": "music",
+      "path": "glass_and_wood.wav",
+      "start_seconds": 0,
+      "duration_seconds": 60,
+      "gain_db": 0,
+      "loop": false
+    },
+    {
+      "cue_id": "foley",
+      "kind": "sfx",
+      "path": "foley.wav",
+      "start_seconds": 0,
+      "duration_seconds": 60,
+      "gain_db": 0,
+      "loop": false
+    },
+    {
+      "cue_id": "room_and_garden",
+      "kind": "sfx",
+      "path": "room_and_garden.wav",
+      "start_seconds": 0,
+      "duration_seconds": 60,
+      "gain_db": 0,
+      "loop": false
+    }
+  ],
+  "allowed_silence_windows": [],
+  "voice_overlap_policy": {
+    "mode": "allow",
+    "max_overlap_seconds": 0,
+    "allowed_pairs": []
+  },
+  "scene_voice_overlap_policies": {}
+}

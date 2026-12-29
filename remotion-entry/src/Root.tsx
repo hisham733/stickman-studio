@@ -33,6 +33,9 @@ import {
 } from "./studio";
 import "./flexora/register";
 import "./the-last-coin/register";
+import "./cardboard-camera/register";
+import "./shoebox-projector/register";
+import "./educational/register";
 
 export const RemotionRoot: React.FC = () => {
   return (

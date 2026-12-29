@@ -1,0 +1,7 @@
+For any new Stickman Studio educational production, read AGENTS.md and docs/MASTER_STYLE_GUIDE.md before planning. The guide is the single visual authority. Follow the current brief wherever it overrides a default. Ask for the topic if missing. Leave prior films and other genres unchanged.
+
+Before creating new artwork or animation components, search the audited external catalog with `python3 remotion-entry/src/educational/external/search_assets.py <query>` (add `--type components`) and reuse suitable assets/components with the attribution listed in `remotion-entry/src/educational/external/ATTRIBUTION.md`; reuse only when it serves the brief without sacrificing visual quality.
+
+Complete templates/educational/shot-list.md first. Record the operation, contact point, visible result, view and caption at each time. Use templates/educational/build_spec.py from a production-local builder. Apply the guide's opening, continuity and working-result checks. Use original content and sound; never copy the reference soundtrack.
+
+Follow docs/PRODUCTION_QUICKSTART.md. Keep the Studio workflow, caches, explicit human approvals and thermal safeguards. Avoid competing renders. Check before, during and after contact, first and last frames and transitions between views. Use a contact sheet before motion review. Stills cannot validate motion. Report all unverified checks. Respect the requested scope; no commits or final rendering without authorization.
