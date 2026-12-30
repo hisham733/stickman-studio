@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "verified": [
+    {
+      "template": "educational-tabletop",
+      "composition": "StudioPreview",
+      "status": "verified",
+      "scope": "eligible multi-frame educational review runs",
+      "evidence_single_frame_run": "productions/how_gears_work/work/stage3-run-15",
+      "evidence_batch_run": "productions/how_gears_work/work/stage3-run-17",
+      "comparison": "SHA-256 of every rendered still, single-frame path versus batch path",
+      "frames_compared": 20,
+      "sha256_mismatches": 0,
+      "frame_sha256": {
+        "0": "99b2aa7f35b27541323138f39d3cc1b6cd2735dd8008d49336431a397ee44c40",
+        "45": "47c8a05f982f18302f492aab990ad895757ccc2e0123b4abfdca8a6bf1f13a32",
+        "89": "2db7e2618be0b42be74a0eef1ee138941564ff3140dbf959ab7f6c587af41ae3",
+        "90": "d32dfe05c9d824c799fcf2ac1ada7822ee7b05d9f92a952e495394fe602dd9b2",
+        "106": "48097bdd8bcdb2443569cc5d8c60368f9ad6f75c013b31955bafeada83d4a217",
+        "124": "4fdac045445b01b82674ff899109188740e1c201c520e668156da66c9a20e4e1",
+        "179": "88e0a71dda6b2e274e800a1f165a11e10fdcbf835e7163982eccc6be9a94def1",
+        "180": "8e08ce23c3dd0349a25ab32dd6e3275aa9a69bf449bfe6d2ae28bbf9923dc4b7",
+        "220": "646fea696e395c5641e6193c1abb585a9773b9e2ff0a509745ca1e66593a12c1",
+        "260": "8eddc5f554049f76984caea2c1a6e1b76f8c99c6efb262d065afdf7e6ae8ffc2",
+        "299": "8eb776d1937b2d02e75ac484246840f4b70f1e5f664571ff3794356d07e4d9ae",
+        "300": "085c04bb953311fbf4e4bc35156bac119217654fbb42276cb0fe15cda9a96ca2",
+        "325": "7bcac5b62aaf39d00588eeb29e43720788dc7fa3974807c940c28f6b6c531e5a",
+        "350": "5a060469d5857c4ca0986cd0d29d9ef2d653225611cd87cabc88365a3d256f8e",
+        "375": "7a736432fc39d7dceb535190ed701f2cdeb497612a4fce3abb3eadcc7df52380",
+        "389": "99ee255fb6345c8dec0a8a49695b28c8634af9efe698437bebb5af2e6db86950",
+        "390": "7a768ec14c5978c0cb08d3463b5c61d3c9dfc9fd682a44d001a513c94074d29d",
+        "410": "6824964c4614d561cc247517846fbd76a4738d232054d15db62dd3163ad4b898",
+        "430": "02e79a52e8f3938047896c54b306cb79ddde41053de7c4825df38be688259bc1",
+        "449": "0de1191b53700f790d4c2b46c4d4350cb619b85acc7a7263cf643c921a504d42"
+      }
+    }
+  ]
+}

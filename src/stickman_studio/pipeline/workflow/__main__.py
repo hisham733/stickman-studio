@@ -61,6 +61,12 @@ def _add_execution(parser: argparse.ArgumentParser) -> None:
         action="store_true",
         help="Start a new immutable run instead of resuming a stale run",
     )
+    parser.add_argument(
+        "--authorize-thermal-retry",
+        action="store_true",
+        help="Explicit human authorization to render again after a thermal-aborted run "
+        "(wait for cooldown and use a new run)",
+    )
 
 
 def _add_review_common(parser: argparse.ArgumentParser) -> None:
@@ -79,7 +85,13 @@ def _add_stills_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--concurrency-profile", default="manual")
     parser.add_argument("--concurrency-history", type=Path, default=None)
     parser.add_argument("--thermal-protection", action="store_true")
-    parser.add_argument("--batch-stills", action="store_true")
+    batch_group = parser.add_mutually_exclusive_group()
+    batch_group.add_argument("--batch-stills", action="store_true")
+    batch_group.add_argument(
+        "--no-batch-stills",
+        action="store_true",
+        help="Disable automatic batch preference and use the per-job still path",
+    )
     parser.add_argument("--batch-helper-script", type=Path, default=None)
     parser.add_argument("--bundle-cache-dir", type=Path, default=None)
     parser.add_argument("--no-bundle-cache", dest="disable_bundle_cache", action="store_true")

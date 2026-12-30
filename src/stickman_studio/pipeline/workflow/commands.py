@@ -35,6 +35,11 @@ from .reporting import (
     build_review_planning,
     render_report_markdown,
 )
+from .stills_policy import (
+    find_case_insensitive_stem_collisions,
+    resolve_batch_stills_decision,
+    validate_output_path,
+)
 from .status import (
     WORKFLOW_STATUS_SCHEMA_VERSION,
     build_workflow_status,
@@ -72,8 +77,9 @@ ACTIVE_OPT_IN_FEATURES: dict[str, dict[str, str]] = {
         "detail": "execution-only bundle reuse with entry fallback",
     },
     "batch_stills": {
-        "status": "opt_in_unverified_real_equivalence",
-        "detail": "requires --batch-stills; per-job path stays default pending visual validation",
+        "status": "opt_in_verified_educational_auto",
+        "detail": "auto-preferred for verified multi-frame educational StudioPreview reviews; "
+        "all other runs keep the per-job default or require explicit --batch-stills",
     },
     "hardware_graphics_fast": {
         "status": "opt_in_draft_only",
@@ -200,6 +206,94 @@ def _status_summary(status: dict[str, Any]) -> dict[str, Any]:
         "next_valid_command": status.get("next_valid_command"),
         "evidence_verification": status.get("evidence_verification", {}).get("state"),
     }
+
+
+def _module_scan_roots(layout: ProductionLayout, args: Any) -> list[Path]:
+    entry_root = (
+        Path(getattr(args, "remotion_entry_root", None) or (layout.repo_root / "remotion-entry"))
+        .expanduser()
+        .resolve()
+    )
+    candidates = [
+        entry_root / "src",
+        entry_root / "scripts",
+        layout.root / "src",
+        layout.root,
+    ]
+    roots: list[Path] = []
+    seen: set[Path] = set()
+    for candidate in candidates:
+        resolved = candidate.expanduser().resolve()
+        if resolved in seen or not resolved.exists():
+            continue
+        # Production root scans stop before generated run/review/delivery dirs.
+        seen.add(resolved)
+        roots.append(resolved)
+    return roots
+
+
+def _module_collision_issues(layout: ProductionLayout, args: Any) -> list[dict[str, Any]]:
+    import os
+
+    entry_root = (
+        Path(getattr(args, "remotion_entry_root", None) or (layout.repo_root / "remotion-entry"))
+        .expanduser()
+        .resolve()
+    )
+    code_roots = [entry_root / "src", entry_root / "scripts"]
+    if (layout.root / "src").is_dir():
+        code_roots.append(layout.root / "src")
+    direct = layout.root
+    if direct.is_dir():
+        # Scan production-local module files at the root without walking
+        # generated work/review/deliverables trees.
+        collisions = _direct_root_collisions(direct)
+    else:
+        collisions = []
+    collisions.extend(find_case_insensitive_stem_collisions(code_roots))
+    return collisions
+
+
+def _direct_root_collisions(root: Path) -> list[dict[str, Any]]:
+    from .stills_policy import MODULE_EXTENSIONS
+
+    groups: dict[str, list[Path]] = {}
+    try:
+        entries = sorted(root.iterdir(), key=lambda item: item.name)
+    except OSError:
+        return []
+    for path in entries:
+        if not path.is_file() or path.suffix.lower() not in MODULE_EXTENSIONS:
+            continue
+        groups.setdefault(path.stem.casefold(), []).append(path)
+    issues: list[dict[str, Any]] = []
+    for stem, paths in sorted(groups.items()):
+        if len({item.name for item in paths}) < 2:
+            continue
+        issues.append(
+            {
+                "code": "case_insensitive_module_stem_collision",
+                "message": "module files collide by case-insensitive stem in one directory: "
+                + ", ".join(item.name for item in paths),
+                "directory": str(root),
+                "stem": stem,
+                "paths": [str(item) for item in paths],
+            }
+        )
+    return issues
+
+
+def _preflight_quality_checks(
+    layout: ProductionLayout, args: Any
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    output_path = _path_arg(args, "output") or layout.default_output_path
+    output_issues = validate_output_path(output_path)
+    collision_issues = _module_collision_issues(layout, args)
+    return output_issues, collision_issues
+
+
+def _thermal_retry_authorized(args: Any) -> bool:
+    return bool(getattr(args, "authorize_thermal_retry", False))
 
 
 # --------------------------------------------------------------------- read-only
@@ -347,6 +441,23 @@ def command_preflight(
 
     thermal_defaults = ThermalSettings()
     critical = _critical_blocker_codes(status)
+    output_path = _path_arg(args, "output") or layout.default_output_path
+    output_issues = validate_output_path(output_path)
+    collision_issues = _module_collision_issues(layout, args)
+    add_check(
+        "output_path",
+        not output_issues,
+        {"path": str(output_path), "issues": output_issues},
+    )
+    add_check(
+        "module_filename_collisions",
+        not collision_issues,
+        {
+            "roots": [str(path) for path in _module_scan_roots(layout, args)],
+            "collisions": collision_issues,
+        },
+    )
+    preflight_issues = [*output_issues, *collision_issues]
     ok = not critical
     return {
         "schema_version": WORKFLOW_STATUS_SCHEMA_VERSION,
@@ -358,6 +469,7 @@ def command_preflight(
         "checks": checks,
         "blockers": status.get("blockers", []),
         "critical_blockers": critical,
+        "preflight_blockers": preflight_issues,
         "caches": cache_presence,
         "cache_policy": {
             "read_only": True,
@@ -651,6 +763,8 @@ def _build_stills_request_and_config(
     layout: ProductionLayout,
     run_dir: Path,
     selection: dict[str, Any],
+    *,
+    batch_decision: dict[str, Any] | None = None,
 ) -> tuple[Any, Any]:
     from ..stills.models import (
         BatchStillsRequest,
@@ -686,6 +800,14 @@ def _build_stills_request_and_config(
     if getattr(args, "thermal_protection", False):
         thermal = ThermalSettings(enabled=True)
     max_workers = getattr(args, "max_workers", None)
+    if batch_decision is None:
+        batch_decision = {
+            "enabled": bool(getattr(args, "batch_stills", False)),
+            "mode": "explicit" if getattr(args, "batch_stills", False) else "default",
+            "reason": "explicit_batch_stills_flag"
+            if getattr(args, "batch_stills", False)
+            else "default",
+        }
     config = StillsConfig(
         remotion_cli=remotion_cli,
         remotion_entry=remotion_entry,
@@ -729,7 +851,7 @@ def _build_stills_request_and_config(
         graphics_output_policy=str(
             getattr(args, "graphics_output_policy", "pixel_locked") or "pixel_locked"
         ),
-        batch_stills=bool(getattr(args, "batch_stills", False)),
+        batch_stills=bool(batch_decision.get("enabled", False)),
         batch_helper_script=getattr(args, "batch_helper_script", None),
         bundle_cache_dir=getattr(args, "bundle_cache_dir", None),
         disable_bundle_cache=bool(getattr(args, "disable_bundle_cache", False)),
@@ -786,6 +908,23 @@ def command_stills(
                 code="thermal_aborted",
                 message="refusing to resume a thermal-aborted stills run; use a new run directory",
             )
+        if not _thermal_retry_authorized(args):
+            return _error_result(
+                command="stills",
+                code="thermal_retry_not_authorized",
+                message="previous Stage 3 run thermally aborted; wait for cooldown and pass "
+                "--authorize-thermal-retry with a new run to render again",
+                details={"thermal_aborted_run_dir": stills.get("run_dir")},
+            )
+    collision_issues = _module_collision_issues(layout, args)
+    if collision_issues:
+        return _error_result(
+            command="stills",
+            code="module_filename_collision",
+            message="TypeScript/JavaScript module filenames collide case-insensitively; "
+            "rename one file before rendering",
+            details={"collisions": collision_issues},
+        )
     if stills.get("status") == "invalid" and getattr(args, "run_dir", None) is not None:
         return _error_result(
             command="stills",
@@ -812,7 +951,16 @@ def command_stills(
         default = layout.default_stage3_run_dir
         target_run_dir = _next_directory(default)
 
-    request, config = _build_stills_request_and_config(args, layout, target_run_dir, selection)
+    batch_decision = resolve_batch_stills_decision(
+        args=args, layout=layout, selection=selection
+    )
+    request, config = _build_stills_request_and_config(
+        args,
+        layout,
+        target_run_dir,
+        selection,
+        batch_decision=batch_decision,
+    )
     command_preview = _cmd(
         "python",
         "-m",
@@ -820,6 +968,7 @@ def command_stills(
         layout.identity.studio_path,
         "--run-dir",
         target_run_dir,
+        *("--batch-stills",) if config.batch_stills else (),
         "--json",
     )
     result: dict[str, Any] = {
@@ -843,8 +992,9 @@ def command_stills(
         "stage_cli_preview": command_preview,
         "cache_policy": {
             "incremental_stills_cache": "preserved_default",
-            "batch_stills": bool(getattr(args, "batch_stills", False)),
+            "batch_stills": bool(config.batch_stills),
         },
+        "batch_stills_decision": batch_decision,
     }
     if silent_repeat:
         result.update(
@@ -1607,10 +1757,17 @@ def command_finalize(
             message="production_spec.json/studio_production.json are missing or invalid",
             details={"blockers": status.get("blockers", [])},
         )
+    stills_status = status["stages"]["stills"]
+    if stills_status.get("thermal_aborted") and not _thermal_retry_authorized(args):
+        return _error_result(
+            command="finalize",
+            code="thermal_retry_not_authorized",
+            message="previous Stage 3 run thermally aborted; wait for cooldown and pass "
+            "--authorize-thermal-retry with a new run to render again",
+            details={"thermal_aborted_run_dir": stills_status.get("run_dir")},
+        )
     if review_policy == "required_for_selected":
-        if status["stages"]["stills"]["status"] != "completed" or status["stages"]["stills"].get(
-            "stale"
-        ):
+        if stills_status["status"] != "completed" or stills_status.get("stale"):
             return _error_result(
                 command="finalize",
                 code="stage3_not_ready",
@@ -1634,6 +1791,25 @@ def command_finalize(
             message="final production requires a validated AAC audio handoff",
             details={"audio_status": status["audio_status"]},
         )
+    output_candidate = _path_arg(args, "output") or layout.default_output_path
+    output_issues = validate_output_path(output_candidate)
+    if output_issues:
+        return _error_result(
+            command="finalize",
+            code="output_path_invalid",
+            message="final output path is not usable for publishing; fix the path or create "
+            "the missing parent directory before finalize",
+            details={"output_path": str(output_candidate), "issues": output_issues},
+        )
+    collision_issues = _module_collision_issues(layout, args)
+    if collision_issues:
+        return _error_result(
+            command="finalize",
+            code="module_filename_collision",
+            message="TypeScript/JavaScript module filenames collide case-insensitively; "
+            "rename one file before rendering",
+            details={"collisions": collision_issues},
+        )
     production_status = status["stages"]["production"]
     if production_status.get("thermal_aborted"):
         explicit_run = getattr(args, "run_dir", None)
@@ -1648,6 +1824,14 @@ def command_finalize(
                 code="thermal_aborted",
                 message="refusing to retry a thermal-aborted production run; "
                 "wait for cooldown and use a new run directory",
+            )
+        if not _thermal_retry_authorized(args):
+            return _error_result(
+                command="finalize",
+                code="thermal_retry_not_authorized",
+                message="previous Stage 6 run thermally aborted; wait for cooldown and pass "
+                "--authorize-thermal-retry with a new run to render again",
+                details={"thermal_aborted_run_dir": production_status.get("run_dir")},
             )
     new_run = bool(getattr(args, "new_run", False))
     explicit_run = getattr(args, "run_dir", None)

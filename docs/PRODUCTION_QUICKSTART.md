@@ -96,7 +96,9 @@ $PY -m stickman_studio.pipeline.workflow stills productions/<id> \
   --frame 60 --frame 340 --frame 860 --execute --json
 
 # other selections: --shot-id s1-city-darkness --position 0.5
-# opt-in batch path (real visual equivalence pending): --batch-stills
+# Batch path is auto-preferred for verified multi-frame educational StudioPreview
+# reviews (see docs/STAGE3_BATCH_STILLS_EQUIVALENCE.json); use --no-batch-stills
+# to force per-job, or --batch-stills to opt in explicitly for other runs.
 # opt-in thermal guard for still workers: --thermal-protection
 ```
 
@@ -163,10 +165,24 @@ $PY -m stickman_studio.pipeline.workflow finalize productions/<id> \
 
 Defaults preserved: deterministic SwiftShader + `pixel_locked`, thermal protection
 on (75 °C preflight / 90 °C stop, fail-closed), incremental video cache and final
-mux cache enabled, bundle cache enabled. Optional flags match the Stage 6 CLI:
+mux cache enabled, bundle cache enabled. Dry-run/preflight checks refuse an
+invalid output path, a missing output parent directory, and same-directory
+case-insensitive TypeScript/JavaScript module stem collisions without creating
+files or launching subprocesses. Optional flags match the Stage 6 CLI:
 `--reuse-video`, `--graphics-profile fast --graphics-output-policy draft`,
 `--concurrency-profile auto` (unavailable without benchmark history), cache
 opt-outs, `--authoring-seconds`, `--review-seconds`.
+
+### Thermal abort and explicit retry authorization
+
+An aborted render stops immediately and is never retried automatically. Wait for
+cooldown, inspect the thermal report, then explicitly start a new run. Workflow
+`stills`/`finalize` refuse a new render after a thermal abort unless
+`--authorize-thermal-retry` is passed with a new run; the aborted run directory
+itself is never resumed. Optional host tuning such as
+`systemd-run --property=CPUQuota=45%` or `taskset -c 3` is external, optional
+operator choice only — the workflow never applies or requires it, and CPU quota
+or affinity is not a substitute for the 75 °C/90 °C thermal guard.
 
 ## 8. Find delivery artifacts
 
@@ -218,9 +234,11 @@ using this documented fallback.
 - **Active defaults:** deterministic SwiftShader graphics, Stage 6 thermal
   protection, incremental still/review page caches, task caches when dependency
   contracts are complete, read-only cache maintenance.
-- **Opt-in:** `--batch-stills` (unverified real equivalence), fast hardware
+- **Opt-in:** `--batch-stills` for non-educational/unverified runs, fast hardware
   graphics for drafts only, `auto` concurrency (falls back to 1 without
-  measurements), cache cleanup `--apply`.
+  measurements), cache cleanup `--apply`. Batch path is auto-preferred only for
+  verified multi-frame educational StudioPreview reviews; `--no-batch-stills`
+  restores the per-job path.
 - **Not wired / awaiting validation:** SVG optimization candidates; real
   pixel/page/video-cache equivalence and sustained thermal validation.
 

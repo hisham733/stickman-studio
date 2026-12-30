@@ -878,6 +878,330 @@ def _thermal_performance(
     }
 
 
+def _evidence_seconds(
+    sources: list[tuple[str, dict[str, Any] | None]],
+    keys: tuple[str, ...],
+) -> tuple[float, str, str] | None:
+    """Find an explicitly recorded non-negative seconds value in evidence.
+
+    Only explicit fields are accepted. Values are never inferred from unrelated
+    timers such as thermal monitoring overhead.
+    """
+    for label, payload in sources:
+        if not isinstance(payload, dict):
+            continue
+        containers: list[tuple[str, dict[str, Any]]] = [(label, payload)]
+        nested = payload.get("time_categories")
+        if isinstance(nested, dict):
+            containers.insert(0, (f"{label}:time_categories", nested))
+        for container_label, container in containers:
+            for key in keys:
+                if key not in container:
+                    continue
+                value = _number(container.get(key))
+                if value is not None:
+                    return value, f"{container_label}.{key}", "measured"
+    return None
+
+
+def _metric_value_or_none(item: Any) -> float | None:
+    if not isinstance(item, dict) or item.get("kind") == "unavailable":
+        return None
+    return _number(item.get("value"))
+
+
+def _time_categories(
+    *,
+    root: Path,
+    stage6_report: dict[str, Any] | None,
+    stage6_timing: dict[str, Any],
+    agent_usage: dict[str, Any],
+    review_timing: dict[str, Any],
+    review_timing_path: Path | None,
+    frame_rendering: dict[str, Any],
+    still_rendering: dict[str, Any],
+    production_wall: dict[str, Any],
+) -> dict[str, Any]:
+    agent_evidence = None
+    if isinstance(agent_usage, dict) and agent_usage.get("available") is True:
+        source = agent_usage.get("source")
+        # Re-read the authorized evidence source only to expose explicit
+        # time-category fields; summaries above intentionally exclude extras.
+        if isinstance(source, str) and Path(source).is_file():
+            agent_evidence = _read_json_file(Path(source))
+    evidence_sources: list[tuple[str, dict[str, Any] | None]] = [
+        ("stage6 production-report timing", stage6_timing),
+        ("agent usage evidence", agent_evidence),
+    ]
+
+    # Active implementation time: only explicit authoring/implementation duration.
+    active = _evidence_seconds(
+        [
+            ("stage6 production-report timing", stage6_timing),
+            ("agent usage evidence", agent_evidence),
+        ],
+        (
+            "active_implementation_seconds",
+            "active_implementation",
+            "implementation_seconds",
+            "human_authoring_seconds",
+            "authoring_seconds",
+        ),
+    )
+    if active is not None:
+        value, source, kind = active
+        active_metric = metric(value, unit="seconds", kind=kind, source=source)
+    else:
+        active_metric = metric(
+            None,
+            unit="seconds",
+            kind="unavailable",
+            source="stage6 timing / authorized agent usage evidence",
+            note="no explicit active implementation/authoring duration recorded",
+        )
+
+    # Rendering time: measured final video frame render plus measured still renders.
+    render_parts: list[tuple[str, float]] = []
+    frame_value = _metric_value_or_none(frame_rendering)
+    if frame_value is not None:
+        render_parts.append(("final video frame render", frame_value))
+    still_value = _metric_value_or_none(still_rendering)
+    if still_value is not None:
+        render_parts.append(("still preview renders", still_value))
+    if render_parts:
+        rendering_value = round(sum(value for _, value in render_parts), 6)
+        rendering_metric = metric(
+            rendering_value,
+            unit="seconds",
+            kind="derived" if len(render_parts) > 1 else "measured",
+            source="; ".join(label for label, _ in render_parts),
+            note=(
+                "sum of measured rendering components; still render attempts may overlap "
+                "under concurrency and are not wall time"
+                if len(render_parts) > 1
+                else None
+            ),
+        )
+    else:
+        rendering_metric = metric(
+            None,
+            unit="seconds",
+            kind="unavailable",
+            source="stage3/stage6 rendering timing",
+            note="no measured rendering duration recorded",
+        )
+
+    # Thermal waiting: only explicit waiting/backoff/cooldown bytes, never
+    # monitoring duration or inferred gaps.
+    thermal_report = (
+        _as_dict(stage6_report.get("thermal")) if isinstance(stage6_report, dict) else None
+    )
+    thermal_wait = _evidence_seconds(
+        [
+            ("stage6 production-report thermal", thermal_report),
+            *evidence_sources,
+        ],
+        (
+            "thermal_waiting_seconds",
+            "thermal_wait_seconds",
+            "thermal_backoff_seconds",
+            "thermal_waiting",
+            "thermal_backoff",
+            "waiting_seconds",
+            "backoff_seconds",
+            "wait_seconds",
+        ),
+    )
+    if thermal_wait is not None:
+        value, source, kind = thermal_wait
+        thermal_wait_metric = metric(value, unit="seconds", kind=kind, source=source)
+    else:
+        thermal_wait_metric = metric(
+            None,
+            unit="seconds",
+            kind="unavailable",
+            source="stage6 thermal/timing evidence",
+            note="no explicit thermal waiting/backoff duration recorded; monitoring duration "
+            "is not waiting time",
+        )
+
+    # Human approval waiting: explicit wait fields, else explicitly supplied
+    # human review/approval duration (never inferred from event gaps).
+    approval_wait = _evidence_seconds(
+        [
+            ("stage6 production-report timing", stage6_timing),
+            ("agent usage evidence", agent_evidence),
+        ],
+        (
+            "human_approval_waiting_seconds",
+            "approval_wait_seconds",
+            "human_approval_wait_seconds",
+            "approval_waiting_seconds",
+            "human_approval_seconds",
+        ),
+    )
+    if approval_wait is None:
+        review_events_payload = _read_json_file(review_timing_path)
+        wait_values: list[float] = []
+        if isinstance(review_events_payload, dict):
+            for event in review_events_payload.get("events", []) or []:
+                if not isinstance(event, dict):
+                    continue
+                for key in (
+                    "human_approval_waiting_seconds",
+                    "approval_wait_seconds",
+                    "approval_waiting_seconds",
+                ):
+                    value = _number(event.get(key))
+                    if value is not None:
+                        wait_values.append(value)
+                        break
+        if wait_values:
+            approval_wait = (
+                round(sum(wait_values), 6),
+                f"{review_timing_path}:events approval wait fields",
+                "derived",
+            )
+    if approval_wait is None and _number(stage6_timing.get("human_review_seconds")) is not None:
+        approval_wait = (
+            float(_number(stage6_timing.get("human_review_seconds")) or 0.0),
+            "stage6 production-report timing.human_review_seconds",
+            "measured",
+        )
+    if approval_wait is None and review_timing.get("human_review_seconds") is not None:
+        approval_wait = (
+            float(review_timing["human_review_seconds"]),
+            f"{review_timing_path}:events.human_review_seconds",
+            "derived",
+        )
+    if approval_wait is not None:
+        value, source, kind = approval_wait
+        approval_wait_metric = metric(
+            value,
+            unit="seconds",
+            kind=kind,
+            source=source,
+            note="explicitly recorded human approval/review duration"
+            if "human_review_seconds" in source
+            else "explicitly recorded approval wait duration",
+        )
+    else:
+        approval_wait_metric = metric(
+            None,
+            unit="seconds",
+            kind="unavailable",
+            source="review timing / stage6 timing",
+            note="no explicit human approval waiting duration recorded",
+        )
+
+    # Provider/API waiting: explicit fields only.
+    provider_wait = _evidence_seconds(
+        [
+            ("stage6 production-report timing", stage6_timing),
+            ("agent usage evidence", agent_evidence),
+        ],
+        (
+            "provider_api_waiting_seconds",
+            "provider_api_wait_seconds",
+            "provider_wait_seconds",
+            "api_wait_seconds",
+            "provider_api_waiting",
+            "provider_wait",
+            "api_wait",
+        ),
+    )
+    if provider_wait is not None:
+        value, source, kind = provider_wait
+        provider_wait_metric = metric(value, unit="seconds", kind=kind, source=source)
+    else:
+        provider_wait_metric = metric(
+            None,
+            unit="seconds",
+            kind="unavailable",
+            source="stage6 timing / authorized agent usage evidence",
+            note="no explicit provider/API waiting duration recorded",
+        )
+
+    # Unknown time: explicit value, else remainder of a reported total only when
+    # all five categories above are known; otherwise unavailable.
+    unknown_explicit = _evidence_seconds(
+        evidence_sources,
+        ("unknown_seconds", "unknown_time_seconds", "unknown"),
+    )
+    if unknown_explicit is not None:
+        value, source, kind = unknown_explicit
+        unknown_metric = metric(value, unit="seconds", kind=kind, source=source)
+    else:
+        category_values = [
+            _metric_value_or_none(item)
+            for item in (
+                active_metric,
+                rendering_metric,
+                thermal_wait_metric,
+                approval_wait_metric,
+                provider_wait_metric,
+            )
+        ]
+        total_value = _metric_value_or_none(production_wall)
+        total_source = str(production_wall.get("source") or "") if isinstance(
+            production_wall, dict
+        ) else ""
+        if (
+            total_value is not None
+            and "total_production_seconds" in total_source
+            and all(value is not None for value in category_values)
+        ):
+            known = sum(value for value in category_values if value is not None)
+            unknown_metric = metric(
+                round(max(0.0, total_value - known), 6),
+                unit="seconds",
+                kind="derived",
+                source=f"derived max(0, production wall - five known categories)",
+                note="derived remainder only because total and all five categories are recorded",
+            )
+        else:
+            unattributed = _agent_unattributed(agent_usage)
+            if unattributed is not None:
+                value, kind, source = unattributed
+                unknown_metric = metric(
+                    value,
+                    unit="seconds",
+                    kind=kind,
+                    source=source,
+                    note="explicitly recorded unattributed agent elapsed time used as unknown",
+                )
+            else:
+                unknown_metric = metric(
+                    None,
+                    unit="seconds",
+                    kind="unavailable",
+                    source="timing evidence",
+                    note="unknown time cannot be derived without a recorded total and all "
+                    "five category durations; no estimate is fabricated",
+                )
+
+    return {
+        "active_implementation_seconds": active_metric,
+        "rendering_seconds": rendering_metric,
+        "thermal_waiting_seconds": thermal_wait_metric,
+        "human_approval_waiting_seconds": approval_wait_metric,
+        "provider_api_waiting_seconds": provider_wait_metric,
+        "unknown_seconds": unknown_metric,
+    }
+
+
+def _agent_unattributed(agent_usage: dict[str, Any]) -> tuple[float, str, str] | None:
+    if not isinstance(agent_usage, dict) or agent_usage.get("available") is not True:
+        return None
+    item = agent_usage.get("unattributed_elapsed_seconds")
+    if not isinstance(item, dict):
+        return None
+    value = _metric_value_or_none(item)
+    if value is None:
+        return None
+    return value, str(item.get("kind") or "measured"), str(item.get("source") or "agent usage")
+
+
 def _agent_usage(
     root: Path,
     stage6_report: dict[str, Any] | None,
@@ -1560,6 +1884,17 @@ def build_report(
         if isinstance(visual_plan, dict) and visual_plan
         else None
     )
+    time_categories = _time_categories(
+        root=root,
+        stage6_report=stage6_report,
+        stage6_timing=stage6_timing,
+        agent_usage=agent_usage,
+        review_timing=review_timing,
+        review_timing_path=review_timing_path,
+        frame_rendering=frame_rendering,
+        still_rendering=stage3_processing["still_rendering_seconds"],
+        production_wall=production_wall,
+    )
 
     performance = {
         "production_wall_seconds": production_wall,
@@ -1640,6 +1975,7 @@ def build_report(
         "graphics_backend": graphics_backend,
         "effective_concurrency": effective_concurrency,
         "thermal": thermal,
+        "time_categories": time_categories,
         "measurement_notes": [
             "Nested Stage 6 video_render stage time is not added to frame_rendering_seconds.",
             "Still rendering attempt sums may overlap under concurrency and are not wall time.",
@@ -1647,6 +1983,9 @@ def build_report(
             "Validation/QA time sums Stage 6 gate, video QA, final QA and remux "
             "validation components without adding the enclosing audio_remux stage.",
             "Missing or unmeasured values are null/unavailable; no estimate is fabricated.",
+            "Timing categories separate active implementation, rendering, thermal waiting, "
+            "human approval waiting, provider/API waiting and unknown time only when "
+            "existing evidence supplies them; thermal monitoring overhead is not waiting time.",
         ],
     }
 
@@ -1886,6 +2225,19 @@ def render_report_markdown(report: dict[str, Any], *, detail: bool = False) -> s
         f"{_fmt_metric(thermal.get('end_temp_c'))}; "
         f"interruptions {_fmt_metric(thermal.get('interruptions'))}"
     )
+    categories = performance.get("time_categories", {})
+    if isinstance(categories, dict):
+        lines.append(
+            "- time categories: active implementation "
+            f"{_fmt_metric(categories.get('active_implementation_seconds'))}; "
+            f"rendering {_fmt_metric(categories.get('rendering_seconds'))}; "
+            f"thermal waiting {_fmt_metric(categories.get('thermal_waiting_seconds'))}; "
+            f"human approval waiting "
+            f"{_fmt_metric(categories.get('human_approval_waiting_seconds'))}; "
+            f"provider/API waiting "
+            f"{_fmt_metric(categories.get('provider_api_waiting_seconds'))}; "
+            f"unknown {_fmt_metric(categories.get('unknown_seconds'))}"
+        )
     graphics = performance.get("graphics_backend", {})
     lines.append(
         "- graphics backend: "

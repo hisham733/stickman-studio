@@ -529,13 +529,19 @@ class StatusBuilder:
 
             total = _int(result["counts"].get("total"), len(snapshot.records))
             succeeded = _int(result["counts"].get("succeeded"), 0)
+            cache_hit = _int(result["counts"].get("cache_hit"), 0)
+            adopted_existing = _int(result["counts"].get("adopted_existing"), 0)
             failed = _int(result["counts"].get("failed"), 0)
             cancelled = _int(result["counts"].get("cancelled"), 0)
             if not result["counts"]:
                 succeeded = sum(
-                    1
-                    for record in snapshot.records
-                    if record.source_status in _STILLS_SUCCESS_STATUSES
+                    1 for record in snapshot.records if record.source_status == "succeeded"
+                )
+                cache_hit = sum(
+                    1 for record in snapshot.records if record.source_status == "cache_hit"
+                )
+                adopted_existing = sum(
+                    1 for record in snapshot.records if record.source_status == "adopted_existing"
                 )
                 failed = sum(1 for record in snapshot.records if record.source_status == "failed")
                 cancelled = sum(
@@ -545,6 +551,8 @@ class StatusBuilder:
                 result["counts"] = {
                     "total": total,
                     "succeeded": succeeded,
+                    "cache_hit": cache_hit,
+                    "adopted_existing": adopted_existing,
                     "failed": failed,
                     "cancelled": cancelled,
                 }
@@ -554,7 +562,10 @@ class StatusBuilder:
                     "Stage 3 report schema version is not supported",
                 )
                 return {**result, "blockers": blockers, "failures": failures}
-            if report_status == "completed" and (failed or cancelled or succeeded != total):
+            successful_jobs = succeeded + cache_hit + adopted_existing
+            if report_status == "completed" and (
+                failed or cancelled or successful_jobs < total
+            ):
                 fail(
                     "stage3_inconsistent",
                     "Stage 3 report is marked completed but jobs are incomplete",

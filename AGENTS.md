@@ -87,7 +87,10 @@ Evidence lives per production, normally under `productions/<id>/work/` and
 - Fresh process, model switch, OpenCode restart or interruption is safe: status
   is derived from files, not chat history. Reuse verified completed stages.
 - Never automatically retry a thermal-aborted render; wait for cooldown and
-  explicitly start a new run.
+  explicitly start a new run. Workflow stills/finalize require
+  `--authorize-thermal-retry` after a thermal abort; never resume the aborted run
+  itself. CPU quota/affinity (e.g. `CPUQuota=45%`, `taskset -c 3`) is optional
+  external host tuning, never required or applied by the workflow.
 - If production inputs changed, old runs are stale but preserved. Use `--new-run`
   so existing incremental caches/final-mux reuse mechanisms apply; do not
   overwrite immutable runs or approved deliverables.
@@ -139,9 +142,12 @@ Evidence lives per production, normally under `productions/<id>/work/` and
   in Stage 6; incremental still identity/cache v3; review page cache and v2
   approval ledger; video/final-mux caches when contract dependencies complete;
   compatible prepared bundle cache; cache maintenance read-only mode.
-- **Opt-in:** `--batch-stills` (real visual equivalence pending); hardware fast
+- **Opt-in:** `--batch-stills` for non-educational/unverified runs; hardware fast
   graphics for drafts only; `auto` concurrency (falls back to 1 without measured
-  benchmark history — currently unavailable); cache cleanup `--apply`.
+  benchmark history — currently unavailable); cache cleanup `--apply`. The batch
+  path is auto-preferred only for verified multi-frame educational StudioPreview
+  reviews (`docs/STAGE3_BATCH_STILLS_EQUIVALENCE.json`); `--no-batch-stills`
+  restores the per-job path.
 - **Awaiting real validation / not wired:** SVG optimization candidates in
   `remotion-entry/src/optimization/` (isolated, not in approved compositions);
   real pixel/page/video-cache equivalence tests; sustained thermal validation.
