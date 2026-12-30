@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from ...utils.process_cleanup import install_signal_cleanup
+
 import argparse
 import sys
 from collections.abc import Sequence
@@ -299,6 +301,7 @@ def _resolve_production(args: argparse.Namespace) -> Path:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    install_signal_cleanup()
     parser = _build_parser()
     args = parser.parse_args(argv)
     command = str(args.command)

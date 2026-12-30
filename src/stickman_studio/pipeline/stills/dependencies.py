@@ -257,6 +257,17 @@ def fingerprint_still_dependencies(
     )
     missing.extend(system_missing)
 
+    from ..production.renderer_policy import renderer_identity_sha256, renderer_source_identity
+
+    renderer_identity = renderer_source_identity(
+        entry_root,
+        mode=config.renderer_mode,
+        graphics_profile=config.graphics_profile,
+        graphics_output_policy=config.graphics_output_policy,
+    )
+    if config.renderer_mode != "svg" and not renderer_identity.get("complete"):
+        missing.append("renderer_source_incomplete")
+    renderer_sha = renderer_identity_sha256(renderer_identity)
     missing_unique = tuple(sorted(set(missing)))
     complete = not missing_unique
     return StillDependencyFingerprint(
@@ -278,6 +289,9 @@ def fingerprint_still_dependencies(
         system_fonts_sha256=system_sha,
         system_font_file_count=system_count,
         system_font_roots=system_roots,
+        renderer_mode=config.renderer_mode,
+        renderer_identity=renderer_identity,
+        renderer_identity_sha256=renderer_sha,
     )
 
 

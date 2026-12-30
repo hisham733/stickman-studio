@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "title": "How gears work",
+  "fps": 30,
+  "id": "how_gears_work",
+  "width": 1080,
+  "height": 1920,
+  "backgroundColor": "#AFD2DF",
+  "characters": {
+    "guide": {
+      "libraryId": "hero",
+      "name": "Guide",
+      "headShape": "round",
+      "scale": 1,
+      "defaultPose": "stand",
+      "defaultExpression": "curious",
+      "defaultMotion": "idle"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01-spin",
+      "template": "educational-tabletop",
+      "title": "Rotate the blue 12-tooth driver",
+      "durationInFrames": 90,
+      "caption": "How gears work",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "",
+      "cameraMove": "Locked close on the driver",
+      "timingSensitive": true,
+      "params": {
+        "subject": "gears",
+        "phase": "spin",
+        "view": "close three-quarter",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s02-mesh",
+      "template": "educational-tabletop",
+      "title": "Bring the orange 36-tooth gear into mesh",
+      "durationInFrames": 90,
+      "caption": "Opposite directions",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Bring the orange 36-tooth gear into mesh",
+      "cameraMove": "Pull back while orange slides in",
+      "timingSensitive": true,
+      "params": {
+        "subject": "gears",
+        "phase": "mesh",
+        "view": "pull back to meshed pair",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s03-ratio",
+      "template": "educational-tabletop",
+      "title": "Drive three complete turns of the blue gear",
+      "durationInFrames": 120,
+      "caption": "3 turns become 1",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Drive three complete turns of the blue gear",
+      "cameraMove": "Hold pair; ratio meter fills",
+      "timingSensitive": true,
+      "params": {
+        "subject": "gears",
+        "phase": "ratio",
+        "view": "locked on meshed pair",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s04-lift",
+      "template": "educational-tabletop",
+      "title": "Wind rope on the coaxial lifting drum",
+      "durationInFrames": 90,
+      "caption": "More torque",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Wind rope on the coaxial lifting drum",
+      "cameraMove": "Hold drum, rope and load",
+      "timingSensitive": true,
+      "params": {
+        "subject": "gears",
+        "phase": "lift",
+        "view": "front three-quarter on gear and load",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s05-overview",
+      "template": "educational-tabletop",
+      "title": "Run the complete working mechanism",
+      "durationInFrames": 60,
+      "caption": "Less speed. More torque.",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "",
+      "cameraMove": "Hold three-quarter view",
+      "timingSensitive": true,
+      "params": {
+        "subject": "gears",
+        "phase": "overview",
+        "view": "three-quarter on complete mechanism",
+        "language": "en"
+      }
+    }
+  ],
+  "reviewPolicy": {
+    "frames": [
+      0,
+      45,
+      89,
+      90,
+      106,
+      124,
+      179,
+      180,
+      220,
+      260,
+      299,
+      300,
+      325,
+      350,
+      375,
+      389,
+      390,
+      410,
+      430,
+      449
+    ],
+    "include_first_final": true
+  }
+}

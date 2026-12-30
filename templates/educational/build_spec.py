@@ -35,6 +35,7 @@ def build_spec(
     language: str = "en",
     caption_words: int = 3,
     template: str = "educational-tabletop",
+    renderer: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Frame ranges are inclusive. Local review indices are relative to each shot."""
     if not all(s.strip() for s in (production_id, title, subject, language, template)):
@@ -45,6 +46,12 @@ def build_spec(
         raise ValueError("Use a positive caption word limit or zero to omit captions")
     if not shots or seconds <= 0 or sum(s.frames for s in shots) != seconds * fps:
         raise ValueError("Shot lengths must cover the specified duration exactly")
+    if renderer is None:
+        # New educational productions: GPU hybrid for mechanical/gears subjects
+        # when captions are present; SVG for simple illustrations and stickman.
+        renderer = "hybrid" if subject in ("mechanical-watch", "gears") else "svg"
+    if renderer not in ("svg", "webgl2", "hybrid"):
+        raise ValueError("renderer must be svg, webgl2 or hybrid")
 
     timeline = []
     manifest_shots = []
@@ -87,9 +94,12 @@ def build_spec(
     common = {"schema_version": "1.0", "title": title, "fps": fps}
     production = {
         **common, "id": production_id, "width": width, "height": height,
-        "backgroundColor": "#AFD2DF", "characters": {}, "shots": timeline,
+        "backgroundColor": "#AFD2DF",
+        "characters": {}, "shots": timeline,
         "reviewPolicy": {"frames": sorted(selected), "include_first_final": True},
     }
+    if renderer != "svg":
+        production["renderer"] = renderer
     divisor = gcd(width, height)
     manifest = {
         **common, "production_id": production_id, "total_frames": cursor,

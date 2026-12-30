@@ -7,6 +7,53 @@ repository root. The package is not installed editable in every shell, so use
 Status, `next`, `preflight`, `report` and dry-run commands never render, bundle,
 launch a browser or generate media. Expensive operations require `--execute`.
 
+## 0. Single production workflow (all renderers)
+
+Use the existing commands in order; do not create a parallel pipeline.
+
+1. Read `AGENTS.md`, this file, `docs/MASTER_STYLE_GUIDE.md` and
+   `prompts/OPENCODE_STYLE_PROMPT.txt`.
+2. Search reusable components:
+   `python3 remotion-entry/src/educational/external/search_assets.py <query> --type reusable`.
+3. Select the renderer in `studio_production.json`:
+   `"renderer": "svg" | "webgl2" | "hybrid"` (omit for legacy SVG).
+   `webgl2`/`hybrid` requires hardware ANGLE WebGL2 (`fast`/`gpu_native`).
+4. Complete the shot list and `build_spec.py` (new mechanical/gears productions
+   default to Hybrid unless overridden).
+5. Implement only missing scene-specific artwork reusing existing components.
+6. Validate geometry/timing, then run preflight and status.
+7. Render review stills (`workflow stills ... --execute --thermal-protection`)
+   and build the contact sheet (`workflow review --action plan|sheet`).
+8. Wait for explicit human approval (`workflow review --action approve` with
+   reviewer/note; never auto-approve).
+9. Generate and master validated AAC audio (`workflow audio ...`).
+10. Render and verify the final MP4 (`workflow finalize ... --execute`).
+11. Deliver the result and a concise measured timing report.
+
+GPU/production defaults: NVIDIA ANGLE, power-saver, concurrency 1, no external
+CPUQuota/CPU affinity, native CPUs, H.264 libx264 CRF 20, bundle cache enabled,
+no forced GPU rasterization, no NVENC for masters. Thermal: 75 °C preflight,
+90 °C CPU stop, 88 °C GPU stop, fail-closed required sensors; no automatic
+retry after a thermal abort. New educational defaults: 60 s unless overridden,
+1080x1920, 30 fps, short English captions, original synchronized sound.
+
+Renderer-specific commands (`<id>` is the production folder):
+
+```bash
+# SVG (legacy-compatible)
+PYTHONPATH=src .venv/bin/python productions/<id>/build_spec.py
+PYTHONPATH=src .venv/bin/python -m stickman_studio.pipeline.workflow preflight productions/<id> --json
+PYTHONPATH=src .venv/bin/python -m stickman_studio.pipeline.workflow stills productions/<id> --execute --new-run --thermal-protection
+PYTHONPATH=src .venv/bin/python -m stickman_studio.pipeline.workflow review productions/<id> --action plan --json
+PYTHONPATH=src .venv/bin/python -m stickman_studio.pipeline.workflow review productions/<id> --action sheet --execute
+PYTHONPATH=src .venv/bin/python -m stickman_studio.pipeline.workflow finalize productions/<id> --execute --output productions/<id>/deliverables/<id>.mp4
+
+# WebGL2: same commands after setting "renderer": "webgl2" in studio_production.json
+# Hybrid:  same commands after setting "renderer": "hybrid" in studio_production.json
+# The workflow resolves --graphics-profile fast --graphics-output-policy gpu_native
+# and GPU thermal monitoring automatically; explicit CLI overrides are respected.
+```
+
 ## 1. Start a new production
 
 ### Educational productions (Stages 8.1 and 8.2)
@@ -23,9 +70,10 @@ resulting plan in each client. Existing films and other genres keep their own di
    See [window_gauge_svg](../productions/window_gauge_svg/build_spec.py) for the
    six-second exception. Run `PYTHONPATH=. .venv/bin/python productions/<id>/build_spec.py`
    from the repository root. It writes only the three JSON inputs below.
-3. `educational-tabletop` currently implements the `window-gauge` subject. For a
-   different subject, supply its own registered component and operation mapping,
-   or pass its own Studio template ID. Keep parameter values scalar. Derive each
+3. `educational-tabletop` implements the `window-gauge`, `gears` and
+   `mechanical-watch` subjects (`mechanical-watch` supports `svg`, `webgl2` and
+   `hybrid`). For a different subject, supply its own registered component and
+   operation mapping, or pass its own Studio template ID. Keep parameter values scalar. Derive each
    pose from the shot's operation, local frame and duration. Carry completed
    changes forward even when seeking directly into a later shot.
 4. Run preflight, status and the read-only review plan. When authorized, include

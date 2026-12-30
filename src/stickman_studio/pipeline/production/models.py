@@ -37,6 +37,7 @@ class RenderSettings:
     concurrency_explicit: bool = False
     timeout_seconds: float = 900.0
     graphics: GraphicsSettings = field(default_factory=GraphicsSettings)
+    renderer_mode: str = "svg"
     thermal: ThermalSettings = field(default_factory=ThermalSettings)
     # Stage 7.6.2 execution-only bundle reuse settings (excluded from legacy hash).
     bundle_cache_enabled: bool = True
@@ -71,6 +72,10 @@ class RenderSettings:
                 "explicit concurrency conflicts with concurrency_profile "
                 f"{self.concurrency_profile!r}; omit concurrency or use profile 'manual'"
             )
+        if self.renderer_mode not in ("svg", "webgl2", "hybrid"):
+            raise ValueError(
+                f"renderer_mode must be svg, webgl2 or hybrid; got {self.renderer_mode!r}"
+            )
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -93,6 +98,8 @@ class RenderSettings:
         # the render identity/hash.
         if not self.graphics.is_default:
             payload["graphics"] = self.graphics.to_dict()
+        if self.renderer_mode != "svg":
+            payload["renderer_mode"] = self.renderer_mode
         if self.concurrency_profile != DEFAULT_CONCURRENCY_PROFILE:
             payload["concurrency_profile"] = self.concurrency_profile
         if self.serve_url is not None:

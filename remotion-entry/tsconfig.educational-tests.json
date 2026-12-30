@@ -4,5 +4,13 @@
     "noUnusedLocals": true,
     "outDir": ".cache/educational-tests"
   },
-  "include": ["src/studio", "src/educational", "tests/educational.test.tsx", "tests/educational-external.test.tsx"]
+  "include": [
+    "src/studio",
+    "src/educational",
+    "tests/educational.test.tsx",
+    "tests/educational-external.test.tsx",
+    "tests/educational-gears.test.tsx",
+    "tests/educational-mechanical-watch.test.tsx",
+    "tests/studio-webgl.test.tsx"
+  ]
 }

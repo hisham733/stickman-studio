@@ -184,6 +184,8 @@ def build_still_identity(
         "subtitle": production.get("subtitle"),
         "background_color": production.get("backgroundColor"),
     }
+    if production.get("renderer") is not None:
+        global_visual["renderer"] = production.get("renderer")
     shot_fields = {
         "shot_payload": shot_payload,
         "referenced_characters": character_definitions,

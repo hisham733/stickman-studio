@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "verified": [
     {
       "template": "educational-tabletop",
@@ -32,7 +32,9 @@
         "410": "6824964c4614d561cc247517846fbd76a4738d232054d15db62dd3163ad4b898",
         "430": "02e79a52e8f3938047896c54b306cb79ddde41053de7c4825df38be688259bc1",
         "449": "0de1191b53700f790d4c2b46c4d4350cb619b85acc7a7263cf643c921a504d42"
-      }
+      },
+      "renderer": "svg",
+      "implementation_fingerprint": "4453ff57323b31770ccdd407d380b18fcb15e4a952f2631b495bcf006f5d6814"
     }
   ]
 }

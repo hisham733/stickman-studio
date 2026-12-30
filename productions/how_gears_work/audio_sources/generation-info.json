@@ -1,0 +1,45 @@
+{
+  "sample_rate": 48000,
+  "channels": 2,
+  "sample_format": "pcm_s16le",
+  "generator": "audio_sources/generate_audio.py",
+  "deterministic_seed": 20261229,
+  "stems": {
+    "spin_whirr": {
+      "file": "spin_whirr.wav",
+      "duration_seconds": 3.0,
+      "peak_dbfs": -14.86,
+      "rms_dbfs": -26.79,
+      "scale": 1.0
+    },
+    "mesh_engage": {
+      "file": "mesh_engage.wav",
+      "duration_seconds": 3.0,
+      "peak_dbfs": -8.4,
+      "rms_dbfs": -28.23,
+      "scale": 0.6592
+    },
+    "ratio_run": {
+      "file": "ratio_run.wav",
+      "duration_seconds": 4.0,
+      "peak_dbfs": -11.75,
+      "rms_dbfs": -26.19,
+      "scale": 1.0
+    },
+    "lift_wind": {
+      "file": "lift_wind.wav",
+      "duration_seconds": 3.0,
+      "peak_dbfs": -11.99,
+      "rms_dbfs": -24.17,
+      "scale": 1.0
+    },
+    "overview_run": {
+      "file": "overview_run.wav",
+      "duration_seconds": 2.0,
+      "peak_dbfs": -10.42,
+      "rms_dbfs": -20.22,
+      "scale": 1.0
+    }
+  },
+  "generation_seconds": 0.2548
+}

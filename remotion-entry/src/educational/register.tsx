@@ -1,27 +1,71 @@
 import { defaultStudioRuntime, type StudioRuntime } from "../studio/runtime";
 import type { ShotTemplateProps } from "../studio/templateTypes";
 import { Captions } from "./Captions";
+import { gearState } from "./gears";
+import { GearsFilm } from "./GearsFilm";
+import { MechanicalWatch } from "./MechanicalWatch";
+import { watchState } from "./watchMechanics";
+import { WatchGpuStage } from "./WatchGPU";
+import { resolveRendererMode } from "../studio/webgl/rendererMode";
+import type { RendererMode } from "../studio/webgl/rendererMode";
 import { gaugeState } from "./state";
 import { WindowGauge } from "./WindowGauge";
 import { Workbench } from "./Workbench";
 
-function EducationalTabletop({ shot, frame, durationInFrames }: ShotTemplateProps) {
-  if (shot.params?.subject !== "window-gauge") {
-    throw new Error(`Unsupported educational subject for shot ${shot.id}`);
+function EducationalTabletop({ production, shot, frame, durationInFrames }: ShotTemplateProps) {
+  const renderer = resolveRendererMode({ production, shot });
+  const mode: RendererMode = renderer.mode;
+  if (shot.params?.subject === "mechanical-watch") {
+    const state = watchState(String(shot.params.phase) as Parameters<typeof watchState>[0],
+      frame, durationInFrames);
+    if (mode === "svg") {
+      return <MechanicalWatch state={state} caption={shot.caption}/>;
+    }
+    return (
+      <WatchGpuStage
+        state={state}
+        caption={shot.caption}
+        frame={frame}
+        showOverlay={mode === "hybrid"}
+      />
+    );
   }
-  const state = gaugeState(String(shot.params.phase), frame, durationInFrames);
-  return (
-    <Workbench camera={state.camera}>
-      <WindowGauge state={state}/>
-      {shot.caption && <Captions text={shot.caption} frame={frame} y={state.captionY}/>}
-    </Workbench>
-  );
+  if (mode !== "svg") {
+    throw new Error(
+      `Shot ${shot.id} requested renderer '${mode}' but subject '${String(shot.params?.subject ?? "unknown")}' only supports svg; ` +
+      "use renderer 'svg' or register a GPU scene for this subject.",
+    );
+  }
+  if (shot.params?.subject === "window-gauge") {
+    const state = gaugeState(String(shot.params.phase), frame, durationInFrames);
+    return (
+      <Workbench camera={state.camera}>
+        <WindowGauge state={state}/>
+        {shot.caption && <Captions text={shot.caption} frame={frame} y={state.captionY}/>}
+      </Workbench>
+    );
+  }
+  if (shot.params?.subject === "gears") {
+    const state = gearState(String(shot.params.phase), frame, durationInFrames);
+    return (
+      <Workbench camera={state.camera}>
+        <GearsFilm state={state}/>
+        {shot.caption && <Captions text={shot.caption} frame={frame} y={state.captionY}/>}
+      </Workbench>
+    );
+  }
+  throw new Error(`Unsupported educational subject for shot ${shot.id}`);
 }
 
 export function registerEducationalTemplate(runtime: StudioRuntime = defaultStudioRuntime) {
   const id = "educational-tabletop";
   if (runtime.templates.get(id)?.component === EducationalTabletop) return;
-  runtime.templates.register({ id, label: "Educational tabletop", component: EducationalTabletop });
+  runtime.templates.register({
+    id,
+    label: "Educational tabletop",
+    rendererModes: ["svg", "webgl2", "hybrid"],
+    component: EducationalTabletop,
+  });
 }
 
 registerEducationalTemplate();

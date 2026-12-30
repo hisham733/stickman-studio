@@ -149,6 +149,27 @@ def check_catalog(errors: list[str]) -> tuple[int, int, int]:
         errors.append("catalog counts do not match entries")
     if len(assets) != 139 or len(components) != 5:
         errors.append(f"unexpected totals: assets={len(assets)} components={len(components)}")
+    reusable = catalog.get("reusable_components", [])
+    if not isinstance(reusable, list) or not reusable:
+        errors.append("catalog reusable_components missing")
+    valid_renderers = {"svg", "webgl2", "hybrid"}
+    for entry in reusable:
+        for field in (
+            "id", "name", "category", "renderer_compatibility", "keywords", "path",
+            "dependencies", "description", "usage", "attribution",
+        ):
+            if field not in entry or entry.get(field) in (None, ""):
+                errors.append(f"reusable component {entry.get('id', '?')}: missing {field}")
+        path = REPO / str(entry.get("path", ""))
+        if not path.is_file() or path.stat().st_size == 0:
+            errors.append(
+                f"reusable component {entry.get('id')}: missing file {entry.get('path')}"
+            )
+        compat = entry.get("renderer_compatibility", [])
+        if not isinstance(compat, list) or not compat or not set(compat) <= valid_renderers:
+            errors.append(
+                f"reusable component {entry.get('id')}: invalid renderer_compatibility"
+            )
     return len(assets), len(components), len(svg_files)
 
 

@@ -6,6 +6,7 @@ Examples:
   python3 search_assets.py "line chart" --type components
   python3 search_assets.py --category scientific-graph-icon --limit 5
   python3 search_assets.py gear --json
+  python3 search_assets.py modern --type reusable
 """
 from __future__ import annotations
 
@@ -29,6 +30,9 @@ def score(entry: dict, terms: list[str]) -> int:
         entry.get("category", ""),
         entry.get("description", ""),
         entry.get("usage", ""),
+        str(entry.get("usage_example", "")),
+        " ".join(entry.get("renderer_compatibility", [])),
+        " ".join(entry.get("dependencies", [])),
         " ".join(entry.get("keywords", [])),
     ]
     text = " ".join(haystack_parts).lower()
@@ -40,8 +44,12 @@ def search(query: str = "", kind: str = "all", category: str = "", limit: int = 
     entries: list[dict] = []
     if kind in ("all", "assets"):
         entries.extend({"kind": "asset", **a} for a in catalog.get("assets", []))
-    if kind in ("all", "components"):
+    if kind in ("all", "components", "reusable"):
         entries.extend({"kind": "component", **c} for c in catalog.get("components", []))
+        entries.extend(
+            {"kind": "reusable_component", **c}
+            for c in catalog.get("reusable_components", [])
+        )
     terms = [t for t in query.lower().split() if t]
     results = []
     for entry in entries:
@@ -58,7 +66,9 @@ def search(query: str = "", kind: str = "all", category: str = "", limit: int = 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("query", nargs="*", help="search terms (all terms must match; empty lists recent/all)")
-    parser.add_argument("--type", choices=("all", "assets", "components"), default="all")
+    parser.add_argument(
+        "--type", choices=("all", "assets", "components", "reusable"), default="all"
+    )
     parser.add_argument("--category", default="")
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--json", action="store_true", help="print full JSON records")
@@ -74,8 +84,13 @@ def main() -> int:
         for entry in results:
             print(f"{entry['id']}  [{entry['category']}]  {entry['name']}")
             print(f"  path: {entry['path']}")
-            print(f"  license: {entry['license']}  attribution: {entry['attribution'][:160]}")
-            if entry["kind"] == "component" and entry.get("usage"):
+            print(
+                f"  license: {entry.get('license', 'Stickman Studio original')}  "
+                f"attribution: {str(entry.get('attribution', ''))[:160]}"
+            )
+            if entry.get("renderer_compatibility"):
+                print("  renderers: " + ", ".join(entry["renderer_compatibility"]))
+            if entry["kind"] in ("component", "reusable_component") and entry.get("usage"):
                 print("  usage: " + entry["usage"].replace("\n", " | "))
     return 0
 

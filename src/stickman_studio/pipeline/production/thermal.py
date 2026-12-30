@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import subprocess
 import threading
 import time
@@ -11,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from ...utils.process_cleanup import _REGISTRY, terminate_owned_process
 from ...utils.subprocess import CommandResult, ProcessRunner
 from .errors import ThermalError
 
@@ -19,6 +21,7 @@ THERMAL_SCRIPT = REPO_ROOT / "remotion-entry" / "scripts" / "thermal-guard.cjs"
 
 DEFAULT_PREFLIGHT_MAX_C = 75.0
 DEFAULT_STOP_C = 90.0
+DEFAULT_GPU_STOP_C = 88.0
 DEFAULT_POLL_SECONDS = 0.5
 DEFAULT_THERMALD_POLL_SECONDS = 2.0
 DEFAULT_SENSOR_FAILURE_LIMIT = 2
@@ -47,6 +50,7 @@ class ThermalSettings:
     enabled: bool = True
     preflight_max_c: float = DEFAULT_PREFLIGHT_MAX_C
     stop_c: float = DEFAULT_STOP_C
+    gpu_stop_c: float = DEFAULT_GPU_STOP_C
     poll_seconds: float = DEFAULT_POLL_SECONDS
     monitor_gpu: bool = False
     cpu_sensor_path: Path | None = None
@@ -67,8 +71,13 @@ class ThermalSettings:
             self.preflight_max_c, "preflight_max_c", minimum=0.01, maximum=150.0
         )
         stop = _validate_number(self.stop_c, "stop_c", minimum=0.01, maximum=150.0)
+        gpu_stop = _validate_number(
+            self.gpu_stop_c, "gpu_stop_c", minimum=0.01, maximum=150.0
+        )
         if preflight >= stop:
             raise ValueError("preflight_max_c must be lower than stop_c")
+        if preflight >= gpu_stop:
+            raise ValueError("preflight_max_c must be lower than gpu_stop_c")
         poll = _validate_number(self.poll_seconds, "poll_seconds", minimum=0.01, maximum=60.0)
         thermald_poll = _validate_number(
             self.thermald_poll_seconds, "thermald_poll_seconds", minimum=0.05, maximum=300.0
@@ -88,6 +97,7 @@ class ThermalSettings:
         gpu_path = Path(self.gpu_sensor_path).expanduser() if self.gpu_sensor_path else None
         object.__setattr__(self, "preflight_max_c", preflight)
         object.__setattr__(self, "stop_c", stop)
+        object.__setattr__(self, "gpu_stop_c", gpu_stop)
         object.__setattr__(self, "poll_seconds", poll)
         object.__setattr__(self, "thermald_poll_seconds", thermald_poll)
         object.__setattr__(self, "cpu_sensor_path", cpu_path)
@@ -98,6 +108,7 @@ class ThermalSettings:
             "enabled": self.enabled,
             "preflight_max_c": self.preflight_max_c,
             "stop_c": self.stop_c,
+            "gpu_stop_c": self.gpu_stop_c,
             "poll_seconds": self.poll_seconds,
             "monitor_gpu": self.monitor_gpu,
             "cpu_sensor_path": str(self.cpu_sensor_path) if self.cpu_sensor_path else None,
@@ -121,6 +132,7 @@ def disabled_thermal_report(settings: ThermalSettings) -> dict[str, Any]:
         "thresholds": {
             "preflight_max_c": settings.preflight_max_c,
             "stop_c": settings.stop_c,
+            "gpu_stop_c": settings.gpu_stop_c,
         },
         "settings": settings.to_dict(),
         "sensors": None,
@@ -146,6 +158,7 @@ def _settings_cli_args(settings: ThermalSettings) -> list[str]:
     args = [
         f"--preflight-max-c={settings.preflight_max_c}",
         f"--stop-c={settings.stop_c}",
+        f"--gpu-stop-c={settings.gpu_stop_c}",
         f"--poll-seconds={settings.poll_seconds}",
         f"--monitor-gpu={'true' if settings.monitor_gpu else 'false'}",
         f"--missing-sensor-policy={settings.missing_sensor_policy}",
@@ -370,7 +383,9 @@ class ThermalWatcher:
                 text=True,
                 bufsize=1,
                 shell=False,
+                start_new_session=os.name != "nt",
             )
+            _REGISTRY.register(self._proc)
         except OSError as exc:
             raise ThermalError(
                 f"thermal monitor could not start: {exc}", code="thermal_monitor_failed"
@@ -411,16 +426,11 @@ class ThermalWatcher:
         if proc is None:
             return
         try:
-            if proc.poll() is None:
-                proc.terminate()
-                try:
-                    proc.wait(timeout=2.0)
-                except subprocess.TimeoutExpired:
-                    proc.kill()
-                    proc.wait(timeout=2.0)
+            terminate_owned_process(proc, grace_seconds=2.0)
         except (OSError, subprocess.SubprocessError):
             pass
         finally:
+            _REGISTRY.unregister(proc)
             self._returncode = proc.poll()
 
     @staticmethod

@@ -261,3 +261,61 @@ def test_legacy_cache_entries_are_never_reused_and_old_files_are_preserved(
     disabled_lookup = disabled_cache.lookup(job, plan)
     assert disabled_lookup.hit is False
     assert "disabled" in disabled_lookup.reason
+
+
+def test_renderer_identity_changes_still_cache_key_separately(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    entry, _ = _tree(tmp_path)
+    for relative in (
+        "src/studio/webgl/engine.ts",
+        "src/studio/webgl/materials.ts",
+        "src/studio/webgl/geometry.ts",
+        "src/studio/webgl/camera.ts",
+        "src/studio/webgl/rendererMode.ts",
+        "src/studio/webgl/resources.ts",
+        "src/studio/webgl/GpuScene.tsx",
+        "src/studio/webgl/overlays.tsx",
+        "src/educational/webgl/watchScene.ts",
+        "src/educational/WatchGPU.tsx",
+    ):
+        _write(entry / relative, "export const value = 1;\n")
+    _write(entry / "src" / "studio" / "webgl" / "engine.ts", "const shader = 1;\n")
+    svg_fp, plan, job, svg_key, _ = _plan_and_key(entry, tmp_path)
+    hybrid_fp = inspect_toolchain(
+        _config(
+            entry,
+            renderer_mode="hybrid",
+            graphics_profile="fast",
+            graphics_output_policy="gpu_native",
+        ),
+        runner=_node_runner(),
+    )
+    assert hybrid_fp.cache_eligible
+    assert hybrid_fp.dependencies is not None
+    assert hybrid_fp.dependencies.renderer_identity is not None
+    assert hybrid_fp.dependencies.renderer_identity_sha256
+    hybrid_key = compute_cache_key(job, plan, hybrid_fp)
+    assert hybrid_key != svg_key
+
+    # Shader-only edit changes the renderer identity/key.
+    _write(entry / "src" / "studio" / "webgl" / "engine.ts", "const shader = 2;\n")
+    edited_fp = inspect_toolchain(
+        _config(
+            entry,
+            renderer_mode="hybrid",
+            graphics_profile="fast",
+            graphics_output_policy="gpu_native",
+        ),
+        runner=_node_runner(),
+    )
+    assert compute_cache_key(job, plan, edited_fp) != hybrid_key
+
+    assert edited_fp.dependencies is not None
+    assert (
+        edited_fp.dependencies.renderer_identity_sha256
+        != hybrid_fp.dependencies.renderer_identity_sha256
+    )
+    assert svg_fp.dependencies is not None
+    assert hybrid_fp.dependencies.renderer_identity_sha256 != svg_fp.dependencies.renderer_identity_sha256

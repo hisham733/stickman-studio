@@ -161,3 +161,36 @@ Evidence lives per production, normally under `productions/<id>/work/` and
 - Keep output short; request `--detail` only when diagnosis requires it.
 - Check `--help` rather than guessing flags; keep production edits minimal.
 - Report real measured results only; never invent token/time savings.
+
+## Renderer selection and production efficiency
+
+Select the renderer explicitly in `studio_production.json` (`renderer`: `svg`,
+`webgl2` or `hybrid`; optional per-shot override). Legacy productions without a
+renderer stay SVG. New productions: prefer `webgl2` for complex mechanical
+objects, repeated geometry or GPU-suitable animation; prefer `hybrid` for
+educational scenes combining GPU geometry with captions/diagrams; prefer `svg`
+for simple illustrations, stickman characters and lightweight diagrams.
+`webgl2`/`hybrid` require hardware ANGLE WebGL2 (`fast`/`gpu_native`) and never
+fall back silently to software. Verified baseline: NVIDIA ANGLE, power-saver,
+Remotion concurrency 1, no external CPUQuota or CPU affinity restriction,
+native CPU resources, H.264 libx264 CRF 20, bundle cache enabled, no forced GPU
+rasterization, no NVENC for masters. Keep pixel_locked semantics for SVG.
+
+Default new educational settings: 60 s unless overridden, 1080x1920, 30 fps,
+short English captions, approved visual identity, physical interaction and
+geometry consistency, original synchronized sound effects, existing human
+review gates. Before drawing artwork or components search the existing catalog
+(`search_assets.py`, `--type components`, `--type reusable`) and reuse existing
+functions/components (GPU, SVG and Hybrid). Do not create parallel pipelines or
+repeat completed investigations.
+
+Efficient working rules: avoid repeated source inspections; group independent
+operations; batch related code corrections; avoid excessive TypeScript/test
+repetitions; use focused tests during development and keep mandatory final
+quality checks. Avoid redundant cache/SQLite investigations, unnecessary
+documentation and long production reports. Do not start development projects
+during ordinary video production unless required; stop work once acceptance
+criteria pass. The single production path is documented in
+`docs/PRODUCTION_QUICKSTART.md` (search components -> choose renderer -> shot
+list -> missing artwork -> validate -> preflight -> stills/contact sheet ->
+explicit human approval -> audio -> final MP4 -> concise timing report).

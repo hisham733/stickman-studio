@@ -59,9 +59,12 @@ class VideoDependencyFingerprint:
     dependency_complete: bool
     missing_dependencies: tuple[str, ...] = ()
     schema_version: str = VIDEO_DEPENDENCY_SCHEMA_VERSION
+    renderer_mode: str = "svg"
+    renderer_identity: dict[str, Any] | None = None
+    renderer_identity_sha256: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload = {
             "schema_version": self.schema_version,
             "remotion_source_tree_sha256": self.remotion_source_tree_sha256,
             "remotion_config_sha256": self.remotion_config_sha256,
@@ -81,6 +84,13 @@ class VideoDependencyFingerprint:
             "dependency_complete": self.dependency_complete,
             "missing_dependencies": list(self.missing_dependencies),
         }
+        if self.renderer_identity is not None or self.renderer_mode != "svg":
+            payload["renderer_mode"] = self.renderer_mode
+            payload["renderer_identity"] = (
+                dict(self.renderer_identity) if self.renderer_identity is not None else None
+            )
+            payload["renderer_identity_sha256"] = self.renderer_identity_sha256
+        return payload
 
 
 @dataclass(frozen=True)
@@ -273,6 +283,7 @@ def fingerprint_video_dependencies(
     package_lock_sha256: str | None = None,
     graphics_profile: str = "deterministic",
     graphics_output_policy: str = "pixel_locked",
+    renderer_mode: str = "svg",
 ) -> VideoDependencyFingerprint:
     """Fingerprint all renderer, asset, font and package dependencies.
 
@@ -392,6 +403,17 @@ def fingerprint_video_dependencies(
         if package_lock_sha256 is None:
             missing.append("package_lock_missing")
 
+    from .renderer_policy import renderer_identity_sha256, renderer_source_identity
+
+    renderer_identity = renderer_source_identity(
+        entry,
+        mode=renderer_mode,
+        graphics_profile=graphics_profile,
+        graphics_output_policy=graphics_output_policy,
+    )
+    if renderer_mode != "svg" and not renderer_identity.get("complete"):
+        missing.append("renderer_source_incomplete")
+    renderer_sha = renderer_identity_sha256(renderer_identity)
     missing_unique = tuple(sorted(set(missing)))
     return VideoDependencyFingerprint(
         remotion_source_tree_sha256=source_sha,
@@ -412,6 +434,9 @@ def fingerprint_video_dependencies(
         dependency_complete=not missing_unique,
         missing_dependencies=missing_unique,
         schema_version=VIDEO_DEPENDENCY_SCHEMA_VERSION,
+        renderer_mode=renderer_mode,
+        renderer_identity=renderer_identity,
+        renderer_identity_sha256=renderer_sha,
     )
 
 
@@ -476,7 +501,7 @@ def normalize_graphics_contract(report: dict[str, Any]) -> dict[str, Any]:
 
 def video_render_configuration(settings: RenderSettings) -> dict[str, Any]:
     """Output-affecting render configuration derived from the active command."""
-    return {
+    payload: dict[str, Any] = {
         "composition_id": "StudioFilm",
         "requested_codec": settings.codec,
         "command_codec": "h264",
@@ -492,6 +517,9 @@ def video_render_configuration(settings: RenderSettings) -> dict[str, Any]:
         "overwrite": True,
         "hardware_acceleration": "disable",
     }
+    if settings.renderer_mode != "svg":
+        payload["renderer_mode"] = settings.renderer_mode
+    return payload
 
 
 def build_video_output_contract(
@@ -548,6 +576,7 @@ def build_video_output_contract(
             package_lock_sha256=None,
             graphics_profile=render_settings.graphics.profile,
             graphics_output_policy=render_settings.graphics.output_policy,
+            renderer_mode=render_settings.renderer_mode,
         )
     if not deps.dependency_complete:
         missing.extend(deps.missing_dependencies)
@@ -565,6 +594,13 @@ def build_video_output_contract(
         missing.append("dependency_graphics_settings_mismatch")
         deps_dict["graphics_profile"] = render_settings.graphics.profile
         deps_dict["graphics_output_policy"] = render_settings.graphics.output_policy
+    if render_settings.renderer_mode != "svg":
+        deps_dict["renderer_mode"] = render_settings.renderer_mode
+    if (
+        deps_dict.get("renderer_mode", "svg") != render_settings.renderer_mode
+    ):
+        missing.append("dependency_renderer_mode_mismatch")
+        deps_dict["renderer_mode"] = render_settings.renderer_mode
 
     missing_unique = tuple(sorted(set(missing)))
     if missing_unique:
@@ -699,8 +735,12 @@ def _diff_reasons(stored: dict[str, Any], expected: dict[str, Any]) -> list[str]
             ("package_json_sha256", "package_changed"),
             ("package_lock_sha256", "package_changed"),
             ("dependency_complete", "dependency_incomplete"),
+            ("renderer_mode", "renderer_mode_changed"),
+            ("renderer_identity_sha256", "renderer_source_changed"),
         ):
-            if stored_deps.get(dep_key) != expected_deps.get(dep_key):
+            if stored_deps.get(dep_key, "svg" if dep_key == "renderer_mode" else None) != expected_deps.get(dep_key, "svg" if dep_key == "renderer_mode" else None):
+                if dep_key == "renderer_mode" and stored_deps.get("renderer_mode") is None and expected_deps.get("renderer_mode") is None:
+                    continue
                 reasons.append(label)
         if stored_deps.get("missing_dependencies") != expected_deps.get(
             "missing_dependencies"

@@ -647,3 +647,14 @@ def test_service_persists_thermal_report_and_marks_issue(
     markdown = Path(report.report_markdown_path or "").read_text(encoding="utf-8")
     assert "## Thermal Protection" in markdown
     assert "cpu_temperature" in markdown
+
+
+def test_gpu_stop_threshold_is_88c_for_gpu_rendering() -> None:
+    from stickman_studio.pipeline.production.thermal import _settings_cli_args
+
+    settings = ThermalSettings(monitor_gpu=True)
+    assert settings.gpu_stop_c == 88.0
+    assert "--gpu-stop-c=88.0" in _settings_cli_args(settings)
+    assert settings.to_dict()["gpu_stop_c"] == 88.0
+    with pytest.raises(ValueError, match="gpu_stop_c"):
+        ThermalSettings(preflight_max_c=80.0, gpu_stop_c=75.0)

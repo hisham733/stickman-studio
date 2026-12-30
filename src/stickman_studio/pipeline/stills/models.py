@@ -134,9 +134,12 @@ class StillDependencyFingerprint:
     system_fonts_sha256: str | None = None
     system_font_file_count: int = 0
     system_font_roots: tuple[dict[str, Any], ...] = ()
+    renderer_mode: str = "svg"
+    renderer_identity: dict[str, Any] | None = None
+    renderer_identity_sha256: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload = {
             "schema_version": self.schema_version,
             "remotion_source_tree_sha256": self.remotion_source_tree_sha256,
             "remotion_config_sha256": self.remotion_config_sha256,
@@ -156,6 +159,13 @@ class StillDependencyFingerprint:
             "system_font_file_count": self.system_font_file_count,
             "system_font_roots": [dict(item) for item in self.system_font_roots],
         }
+        if self.renderer_identity is not None or self.renderer_mode != "svg":
+            payload["renderer_mode"] = self.renderer_mode
+            payload["renderer_identity"] = (
+                dict(self.renderer_identity) if self.renderer_identity is not None else None
+            )
+            payload["renderer_identity_sha256"] = self.renderer_identity_sha256
+        return payload
 
 
 @dataclass(frozen=True)
@@ -220,6 +230,7 @@ class StillsConfig:
     system_font_dirs: tuple[Path, ...] | None = None
     graphics_profile: str = "deterministic"
     graphics_output_policy: str = "pixel_locked"
+    renderer_mode: str = "svg"
     batch_stills: bool = False
     batch_helper_script: Path | None = None
     bundle_cache_dir: Path | None = None
@@ -255,10 +266,14 @@ class StillsConfig:
                 "graphics_profile must be deterministic, fast or auto; "
                 f"got {self.graphics_profile!r}"
             )
-        if self.graphics_output_policy not in ("draft", "pixel_locked"):
+        if self.graphics_output_policy not in ("draft", "pixel_locked", "gpu_native"):
             raise ValueError(
-                "graphics_output_policy must be draft or pixel_locked; "
+                "graphics_output_policy must be draft, pixel_locked or gpu_native; "
                 f"got {self.graphics_output_policy!r}"
+            )
+        if self.renderer_mode not in ("svg", "webgl2", "hybrid"):
+            raise ValueError(
+                f"renderer_mode must be svg, webgl2 or hybrid; got {self.renderer_mode!r}"
             )
         if self.graphics_profile == "fast" and self.graphics_output_policy == "pixel_locked":
             raise ValueError(

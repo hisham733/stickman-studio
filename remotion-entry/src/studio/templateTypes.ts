@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import type { StudioProduction, StudioShot } from "./types";
 import type { StudioRuntime } from "./runtime";
+import type { RendererMode } from "./webgl/rendererMode";
 
 export type ShotTemplateProps = {
   readonly runtime: StudioRuntime;
@@ -18,5 +19,6 @@ export type ShotTemplateDefinition = {
   readonly id: string;
   readonly label: string;
   readonly description?: string;
+  readonly rendererModes?: readonly RendererMode[];
   readonly component: FC<ShotTemplateProps>;
 };

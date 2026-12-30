@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "timeline": {
+    "duration_seconds": 30.0,
+    "fps": 30.0,
+    "frame_count": 900
+  },
+  "cues": [
+    {
+      "cue_id": "open_cover",
+      "kind": "sfx",
+      "path": "open_cover.wav",
+      "start_seconds": 0.0,
+      "duration_seconds": 3.0,
+      "gain_db": -1.5,
+      "loop": false
+    },
+    {
+      "cue_id": "wind_crown",
+      "kind": "sfx",
+      "path": "wind_crown.wav",
+      "start_seconds": 3.0,
+      "duration_seconds": 4.0,
+      "gain_db": 0.5,
+      "loop": false
+    },
+    {
+      "cue_id": "release_train",
+      "kind": "sfx",
+      "path": "release_train.wav",
+      "start_seconds": 7.0,
+      "duration_seconds": 5.0,
+      "gain_db": 0.0,
+      "loop": false
+    },
+    {
+      "cue_id": "transfer_pair",
+      "kind": "sfx",
+      "path": "transfer_pair.wav",
+      "start_seconds": 12.0,
+      "duration_seconds": 5.0,
+      "gain_db": 0.0,
+      "loop": false
+    },
+    {
+      "cue_id": "escapement",
+      "kind": "sfx",
+      "path": "escapement.wav",
+      "start_seconds": 17.0,
+      "duration_seconds": 5.0,
+      "gain_db": 0.0,
+      "loop": false
+    },
+    {
+      "cue_id": "hands_sweep",
+      "kind": "sfx",
+      "path": "hands_sweep.wav",
+      "start_seconds": 22.0,
+      "duration_seconds": 4.0,
+      "gain_db": -1.5,
+      "loop": false
+    },
+    {
+      "cue_id": "close_precision",
+      "kind": "sfx",
+      "path": "close_precision.wav",
+      "start_seconds": 26.0,
+      "duration_seconds": 4.0,
+      "gain_db": -0.5,
+      "loop": false
+    }
+  ],
+  "allowed_silence_windows": [],
+  "voice_overlap_policy": {
+    "mode": "allow",
+    "max_overlap_seconds": 0,
+    "allowed_pairs": []
+  },
+  "scene_voice_overlap_policies": {}
+}

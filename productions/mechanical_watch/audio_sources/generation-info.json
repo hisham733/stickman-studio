@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "production_id": "mechanical_watch",
+  "sample_rate": 48000,
+  "channels": 2,
+  "duration_seconds": 30.0,
+  "generator": "generate_audio.py",
+  "numpy_only": true,
+  "stems": [
+    {
+      "path": "open_cover.wav",
+      "duration_seconds": 3.0,
+      "peak_scale": 3.600038
+    },
+    {
+      "path": "wind_crown.wav",
+      "duration_seconds": 4.0,
+      "peak_scale": 2.293264
+    },
+    {
+      "path": "release_train.wav",
+      "duration_seconds": 5.0,
+      "peak_scale": 2.538941
+    },
+    {
+      "path": "transfer_pair.wav",
+      "duration_seconds": 5.0,
+      "peak_scale": 2.907428
+    },
+    {
+      "path": "escapement.wav",
+      "duration_seconds": 5.0,
+      "peak_scale": 2.660905
+    },
+    {
+      "path": "hands_sweep.wav",
+      "duration_seconds": 4.0,
+      "peak_scale": 4.167536
+    },
+    {
+      "path": "close_precision.wav",
+      "duration_seconds": 4.0,
+      "peak_scale": 3.861521
+    }
+  ],
+  "generated_at": "2026-12-30T10:55:31+0800",
+  "elapsed_seconds": 0.433
+}

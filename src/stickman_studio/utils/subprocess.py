@@ -9,6 +9,12 @@ import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .process_cleanup import (
+    DEFAULT_GRACE_SECONDS,
+    _REGISTRY,
+    terminate_owned_process,
+)
+
 
 @dataclass
 class CommandResult:
@@ -48,20 +54,10 @@ def _taskkill(process: subprocess.Popen[str], *, force: bool) -> None:
 
 
 def _signal_process_tree(process: subprocess.Popen[str], *, force: bool) -> None:
-    if os.name == "nt":
-        _taskkill(process, force=force)
+    if force:
+        terminate_owned_process(process, grace_seconds=0.0)
         return
-
-    sig = signal.SIGKILL if force else signal.SIGTERM
-    try:
-        os.killpg(process.pid, sig)
-    except ProcessLookupError:
-        return
-    except PermissionError:
-        if force:
-            process.kill()
-        else:
-            process.terminate()
+    terminate_owned_process(process, grace_seconds=DEFAULT_GRACE_SECONDS)
 
 
 class ProcessRunner:
@@ -80,7 +76,9 @@ class ProcessRunner:
             self._cancelled = True
             process = self._process
         if process is not None:
-            _signal_process_tree(process, force=True)
+            terminate_owned_process(
+                process, grace_seconds=self._termination_grace_seconds
+            )
 
     def reset_cancel(self) -> None:
         with self._lock:
@@ -117,23 +115,34 @@ class ProcessRunner:
             start_new_session=os.name != "nt",
             creationflags=_creationflags(),
         )
+        _REGISTRY.register(process)
         with self._lock:
             self._process = process
             cancel_requested = self._cancelled
         if cancel_requested:
-            _signal_process_tree(process, force=True)
+            terminate_owned_process(
+                process, grace_seconds=self._termination_grace_seconds
+            )
         timed_out = False
         try:
             stdout, stderr = process.communicate(timeout=timeout)
         except subprocess.TimeoutExpired:
             timed_out = True
-            _signal_process_tree(process, force=False)
+            terminate_owned_process(
+                process, grace_seconds=self._termination_grace_seconds
+            )
             try:
-                stdout, stderr = process.communicate(timeout=self._termination_grace_seconds)
+                stdout, stderr = process.communicate(timeout=1.0)
             except subprocess.TimeoutExpired:
-                _signal_process_tree(process, force=True)
+                terminate_owned_process(process, grace_seconds=0.0)
                 stdout, stderr = process.communicate()
+        except BaseException:
+            terminate_owned_process(
+                process, grace_seconds=self._termination_grace_seconds
+            )
+            raise
         finally:
+            _REGISTRY.unregister(process)
             with self._lock:
                 self._process = None
                 cancelled = self._cancelled

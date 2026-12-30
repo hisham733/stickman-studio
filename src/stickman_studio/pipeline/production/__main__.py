@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from ...utils.process_cleanup import install_signal_cleanup
+
 import argparse
 import json
 import sys
@@ -69,6 +71,7 @@ def _add_common(parser: argparse.ArgumentParser) -> None:
         default=DEFAULT_CONCURRENCY_PROFILE,
     )
     parser.add_argument("--concurrency-history", type=Path, default=None)
+    parser.add_argument("--renderer", choices=("svg", "webgl2", "hybrid"), default=None)
     parser.add_argument(
         "--graphics-profile",
         choices=VALID_GRAPHICS_PROFILES,
@@ -137,6 +140,25 @@ def _add_common(parser: argparse.ArgumentParser) -> None:
 
 
 def _request(args: argparse.Namespace) -> ProductionRequest:
+    from .renderer_policy import resolve_renderer_from_file
+
+    selection = resolve_renderer_from_file(
+        Path(args.production).expanduser() if args.production is not None else None
+    )
+    if args.renderer is not None and args.renderer != selection.mode:
+        raise ValueError(
+            f"--renderer {args.renderer!r} conflicts with production renderer {selection.mode!r}; "
+            "set renderer explicitly in studio_production.json"
+        )
+    if not selection.supported:
+        raise ValueError("; ".join(selection.errors) or "unsupported renderer selection")
+    graphics_profile = args.graphics_profile
+    graphics_output_policy = args.graphics_output_policy
+    if graphics_profile == DEFAULT_GRAPHICS_PROFILE:
+        graphics_profile = selection.graphics_profile
+    if graphics_output_policy == DEFAULT_GRAPHICS_OUTPUT_POLICY:
+        graphics_output_policy = selection.graphics_output_policy
+    monitor_gpu = bool(args.thermal_monitor_gpu or selection.monitor_gpu)
     return ProductionRequest(
         production_path=args.production,
         spec_path=args.spec,
@@ -162,15 +184,16 @@ def _request(args: argparse.Namespace) -> ProductionRequest:
             concurrency_explicit=args.concurrency is not None,
             timeout_seconds=args.timeout_seconds,
             graphics=GraphicsSettings(
-                profile=args.graphics_profile,
-                output_policy=args.graphics_output_policy,
+                profile=graphics_profile,
+                output_policy=graphics_output_policy,
             ),
+            renderer_mode=selection.mode,
             thermal=ThermalSettings(
                 enabled=not args.thermal_disabled,
                 preflight_max_c=args.thermal_preflight_max_c,
                 stop_c=args.thermal_stop_c,
                 poll_seconds=args.thermal_poll_seconds,
-                monitor_gpu=args.thermal_monitor_gpu,
+                monitor_gpu=monitor_gpu,
                 cpu_sensor_path=args.thermal_cpu_sensor,
                 gpu_sensor_path=args.thermal_gpu_sensor,
                 missing_sensor_policy=args.thermal_missing_sensor_policy,
@@ -220,6 +243,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    install_signal_cleanup()
     parser = _build_parser()
     args = parser.parse_args(argv)
     try:

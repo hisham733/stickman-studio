@@ -1,19 +1,20 @@
 import { contactPath, slotContour, type Point } from "./contact";
 
-export type Camera = Readonly<{ yaw: number; pitch: number; targetY: number; zoom: number }>;
+export type Camera = Readonly<{ yaw: number; pitch: number; targetY: number; zoom: number; targetX?: number }>;
 export const front: Camera = { yaw: 0, pitch: 0.15, targetY: 0, zoom: 1.19 };
 export const threeQuarter: Camera = { yaw: 0.59, pitch: 0.32, targetY: 0, zoom: 1.12 };
 export const overhead: Camera = { yaw: 0, pitch: Math.PI / 2, targetY: 0, zoom: 1 };
 
 // Positive y points down, positive z toward the front. One pinhole projection
 // covers the work surface, glass, water, guides, cardboard and blade contact.
-export function projector({ yaw, pitch, targetY, zoom }: Camera) {
+export function projector({ yaw, pitch, targetY, zoom, targetX = 0 }: Camera) {
   const s = Math.sin(yaw), c = Math.cos(yaw), up = Math.sin(pitch), flat = Math.cos(pitch);
   return (x: number, y: number, z: number): Point => {
-    const depth = x * s + (z + 90) * c;
+    const dx = x - targetX;
+    const depth = dx * s + (z + 90) * c;
     const dy = y - targetY;
     const scale = zoom / (1 - (depth * flat - dy * up) / 3600);
-    return { x: 540 + (x * c - (z + 90) * s) * scale, y: 878 + (dy * flat + depth * up) * scale };
+    return { x: 540 + (dx * c - (z + 90) * s) * scale, y: 878 + (dy * flat + depth * up) * scale };
   };
 }
 

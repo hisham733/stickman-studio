@@ -8,6 +8,7 @@ const { spawnSync } = require('node:child_process');
 const SCHEMA_VERSION = '1.0';
 const DEFAULT_PREFLIGHT_MAX_C = 75.0;
 const DEFAULT_STOP_C = 90.0;
+const DEFAULT_GPU_STOP_C = 88.0;
 const DEFAULT_POLL_SECONDS = 0.5;
 const DEFAULT_THERMALD_POLL_SECONDS = 2.0;
 const DEFAULT_SENSOR_FAILURE_LIMIT = 2;
@@ -105,6 +106,11 @@ function normalizeThermalSettings(input = {}) {
     input['preflight-max-c']
   );
   const stop = firstDefined(input.stop_c, input.stopC, input['stop-c']);
+  const gpuStop = firstDefined(
+    input.gpu_stop_c,
+    input.gpuStopC,
+    input['gpu-stop-c']
+  );
   const poll = firstDefined(input.poll_seconds, input.pollSeconds, input['poll-seconds']);
   const thermaldPoll = firstDefined(
     input.thermald_poll_seconds,
@@ -151,6 +157,8 @@ function normalizeThermalSettings(input = {}) {
         ? DEFAULT_PREFLIGHT_MAX_C
         : toFiniteNumber(preflight, 'preflight_max_c'),
     stop_c: stop === undefined ? DEFAULT_STOP_C : toFiniteNumber(stop, 'stop_c'),
+    gpu_stop_c:
+      gpuStop === undefined ? DEFAULT_GPU_STOP_C : toFiniteNumber(gpuStop, 'gpu_stop_c'),
     poll_seconds:
       poll === undefined ? DEFAULT_POLL_SECONDS : toFiniteNumber(poll, 'poll_seconds'),
     monitor_gpu:
@@ -173,6 +181,12 @@ function normalizeThermalSettings(input = {}) {
   if (settings.preflight_max_c <= MIN_VALID_C || settings.preflight_max_c > MAX_VALID_C) {
     throw new ThermalGuardError(
       'preflight_max_c must be greater than 0 and at most 150',
+      'thermal_invalid_settings'
+    );
+  }
+  if (settings.gpu_stop_c <= MIN_VALID_C || settings.gpu_stop_c > MAX_VALID_C) {
+    throw new ThermalGuardError(
+      'gpu_stop_c must be greater than 0 and at most 150',
       'thermal_invalid_settings'
     );
   }
@@ -227,6 +241,7 @@ function settingsFromCliArgs(args) {
         : firstDefined(args.enabled, args['thermal-enabled']),
     preflight_max_c: firstDefined(args['preflight-max-c'], args.preflight_max_c),
     stop_c: firstDefined(args['stop-c'], args.stop_c),
+    gpu_stop_c: firstDefined(args['gpu-stop-c'], args.gpu_stop_c),
     poll_seconds: firstDefined(args['poll-seconds'], args.poll_seconds),
     monitor_gpu: firstDefined(args['monitor-gpu'], args.monitor_gpu),
     cpu_sensor_path: firstDefined(args['cpu-sensor'], args.cpu_sensor_path),
@@ -724,6 +739,7 @@ function disabledThermalReport(settings) {
     thresholds: {
       preflight_max_c: settings.preflight_max_c,
       stop_c: settings.stop_c,
+      gpu_stop_c: settings.gpu_stop_c,
     },
     settings: publicSettings(settings),
     sensors: null,
@@ -774,6 +790,7 @@ function preflightThermal(settingsInput, deps = {}) {
         thresholds: {
           preflight_max_c: settings.preflight_max_c,
           stop_c: settings.stop_c,
+          gpu_stop_c: settings.gpu_stop_c,
         },
         settings: publicSettings(settings),
         sensors,
@@ -804,9 +821,6 @@ function preflightThermal(settingsInput, deps = {}) {
     warnings.push(message);
   }
 
-  if (gpuSensor.enabled && !gpuSensor.available) {
-    warnings.push(`optional GPU thermal sensor unavailable: ${gpuSensor.error || 'not found'}`);
-  }
 
   const sampleStart = process.hrtime.bigint();
   const cpuReading = cpuSensor.available ? readSensor(cpuSensor, deps) : null;
@@ -848,6 +862,7 @@ function preflightThermal(settingsInput, deps = {}) {
     thresholds: {
       preflight_max_c: settings.preflight_max_c,
       stop_c: settings.stop_c,
+      gpu_stop_c: settings.gpu_stop_c,
     },
     settings: publicSettings(settings),
     sensors,
@@ -883,6 +898,52 @@ function preflightThermal(settingsInput, deps = {}) {
     ended_at: nowIso(),
   };
 
+  if (gpuSensor.enabled && !gpuSensor.available) {
+    const gpuMessage = `GPU thermal sensor unavailable: ${gpuSensor.error || 'not found'}`;
+    if (settings.missing_sensor_policy === 'fail') {
+      return {
+        ...baseReport,
+        ok: false,
+        status: 'failed',
+        code: 'thermal_sensor_unavailable',
+        message: gpuMessage,
+        abort_reason: 'sensor_unavailable',
+        abort: {
+          reason: 'sensor_unavailable',
+          source: 'gpu',
+          temperature_c: null,
+          threshold_c: settings.preflight_max_c,
+          time: nowIso(),
+          message: gpuMessage,
+        },
+      };
+    }
+    warnings.push(gpuMessage);
+  }
+  if (
+    gpuSensor.enabled &&
+    gpuSensor.available &&
+    gpuValue === null &&
+    settings.missing_sensor_policy === 'fail'
+  ) {
+    const gpuMessage = `GPU thermal sensor reading invalid: ${errors.gpu || 'unknown error'}`;
+    return {
+      ...baseReport,
+      ok: false,
+      status: 'failed',
+      code: 'thermal_sensor_invalid',
+      message: gpuMessage,
+      abort_reason: 'sensor_invalid',
+      abort: {
+        reason: 'sensor_invalid',
+        source: 'gpu',
+        temperature_c: null,
+        threshold_c: settings.preflight_max_c,
+        time: nowIso(),
+        message: gpuMessage,
+      },
+    };
+  }
   if (cpuSensor.available && !cpuReading.ok) {
     if (settings.missing_sensor_policy === 'fail') {
       return {
@@ -1202,6 +1263,7 @@ class ThermalMonitor {
     if (gpuSensor && gpuSensor.enabled && gpuSensor.available) {
       if (gpuReading && gpuReading.ok) {
         gpuOk = true;
+        this.consecutiveGpuFailures = 0;
         sample.gpu_c = gpuReading.value_c;
         if (this.maxGpuTempC === null || gpuReading.value_c > this.maxGpuTempC) {
           this.maxGpuTempC = gpuReading.value_c;
@@ -1209,7 +1271,8 @@ class ThermalMonitor {
       } else {
         const err = (gpuReading && gpuReading.error) || 'gpu_sensor_unavailable';
         sample.errors.gpu = err;
-        this._recordWarning(`optional GPU temperature unavailable: ${err}`);
+        this.consecutiveGpuFailures = (this.consecutiveGpuFailures || 0) + 1;
+        this._recordWarning(`GPU temperature unavailable: ${err}`);
       }
     }
     if (cpuOk || gpuOk) {
@@ -1241,6 +1304,21 @@ class ThermalMonitor {
           threshold_c: null,
           message: `CPU thermal sensor failed ${this.consecutiveFailures} consecutive samples: ${sample.errors.cpu}`,
         });
+      } else if (
+        gpuSensor &&
+        gpuSensor.enabled &&
+        gpuSensor.available &&
+        !gpuOk &&
+        (this.consecutiveGpuFailures || 0) >= this.settings.sensor_failure_limit &&
+        this.settings.missing_sensor_policy === 'fail'
+      ) {
+        this._triggerAbort({
+          reason: 'sensor_unavailable',
+          source: 'gpu',
+          temperature_c: null,
+          threshold_c: null,
+          message: `GPU thermal sensor failed ${this.consecutiveGpuFailures} consecutive samples: ${sample.errors.gpu}`,
+        });
       } else if (cpuOk && sample.cpu_c >= this.settings.stop_c) {
         this._triggerAbort({
           reason: 'cpu_temperature',
@@ -1249,13 +1327,13 @@ class ThermalMonitor {
           threshold_c: this.settings.stop_c,
           message: `CPU temperature ${sample.cpu_c.toFixed(1)}C reached stop threshold ${this.settings.stop_c.toFixed(1)}C`,
         });
-      } else if (gpuOk && sample.gpu_c >= this.settings.stop_c) {
+      } else if (gpuOk && sample.gpu_c >= this.settings.gpu_stop_c) {
         this._triggerAbort({
           reason: 'gpu_temperature',
           source: 'gpu',
           temperature_c: sample.gpu_c,
-          threshold_c: this.settings.stop_c,
-          message: `GPU temperature ${sample.gpu_c.toFixed(1)}C reached stop threshold ${this.settings.stop_c.toFixed(1)}C`,
+          threshold_c: this.settings.gpu_stop_c,
+          message: `GPU temperature ${sample.gpu_c.toFixed(1)}C reached stop threshold ${this.settings.gpu_stop_c.toFixed(1)}C`,
         });
       }
     }

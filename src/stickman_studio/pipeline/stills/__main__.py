@@ -136,7 +136,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--graphics-output-policy",
-        choices=("draft", "pixel_locked"),
+        choices=("draft", "pixel_locked", "gpu_native"),
         default="pixel_locked",
     )
     parser.add_argument("--capability-cache-dir", type=Path)
@@ -179,21 +179,43 @@ def _config_from_args(args: argparse.Namespace) -> StillsConfig:
         else None
     )
     protected = tuple(Path(item).expanduser().resolve() for item in args.protected_root)
+    from ..production.renderer_policy import resolve_renderer_from_file
+
+    selection = resolve_renderer_from_file(
+        Path(args.production).expanduser().resolve()
+        if getattr(args, "production", None) is not None
+        else None
+    )
+    if not selection.supported:
+        raise ValueError(
+            "; ".join(selection.errors) or "unsupported renderer selection"
+        )
+    graphics_profile = args.graphics_profile
+    graphics_output_policy = args.graphics_output_policy
+    if graphics_profile == "deterministic":
+        graphics_profile = selection.graphics_profile
+    if graphics_output_policy == "pixel_locked":
+        graphics_output_policy = selection.graphics_output_policy
+    monitor_gpu = bool(args.thermal_monitor_gpu or selection.monitor_gpu)
+    gpu_stop_c = selection.gpu_stop_c
     thermal: ThermalSettings | None = None
     if args.thermal_protection:
-        thermal = ThermalSettings(
-            enabled=True,
-            preflight_max_c=args.thermal_preflight_max_c,
-            stop_c=args.thermal_stop_c,
-            poll_seconds=args.thermal_poll_seconds,
-            monitor_gpu=args.thermal_monitor_gpu,
-            cpu_sensor_path=args.thermal_cpu_sensor,
-            gpu_sensor_path=args.thermal_gpu_sensor,
-            missing_sensor_policy=args.thermal_missing_sensor_policy,
-            sensor_failure_limit=args.thermal_sensor_failure_limit,
-            thermald_enabled=not args.thermal_no_thermald,
-            thermald_poll_seconds=args.thermal_thermald_poll_seconds,
-        )
+        thermal_kwargs: dict[str, Any] = {
+            "enabled": True,
+            "preflight_max_c": args.thermal_preflight_max_c,
+            "stop_c": args.thermal_stop_c,
+            "poll_seconds": args.thermal_poll_seconds,
+            "monitor_gpu": monitor_gpu,
+            "cpu_sensor_path": args.thermal_cpu_sensor,
+            "gpu_sensor_path": args.thermal_gpu_sensor,
+            "missing_sensor_policy": args.thermal_missing_sensor_policy,
+            "sensor_failure_limit": args.thermal_sensor_failure_limit,
+            "thermald_enabled": not args.thermal_no_thermald,
+            "thermald_poll_seconds": args.thermal_thermald_poll_seconds,
+        }
+        if gpu_stop_c is not None and args.thermal_stop_c == DEFAULT_STOP_C:
+            thermal_kwargs["gpu_stop_c"] = gpu_stop_c
+        thermal = ThermalSettings(**thermal_kwargs)
     return StillsConfig(
         remotion_cli=remotion_cli,
         remotion_entry=remotion_entry,
@@ -218,8 +240,9 @@ def _config_from_args(args: argparse.Namespace) -> StillsConfig:
         system_font_dirs=(
             tuple(args.system_font_dir) if args.system_font_dir is not None else None
         ),
-        graphics_profile=args.graphics_profile,
-        graphics_output_policy=args.graphics_output_policy,
+        graphics_profile=graphics_profile,
+        graphics_output_policy=graphics_output_policy,
+        renderer_mode=selection.mode,
         batch_stills=args.batch_stills,
         batch_helper_script=args.batch_helper_script,
         bundle_cache_dir=args.bundle_cache_dir,

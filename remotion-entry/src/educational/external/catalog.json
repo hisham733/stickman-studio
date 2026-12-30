@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Stickman Studio external educational assets and animation components. Search before creating new artwork or animation components; reuse only when suitable and without sacrificing visual quality.",
+  "description": "Stickman Studio external educational assets and animation components. Search before creating new artwork or animation components; reuse only when suitable and without sacrificing visual quality. Reusable GPU/SVG/Hybrid studio components are listed under reusable_components.",
   "sources": {
     "svgcollection": {
       "repository": "https://github.com/KYU49/SvgCollectionOfLabEquipment",
@@ -4156,6 +4156,237 @@
         "gridColor": "grid colour"
       },
       "usage": "import { LineChartAnim, defaultLineChartAnimProps } from \"./educational/external/free-remotion/src/components/line-chart-anim/LineChartAnim\";\n<LineChartAnim {...defaultLineChartAnimProps} title=\"Water level\" />"
+    }
+  ],
+  "reusable_components": [
+    {
+      "id": "studio-webgl:engine",
+      "name": "WebGL2 vector engine",
+      "category": "renderer",
+      "renderer_compatibility": [
+        "webgl2",
+        "hybrid"
+      ],
+      "keywords": [
+        "webgl2",
+        "gpu",
+        "mesh",
+        "meshbuilder",
+        "renderer",
+        "gradient",
+        "texture",
+        "draw"
+      ],
+      "path": "remotion-entry/src/studio/webgl/engine.ts",
+      "dependencies": [],
+      "description": "Zero-dependency WebGL2 2.5D vector engine: MeshBuilder, GLRenderer, DynamicMesh, matrices, gradient/solid textures and mesh disposal.",
+      "usage": "import { GLRenderer, MeshBuilder } from '../studio/webgl';",
+      "attribution": "Stickman Studio original component; no external attribution required."
+    },
+    {
+      "id": "studio-webgl:gears",
+      "name": "Gear geometry and rotation relationships",
+      "category": "mechanism",
+      "renderer_compatibility": [
+        "webgl2",
+        "hybrid",
+        "svg"
+      ],
+      "keywords": [
+        "gear",
+        "teeth",
+        "mesh",
+        "ratio",
+        "rotation",
+        "mechanical",
+        "involute",
+        "mechanism"
+      ],
+      "path": "remotion-entry/src/studio/webgl/geometry.ts",
+      "dependencies": [
+        "engine.ts"
+      ],
+      "description": "gearProfile, addGearMesh, meshedGearAngle, addShaft, addHub and addExtrudedPolygon helpers shared by GPU and SVG scenes.",
+      "usage": "addGearMesh(builder, { teeth: 30, module: 5, rotationDeg, color: GOLD.main }); const driven = meshedGearAngle({ driverAngleDeg, driverTeeth: 30, drivenTeeth: 12 });",
+      "attribution": "Stickman Studio original component; no external attribution required."
+    },
+    {
+      "id": "studio-webgl:materials",
+      "name": "Metallic materials and gradient textures",
+      "category": "material",
+      "renderer_compatibility": [
+        "webgl2",
+        "hybrid"
+      ],
+      "keywords": [
+        "gold",
+        "steel",
+        "metal",
+        "gradient",
+        "material",
+        "palette",
+        "texture",
+        "blue"
+      ],
+      "path": "remotion-entry/src/studio/webgl/materials.ts",
+      "dependencies": [
+        "engine.ts"
+      ],
+      "description": "Gold, steel and blue metallic palettes plus reusable linear/radial gradient specs and educational background gradient.",
+      "usage": "renderer.registerTexture('goldFace', GOLD_FACE_GRADIENT); renderer.drawMesh(mesh, model, 1);",
+      "attribution": "Stickman Studio original component; no external attribution required."
+    },
+    {
+      "id": "studio-webgl:camera",
+      "name": "Camera projection helpers",
+      "category": "camera",
+      "renderer_compatibility": [
+        "webgl2",
+        "hybrid",
+        "svg"
+      ],
+      "keywords": [
+        "camera",
+        "projection",
+        "projector",
+        "perspective",
+        "matrix",
+        "transform"
+      ],
+      "path": "remotion-entry/src/studio/webgl/camera.ts",
+      "dependencies": [
+        "engine.ts"
+      ],
+      "description": "Shared pinhole-projector matrix and point projection matching the SVG workbench camera.",
+      "usage": "renderer.setProjection(projectorMatrix(camera), camera); const p = projectPoint(camera, x, y, z);",
+      "attribution": "Stickman Studio original component; no external attribution required."
+    },
+    {
+      "id": "studio-webgl:resources",
+      "name": "GPU resource cache and disposal group",
+      "category": "lifecycle",
+      "renderer_compatibility": [
+        "webgl2",
+        "hybrid"
+      ],
+      "keywords": [
+        "cache",
+        "resource",
+        "dispose",
+        "lifecycle",
+        "mesh",
+        "texture",
+        "memory"
+      ],
+      "path": "remotion-entry/src/studio/webgl/resources.ts",
+      "dependencies": [],
+      "description": "Content-keyed ResourceCache and DisposableGroup for reusable meshes/textures with deterministic disposal.",
+      "usage": "const meshes = new ResourceCache((key) => upload(key)); // clear on unmount",
+      "attribution": "Stickman Studio original component; no external attribution required."
+    },
+    {
+      "id": "studio-webgl:overlays",
+      "name": "Captions, scientific arrows and labels (SVG overlay)",
+      "category": "overlay",
+      "renderer_compatibility": [
+        "svg",
+        "hybrid"
+      ],
+      "keywords": [
+        "caption",
+        "overlay",
+        "arrow",
+        "label",
+        "diagram",
+        "annotation",
+        "text",
+        "education"
+      ],
+      "path": "remotion-entry/src/studio/webgl/overlays.tsx",
+      "dependencies": [
+        "react"
+      ],
+      "description": "React/SVG overlay primitives rendered above GPU scenes: OverlayLayer, LabelChip, ScientificArrow, ScientificLabel, ContactDot, EducationalBackground.",
+      "usage": "<GpuScene ... overlay={<OverlayLayer><ScientificLabel text='30T WHEEL' position={p}/></OverlayLayer>} />",
+      "attribution": "Stickman Studio original component; no external attribution required."
+    },
+    {
+      "id": "studio-webgl:gpuscene",
+      "name": "GpuScene React bridge",
+      "category": "renderer",
+      "renderer_compatibility": [
+        "webgl2",
+        "hybrid"
+      ],
+      "keywords": [
+        "gpu",
+        "canvas",
+        "react",
+        "remotion",
+        "scene",
+        "lifecycle",
+        "overlay"
+      ],
+      "path": "remotion-entry/src/studio/webgl/GpuScene.tsx",
+      "dependencies": [
+        "react",
+        "remotion",
+        "engine.ts"
+      ],
+      "description": "Creates one WebGL2 renderer per mount, renders deterministic frame state, layers React/SVG children as overlays and disposes GPU resources on unmount.",
+      "usage": "<GpuScene width={1080} height={1920} frame={frame} createScene={(r) => new MyScene(r)} overlay={<Caption/>}/>",
+      "attribution": "Stickman Studio original component; no external attribution required."
+    },
+    {
+      "id": "studio-webgl:contact-liquid",
+      "name": "Contact anchors and liquid-level helpers",
+      "category": "diagram",
+      "renderer_compatibility": [
+        "webgl2",
+        "hybrid",
+        "svg"
+      ],
+      "keywords": [
+        "contact",
+        "anchor",
+        "liquid",
+        "level",
+        "fill",
+        "gauge",
+        "diagram",
+        "arrow"
+      ],
+      "path": "remotion-entry/src/studio/webgl/geometry.ts",
+      "dependencies": [
+        "engine.ts"
+      ],
+      "description": "contactAnchor and liquidLevel helpers for educational diagrams and fluid scenes.",
+      "usage": "const surface = liquidLevel({ bottom: 398, top: -203, fill: 0.5 });",
+      "attribution": "Stickman Studio original component; no external attribution required."
+    },
+    {
+      "id": "educational:captions-svg",
+      "name": "Educational word-reveal captions",
+      "category": "caption",
+      "renderer_compatibility": [
+        "svg",
+        "hybrid"
+      ],
+      "keywords": [
+        "caption",
+        "text",
+        "subtitle",
+        "words",
+        "svg",
+        "education"
+      ],
+      "path": "remotion-entry/src/educational/Captions.tsx",
+      "dependencies": [
+        "react"
+      ],
+      "description": "Existing SVG word-by-word educational captions for 1080x1920 Remotion compositions.",
+      "usage": "<Captions text={caption} frame={frame} y={1540}/>",
+      "attribution": "Stickman Studio original component; no external attribution required."
     }
   ]
 }

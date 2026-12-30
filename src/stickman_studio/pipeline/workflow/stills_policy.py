@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any, Iterable
@@ -23,6 +24,66 @@ SCAN_PRUNED_DIRS = frozenset(
     {".git", "node_modules", "dist", "build", ".cache", "__pycache__", ".venv", "venv"}
 )
 
+
+
+# Implementation files whose behaviour determines whether the batch still path
+# is equivalent to the per-job path. Changes elsewhere (docs, unrelated
+# productions, other subjects' assets) do not invalidate existing evidence.
+_BATCH_IMPLEMENTATION_FILES = (
+    "remotion-entry/scripts/batch-stills.cjs",
+    "remotion-entry/scripts/graphics-backend.cjs",
+    "remotion-entry/src/educational/register.tsx",
+    "remotion-entry/src/educational/Captions.tsx",
+    "remotion-entry/src/educational/contact.ts",
+    "remotion-entry/src/educational/gears.ts",
+    "remotion-entry/src/educational/state.ts",
+    "remotion-entry/src/educational/watchMechanics.ts",
+    "remotion-entry/src/educational/MechanicalWatch.tsx",
+    "remotion-entry/src/educational/GearsFilm.tsx",
+    "remotion-entry/src/educational/WindowGauge.tsx",
+    "remotion-entry/src/educational/Workbench.tsx",
+    "remotion-entry/src/educational/WatchGPU.tsx",
+)
+_BATCH_IMPLEMENTATION_TREES = (
+    "remotion-entry/src/studio",
+    "remotion-entry/src/educational/webgl",
+)
+_BATCH_EVIDENCE_SCHEMA_VERSION = "2.0"
+
+
+def batch_implementation_fingerprint(repo_root: Path) -> str:
+    """Deterministic fingerprint of the rendering implementation for evidence."""
+    root = Path(repo_root).resolve()
+    entries: list[tuple[str, str]] = []
+    seen: set[str] = set()
+
+    def add_file(path: Path, label: str) -> None:
+        if label in seen or not path.is_file():
+            return
+        seen.add(label)
+        entries.append((label, hashlib.sha256(path.read_bytes()).hexdigest()))
+
+    for relative in _BATCH_IMPLEMENTATION_FILES:
+        add_file(root / relative, relative)
+    for relative in _BATCH_IMPLEMENTATION_TREES:
+        tree = root / relative
+        if not tree.is_dir():
+            continue
+        for directory, dirnames, filenames in _walk_files(tree):
+            dirnames[:] = sorted(dirnames)
+            for filename in sorted(filenames):
+                path = directory / filename
+                if path.suffix.lower() not in MODULE_EXTENSIONS:
+                    continue
+                label = path.relative_to(root).as_posix()
+                add_file(path, label)
+    digest = hashlib.sha256()
+    for label, file_hash in sorted(entries):
+        digest.update(label.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(file_hash.encode("ascii"))
+        digest.update(b"\n")
+    return digest.hexdigest()
 
 def _read_json(path: Path) -> dict[str, Any] | None:
     try:
@@ -64,15 +125,22 @@ def load_verified_batch_entries(repo_root: Path) -> list[dict[str, Any]]:
 
 
 def _batch_equivalence_verified(
-    repo_root: Path, *, templates: set[str], composition: str
+    repo_root: Path,
+    *,
+    templates: set[str],
+    composition: str,
+    renderer_mode: str = "svg",
 ) -> bool:
     if not templates:
         return False
     entries = load_verified_batch_entries(repo_root)
+    fingerprint = batch_implementation_fingerprint(repo_root)
     verified_templates = {
         entry["template"]
         for entry in entries
         if entry.get("composition") == composition
+        and entry.get("renderer") == renderer_mode
+        and entry.get("implementation_fingerprint") == fingerprint
     }
     return templates.issubset(verified_templates)
 
@@ -143,8 +211,16 @@ def resolve_batch_stills_decision(
             "resolved_frames": len(targets),
         }
     composition = str(getattr(args, "composition", "StudioPreview") or "StudioPreview")
+    from ..production.renderer_policy import resolve_renderer
+
+    renderer = resolve_renderer(payload)
+    renderer_mode = renderer.mode
+    fingerprint = batch_implementation_fingerprint(Path(layout.repo_root))
     if not _batch_equivalence_verified(
-        Path(layout.repo_root), templates=templates, composition=composition
+        Path(layout.repo_root),
+        templates=templates,
+        composition=composition,
+        renderer_mode=renderer_mode,
     ):
         return {
             "enabled": False,
@@ -153,6 +229,8 @@ def resolve_batch_stills_decision(
             "resolved_frames": len(targets),
             "templates": sorted(templates),
             "composition": composition,
+            "renderer": renderer_mode,
+            "implementation_fingerprint": fingerprint,
         }
     entry_root = Path(
         getattr(args, "remotion_entry_root", None) or (layout.repo_root / "remotion-entry")
@@ -175,6 +253,8 @@ def resolve_batch_stills_decision(
         "resolved_frames": len(targets),
         "templates": sorted(templates),
         "composition": composition,
+        "renderer": renderer_mode,
+        "implementation_fingerprint": fingerprint,
     }
 
 

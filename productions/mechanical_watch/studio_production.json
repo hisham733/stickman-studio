@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "title": "How a Mechanical Watch Works",
+  "fps": 30,
+  "id": "mechanical_watch",
+  "width": 1080,
+  "height": 1920,
+  "backgroundColor": "#06101D",
+  "characters": {
+    "guide": {
+      "libraryId": "hero",
+      "name": "Guide",
+      "headShape": "round",
+      "scale": 1,
+      "defaultPose": "stand",
+      "defaultExpression": "curious",
+      "defaultMotion": "idle"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01-inside",
+      "template": "educational-tabletop",
+      "title": "Open the watch: lift the crystal and dial to expose the movement",
+      "durationInFrames": 90,
+      "caption": "What's inside?",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "",
+      "cameraMove": "Push in; dial and crystal lift away",
+      "timingSensitive": true,
+      "params": {
+        "subject": "mechanical-watch",
+        "phase": "inside",
+        "view": "three-quarter front, push in then follow the movement",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s02-store",
+      "template": "educational-tabletop",
+      "title": "Rotate the crown to wind the winding gears",
+      "durationInFrames": 120,
+      "caption": "Store energy",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Rotate the crown to wind the winding gears",
+      "cameraMove": "Hold close; follow crown toward barrel",
+      "timingSensitive": true,
+      "params": {
+        "subject": "mechanical-watch",
+        "phase": "store",
+        "view": "close three-quarter on crown, stem, winding gears and barrel",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s03-release",
+      "template": "educational-tabletop",
+      "title": "Let the mainspring unwind through the barrel and going train",
+      "durationInFrames": 150,
+      "caption": "Release energy",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Let the mainspring unwind through the barrel and going train",
+      "cameraMove": "Slow push in on the turning train",
+      "timingSensitive": true,
+      "params": {
+        "subject": "mechanical-watch",
+        "phase": "release",
+        "view": "three-quarter on the whole going train, slow push in",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s04-transfer",
+      "template": "educational-tabletop",
+      "title": "Show 30-tooth wheels driving 12-tooth pinions in mesh",
+      "durationInFrames": 150,
+      "caption": "Transfer motion",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Show 30-tooth wheels driving 12-tooth pinions in mesh",
+      "cameraMove": "Orbit slightly; teeth stay meshed",
+      "timingSensitive": true,
+      "params": {
+        "subject": "mechanical-watch",
+        "phase": "transfer",
+        "view": "close three-quarter on centre wheel, third pinion, third wheel and fourth pinion",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s05-control",
+      "template": "educational-tabletop",
+      "title": "Demonstrate escapement locking and release",
+      "durationInFrames": 150,
+      "caption": "Control the speed",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Demonstrate escapement locking and release",
+      "cameraMove": "Hold on escapement; beat dots count releases",
+      "timingSensitive": true,
+      "params": {
+        "subject": "mechanical-watch",
+        "phase": "control",
+        "view": "close three-quarter on balance wheel, pallet fork and escape wheel",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s06-hands",
+      "template": "educational-tabletop",
+      "title": "Follow the fourth wheel and motion works to the hands",
+      "durationInFrames": 120,
+      "caption": "Move the hands",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Follow the fourth wheel and motion works to the hands",
+      "cameraMove": "Slow push in; hands visible above the train",
+      "timingSensitive": true,
+      "params": {
+        "subject": "mechanical-watch",
+        "phase": "hands",
+        "view": "front three-quarter through the exploded hand layer",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s07-precision",
+      "template": "educational-tabletop",
+      "title": "Reassemble the exploded movement and close the watch",
+      "durationInFrames": 120,
+      "caption": "Precision in motion",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Reassemble the exploded movement and close the watch",
+      "cameraMove": "Pull back and settle; clean final hold",
+      "timingSensitive": true,
+      "params": {
+        "subject": "mechanical-watch",
+        "phase": "precision",
+        "view": "three-quarter reassembly, settle into final hold",
+        "language": "en"
+      }
+    }
+  ],
+  "reviewPolicy": {
+    "frames": [
+      0,
+      45,
+      68,
+      89,
+      96,
+      130,
+      170,
+      209,
+      216,
+      270,
+      320,
+      359,
+      366,
+      412,
+      460,
+      509,
+      510,
+      518,
+      537,
+      594,
+      659,
+      664,
+      696,
+      744,
+      779,
+      782,
+      815,
+      845,
+      870,
+      885,
+      899
+    ],
+    "include_first_final": true
+  }
+}

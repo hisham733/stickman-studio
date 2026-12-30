@@ -2333,6 +2333,24 @@ class StatusBuilder:
             "video_cache": production.get("video_cache"),
             "remux_cache": production.get("remux_cache"),
         }
+        from ..production.renderer_policy import resolve_renderer_from_file
+
+        renderer_selection = resolve_renderer_from_file(self.layout.identity.studio_path)
+        renderer_payload = renderer_selection.to_dict()
+        if not renderer_selection.supported:
+            if not any(
+                isinstance(item, dict) and item.get("code") == "renderer_unsupported"
+                for item in self.blockers
+            ):
+                self.blockers.append(
+                    {
+                        "stage": "spec",
+                        "code": "renderer_unsupported",
+                        "message": "; ".join(renderer_selection.errors)
+                        or "unsupported renderer selection",
+                        "renderer": renderer_payload,
+                    }
+                )
         status: dict[str, Any] = {
             "schema_version": WORKFLOW_STATUS_SCHEMA_VERSION,
             "generated_at": utc_now_iso(),
@@ -2346,6 +2364,7 @@ class StatusBuilder:
                 "production_spec_path": spec.get("production_spec_path"),
                 "studio_production_path": spec.get("studio_production_path"),
                 "shot_manifest_path": spec.get("shot_manifest_path"),
+                "renderer": renderer_payload,
             },
             "current_stage": current_stage,
             "completed_stages": completed_stages,

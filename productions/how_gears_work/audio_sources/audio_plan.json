@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "timeline": {
+    "duration_seconds": 15.0,
+    "fps": 30.0,
+    "frame_count": 450
+  },
+  "cues": [
+    {
+      "cue_id": "spin_whirr",
+      "kind": "sfx",
+      "path": "spin_whirr.wav",
+      "start_seconds": 0.0,
+      "duration_seconds": 3.0,
+      "gain_db": 1.5,
+      "loop": false
+    },
+    {
+      "cue_id": "mesh_engage",
+      "kind": "sfx",
+      "path": "mesh_engage.wav",
+      "start_seconds": 3.0,
+      "duration_seconds": 3.0,
+      "gain_db": 3.0,
+      "loop": false
+    },
+    {
+      "cue_id": "ratio_run",
+      "kind": "sfx",
+      "path": "ratio_run.wav",
+      "start_seconds": 6.0,
+      "duration_seconds": 4.0,
+      "gain_db": 1.0,
+      "loop": false
+    },
+    {
+      "cue_id": "lift_wind",
+      "kind": "sfx",
+      "path": "lift_wind.wav",
+      "start_seconds": 10.0,
+      "duration_seconds": 3.0,
+      "gain_db": -0.5,
+      "loop": false
+    },
+    {
+      "cue_id": "overview_run",
+      "kind": "sfx",
+      "path": "overview_run.wav",
+      "start_seconds": 13.0,
+      "duration_seconds": 2.0,
+      "gain_db": -5.0,
+      "loop": false
+    }
+  ],
+  "allowed_silence_windows": [],
+  "voice_overlap_policy": {
+    "mode": "allow",
+    "max_overlap_seconds": 0,
+    "allowed_pairs": []
+  },
+  "scene_voice_overlap_policies": {}
+}

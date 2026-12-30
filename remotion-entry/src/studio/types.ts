@@ -82,6 +82,16 @@ export type DialogueCue = {
   readonly endFrame?: number;
 };
 
+export type StudioRendererMode = "svg" | "webgl2" | "hybrid";
+
+export type StudioRendererConfig =
+  | StudioRendererMode
+  | {
+      readonly mode: StudioRendererMode;
+      readonly graphics_profile?: string;
+      readonly output_policy?: string;
+    };
+
 export type StudioShot = {
   readonly id: string;
   readonly template: string;
@@ -95,6 +105,7 @@ export type StudioShot = {
   readonly dialogue?: readonly DialogueCue[];
   readonly focusCharacterId?: string;
   readonly accent?: string;
+  readonly renderer?: StudioRendererConfig;
   readonly params?: Readonly<Record<string, string | number | boolean>>;
 };
 
@@ -107,6 +118,7 @@ export type StudioProduction = {
   readonly width?: number;
   readonly height?: number;
   readonly backgroundColor?: string;
+  readonly renderer?: StudioRendererConfig;
   readonly characters: Readonly<Record<string, CharacterCasting>>;
   readonly shots: readonly StudioShot[];
 };

@@ -76,6 +76,10 @@ ACTIVE_OPT_IN_FEATURES: dict[str, dict[str, str]] = {
         "status": "active_default_when_compatible",
         "detail": "execution-only bundle reuse with entry fallback",
     },
+    "webgl2_renderer_package": {
+        "status": "active_opt_in_explicit",
+        "detail": "explicit renderer selection svg|webgl2|hybrid; svg remains legacy default",
+    },
     "batch_stills": {
         "status": "opt_in_verified_educational_auto",
         "detail": "auto-preferred for verified multi-frame educational StudioPreview reviews; "
@@ -122,6 +126,37 @@ def _overrides_from_args(args: Any) -> ProductionOverrides:
         status_file=getattr(args, "status_file", None),
         workspace_root=getattr(args, "workspace_root", None),
     )
+
+
+def _resolve_production_renderer(layout: ProductionLayout) -> Any:
+    from ..production.renderer_policy import resolve_renderer_from_file
+
+    return resolve_renderer_from_file(layout.identity.studio_path)
+
+
+def _effective_graphics_and_thermal(
+    args: Any,
+    selection: Any,
+    *,
+    thermal_enabled: bool | None = None,
+) -> tuple[str, str, bool, float | None]:
+    """Resolve graphics profile/policy and GPU monitoring from production renderer.
+
+    Explicit non-default CLI values override the production renderer defaults.
+    """
+    profile = selection.graphics_profile
+    policy = selection.graphics_output_policy
+    arg_profile = str(getattr(args, "graphics_profile", "deterministic") or "deterministic")
+    arg_policy = str(
+        getattr(args, "graphics_output_policy", "pixel_locked") or "pixel_locked"
+    )
+    if arg_profile != "deterministic":
+        profile = arg_profile
+    if arg_policy != "pixel_locked":
+        policy = arg_policy
+    monitor_gpu = bool(selection.monitor_gpu)
+    gpu_stop = selection.gpu_stop_c
+    return profile, policy, monitor_gpu, gpu_stop
 
 
 def _critical_blocker_codes(status: dict[str, Any]) -> list[str]:
@@ -327,6 +362,7 @@ def command_status(
             check_persisted=True,
         )
     status.setdefault("ok", True)
+    status["renderer"] = _resolve_production_renderer(layout).to_dict()
     status["read_only"] = not bool(getattr(args, "write", False))
     status["expensive_operations_skipped"] = True
     status["summary"] = build_compact_summary(status)
@@ -444,6 +480,15 @@ def command_preflight(
     output_path = _path_arg(args, "output") or layout.default_output_path
     output_issues = validate_output_path(output_path)
     collision_issues = _module_collision_issues(layout, args)
+    renderer_selection = _resolve_production_renderer(layout)
+    renderer_issues = [
+        {
+            "code": "renderer_unsupported",
+            "message": message,
+            "renderer": renderer_selection.mode,
+        }
+        for message in renderer_selection.errors
+    ]
     add_check(
         "output_path",
         not output_issues,
@@ -457,12 +502,27 @@ def command_preflight(
             "collisions": collision_issues,
         },
     )
-    preflight_issues = [*output_issues, *collision_issues]
+    add_check(
+        "renderer_policy",
+        renderer_selection.supported and not renderer_issues,
+        renderer_selection.to_dict(),
+    )
+    preflight_issues = [*output_issues, *collision_issues, *renderer_issues]
+    blocking_findings = [*critical, *preflight_issues]
+    ready = not blocking_findings
     ok = not critical
     return {
         "schema_version": WORKFLOW_STATUS_SCHEMA_VERSION,
         "generated_at": utc_now_iso(),
         "ok": ok,
+        "ready": ready,
+        "readiness": {
+            "ready": ready,
+            "blocking_findings": blocking_findings,
+            "critical_blockers": critical,
+            "preflight_blockers": preflight_issues,
+        },
+        "renderer": renderer_selection.to_dict(),
         "command": "preflight",
         "production_id": status.get("production", {}).get("id"),
         "current_stage": status.get("current_stage"),
@@ -481,6 +541,7 @@ def command_preflight(
             "enabled": thermal_defaults.enabled,
             "preflight_max_c": thermal_defaults.preflight_max_c,
             "stop_c": thermal_defaults.stop_c,
+            "gpu_stop_c": renderer_selection.gpu_stop_c or thermal_defaults.gpu_stop_c,
             "poll_seconds": thermal_defaults.poll_seconds,
             "missing_sensor_policy": thermal_defaults.missing_sensor_policy,
             "sensor_failure_limit": thermal_defaults.sensor_failure_limit,
@@ -495,6 +556,12 @@ def command_preflight(
             "default_profile": "deterministic",
             "default_output_policy": "pixel_locked",
             "hardware_acceleration_policy": "opt_in_draft_only",
+            "renderer_graphics": {
+                "svg": {"profile": "deterministic", "output_policy": "pixel_locked"},
+                "webgl2": {"profile": "fast", "output_policy": "gpu_native"},
+                "hybrid": {"profile": "fast", "output_policy": "gpu_native"},
+            },
+            "renderer": renderer_selection.to_dict(),
         },
         "feature_activation": ACTIVE_OPT_IN_FEATURES,
         "read_only": True,
@@ -796,9 +863,19 @@ def _build_stills_request_and_config(
         .expanduser()
         .resolve()
     )
+    renderer_selection = _resolve_production_renderer(layout)
+    graphics_profile, graphics_output_policy, monitor_gpu, gpu_stop_c = (
+        _effective_graphics_and_thermal(args, renderer_selection)
+    )
     thermal: ThermalSettings | None = None
     if getattr(args, "thermal_protection", False):
-        thermal = ThermalSettings(enabled=True)
+        thermal_kwargs: dict[str, Any] = {
+            "enabled": True,
+            "monitor_gpu": monitor_gpu,
+        }
+        if gpu_stop_c is not None:
+            thermal_kwargs["gpu_stop_c"] = gpu_stop_c
+        thermal = ThermalSettings(**thermal_kwargs)
     max_workers = getattr(args, "max_workers", None)
     if batch_decision is None:
         batch_decision = {
@@ -847,10 +924,9 @@ def _build_stills_request_and_config(
             if getattr(args, "system_font_dirs", None) is not None
             else None
         ),
-        graphics_profile=str(getattr(args, "graphics_profile", "deterministic") or "deterministic"),
-        graphics_output_policy=str(
-            getattr(args, "graphics_output_policy", "pixel_locked") or "pixel_locked"
-        ),
+        graphics_profile=graphics_profile,
+        graphics_output_policy=graphics_output_policy,
+        renderer_mode=renderer_selection.mode,
         batch_stills=bool(batch_decision.get("enabled", False)),
         batch_helper_script=getattr(args, "batch_helper_script", None),
         bundle_cache_dir=getattr(args, "bundle_cache_dir", None),
@@ -895,6 +971,15 @@ def command_stills(
             code="production_not_ready",
             message="production_spec.json/studio_production.json are missing or invalid",
             details={"blockers": status.get("blockers", [])},
+        )
+    stills_renderer = _resolve_production_renderer(layout)
+    if not stills_renderer.supported:
+        return _error_result(
+            command="stills",
+            code="renderer_unsupported",
+            message="production renderer selection is unsupported or conflicts; "
+            "no silent software/SVG fallback is allowed",
+            details={"renderer": stills_renderer.to_dict()},
         )
     if stills.get("thermal_aborted"):
         explicit_run = getattr(args, "run_dir", None)
@@ -995,6 +1080,7 @@ def command_stills(
             "batch_stills": bool(config.batch_stills),
         },
         "batch_stills_decision": batch_decision,
+        "renderer": stills_renderer.to_dict(),
     }
     if silent_repeat:
         result.update(
@@ -1628,15 +1714,21 @@ def _build_production_request(
     protected = tuple(
         Path(item).expanduser().resolve() for item in (getattr(args, "protected_roots", None) or [])
     )
+    renderer_selection = _resolve_production_renderer(layout)
+    graphics_profile, graphics_output_policy, monitor_gpu, gpu_stop_c = (
+        _effective_graphics_and_thermal(args, renderer_selection)
+    )
     graphic_settings = GraphicsSettings(
-        profile=str(getattr(args, "graphics_profile", "deterministic") or "deterministic"),
-        output_policy=str(
-            getattr(args, "graphics_output_policy", "pixel_locked") or "pixel_locked"
-        ),
+        profile=graphics_profile,
+        output_policy=graphics_output_policy,
     )
-    thermal = ThermalSettings(
-        enabled=not bool(getattr(args, "thermal_disabled", False)),
-    )
+    thermal_kwargs: dict[str, Any] = {
+        "enabled": not bool(getattr(args, "thermal_disabled", False)),
+        "monitor_gpu": monitor_gpu,
+    }
+    if gpu_stop_c is not None:
+        thermal_kwargs["gpu_stop_c"] = gpu_stop_c
+    thermal = ThermalSettings(**thermal_kwargs)
     explicit_concurrency = getattr(args, "concurrency", None)
     render = RenderSettings(
         node_binary=str(getattr(args, "node_binary", "node") or "node"),
@@ -1650,6 +1742,7 @@ def _build_production_request(
         concurrency_explicit=explicit_concurrency is not None,
         timeout_seconds=float(getattr(args, "timeout_seconds", 900.0) or 900.0),
         graphics=graphic_settings,
+        renderer_mode=renderer_selection.mode,
         thermal=thermal,
         bundle_cache_enabled=not bool(getattr(args, "no_bundle_cache", False)),
         bundle_cache_dir=getattr(args, "bundle_cache_dir", None),
@@ -1716,6 +1809,8 @@ def _build_production_request(
         "output_path": str(output),
         "run_dir": str(run_dir),
         "workspace_root": str(workspace_root),
+        "renderer": renderer_selection.to_dict(),
+        "renderer_mode": render.renderer_mode,
         "graphics_profile": render.graphics.profile,
         "graphics_output_policy": render.graphics.output_policy,
         "thermal_enabled": render.thermal.enabled,
@@ -1756,6 +1851,15 @@ def command_finalize(
             code="production_not_ready",
             message="production_spec.json/studio_production.json are missing or invalid",
             details={"blockers": status.get("blockers", [])},
+        )
+    finalize_renderer = _resolve_production_renderer(layout)
+    if not finalize_renderer.supported:
+        return _error_result(
+            command="finalize",
+            code="renderer_unsupported",
+            message="production renderer selection is unsupported or conflicts; "
+            "no silent software/SVG fallback is allowed",
+            details={"renderer": finalize_renderer.to_dict()},
         )
     stills_status = status["stages"]["stills"]
     if stills_status.get("thermal_aborted") and not _thermal_retry_authorized(args):
@@ -1941,6 +2045,7 @@ def command_finalize(
         "run_dir": str(run_dir),
         "output_path": str(request.output_path),
         "review_policy": review_policy,
+        "renderer": finalize_renderer.to_dict(),
         "request": request_summary,
         "stage_cli_preview": command_preview,
         "thermal_protection": "enabled_fail_closed"

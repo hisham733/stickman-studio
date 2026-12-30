@@ -10,7 +10,7 @@ For demonstrations beyond DIY, choose the object, model or diagram that makes th
 
 ## Reuse audited assets first
 
-Before creating new artwork or animation components, search the machine-readable catalog in `remotion-entry/src/educational/external/catalog.json` with `python3 remotion-entry/src/educational/external/search_assets.py <query>` (add `--type components`). It indexes 139 audited, sanitized SVGs (91 lab-equipment pieces, 9 CC0 lab apparatus icons, 39 MIT Bioicons scientific/physiology/molecular icons) and 5 Remotion components (meshing gears, textbook energy lab, pourover drip fill gauge, pencil draw, line chart). Reuse a suitable asset or component when it fits the brief, include the required attribution from `ATTRIBUTION.md`/`LICENSES/`, and adapt only where the visual result needs it; never sacrifice visual quality just to reuse an asset.
+Before creating new artwork or animation components, search the machine-readable catalog in `remotion-entry/src/educational/external/catalog.json` with `python3 remotion-entry/src/educational/external/search_assets.py <query>` (add `--type components`). It indexes 139 audited, sanitized SVGs (91 lab-equipment pieces, 9 CC0 lab apparatus icons, 39 MIT Bioicons scientific/physiology/molecular icons), 5 external Remotion components (meshing gears, textbook energy lab, pourover drip fill gauge, pencil draw, line chart) and reusable GPU/SVG/Hybrid studio components (WebGL2 engine, gear geometry, shafts/hubs, extruded shapes, metallic materials, gradients, camera projection, contact anchors, liquid levels, overlays, captions, arrows/labels). Search reusable components with `--type reusable` or `--type components`. Reuse a suitable asset or component when it fits the brief, include the required attribution from `ATTRIBUTION.md`/`LICENSES/`, and adapt only where the visual result needs it; never sacrifice visual quality just to reuse an asset.
 
 ## Reference observations and how to use them
 
@@ -54,3 +54,25 @@ Open on a ruler and pencil marking the first diagonal on a cardboard tube. Follo
 4. Does the physical explanation work for this specific design? Check geometry numerically where useful.
 5. Review a short moving sample of the most difficult action when preview rendering is authorized. Stills alone cannot establish timing, contact throughout motion or lack of flicker.
 6. Inspect the final file for accidental black frames, caption obstruction, audio sync, runtime and frame count. Report unverified checks honestly.
+
+## Renderer choice (SVG, WebGL2, Hybrid)
+
+Choose the renderer explicitly in `studio_production.json` (top-level
+`"renderer"` or per-shot override). Existing productions without the field keep
+their original SVG renderer and output.
+
+- `webgl2`: complex mechanical objects, repeated geometry, GPU-suitable motion.
+- `hybrid`: GPU geometry plus React/SVG captions, callouts and diagrams — the
+  default for new educational mechanical films.
+- `svg`: simple illustrations, stickman characters and lightweight diagrams.
+
+WebGL2 and Hybrid require hardware ANGLE WebGL2 (NVIDIA baseline) and never
+fall back silently to software. For GPU productions use power-saver,
+concurrency 1, native CPU resources (no CPUQuota/affinity), H.264 libx264 CRF
+20, bundle cache on, no forced GPU rasterization and no NVENC for masters. CPU
+thermal limits stay 75 °C preflight / 90 °C stop and GPU stop is 88 °C with
+fail-closed required sensors. Do not automatically retry a thermal abort.
+
+Default new educational productions: 60 seconds unless overridden, 1080x1920,
+30 fps, short English captions, original synchronized sound effects and the
+existing human visual approval gates.

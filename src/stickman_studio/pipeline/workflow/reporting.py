@@ -2020,10 +2020,14 @@ def build_report(
         "planning": _review_planning_summary(review_planning),
     }
 
+    from ..production.renderer_policy import resolve_renderer_from_file
+
+    renderer_selection = resolve_renderer_from_file(layout.identity.studio_path).to_dict()
     production_shape = shape
     production_section: dict[str, Any] = {
         **(status.get("production", {}) if isinstance(status.get("production"), dict) else {}),
         **production_shape,
+        "renderer": renderer_selection,
         "counts": {
             "scenes": production_shape.get("scene_count"),
             "shots": production_shape.get("shot_count"),

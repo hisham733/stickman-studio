@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from ...utils.process_cleanup import install_signal_cleanup
+
 import argparse
 import json
 import sys
@@ -137,6 +139,7 @@ def _error(exc: BaseException) -> dict[str, Any]:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    install_signal_cleanup()
     parser = _build_parser()
     args = parser.parse_args(argv)
     try:

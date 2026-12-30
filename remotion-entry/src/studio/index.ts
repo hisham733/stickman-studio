@@ -21,3 +21,4 @@ export type { StudioRuntime } from "./runtime";
 export { buildStudioTimeline, locateTimelineFrame } from "./timeline";
 export { DEMO_PRODUCTION } from "./demoProduction";
 export * from "./types";
+export * from "./webgl";

@@ -12,6 +12,7 @@
  * Output policies:
  *   pixel_locked   approved/final master: never use hardware unless profile is fast + draft
  *   draft          iteration/preview: hardware allowed
+ *   gpu_native     WebGL2/hybrid production: hardware ANGLE WebGL2 required, no software fallback
  */
 
 const fs = require('node:fs');
@@ -19,7 +20,7 @@ const path = require('node:path');
 
 const DEFAULT_ENTRY_ROOT = path.resolve(__dirname, '..');
 const PROFILES = Object.freeze(['deterministic', 'fast', 'auto']);
-const OUTPUT_POLICIES = Object.freeze(['draft', 'pixel_locked']);
+const OUTPUT_POLICIES = Object.freeze(['draft', 'pixel_locked', 'gpu_native']);
 const HARDWARE_ENCODING = false;
 const INTEL_ICD_PATH = '/usr/share/vulkan/icd.d/intel_icd.json';
 const thermalGuard = require('./thermal-guard.cjs');
@@ -377,6 +378,13 @@ async function resolveGraphics(options = {}, deps = {}) {
     error.code = 'invalid_graphics_output_policy';
     throw error;
   }
+  if (profile === 'deterministic' && outputPolicy === 'gpu_native') {
+    const error = new Error(
+      'gpu_native output policy requires a hardware graphics profile, not deterministic'
+    );
+    error.code = 'graphics_policy_conflict';
+    throw error;
+  }
   if (profile === 'fast' && outputPolicy === 'pixel_locked') {
     const error = new Error(
       'graphics profile fast cannot be used with output policy pixel_locked; use draft for hardware previews'
@@ -415,12 +423,33 @@ async function resolveGraphics(options = {}, deps = {}) {
       error.attempts = attempts;
       throw error;
     }
+    if (outputPolicy === 'gpu_native' && !(hw.record.info.webgl && hw.record.info.webgl.isWebGL2)) {
+      const error = new Error('gpu_native output policy requires hardware WebGL2');
+      error.code = 'gpu_native_unavailable';
+      error.attempts = attempts;
+      throw error;
+    }
     const report = selectionPayload(hw.record, requested, 'fast', null, hw);
     return { report, browser: hw.record.browser, gl: hw.record.gl, env: hw.record.env };
   }
 
   // auto
   const hw = await run(hardwareCandidates());
+  if (outputPolicy === 'gpu_native') {
+    if (hw.record) {
+      const report = selectionPayload(hw.record, requested, 'fast', null, hw);
+      return { report, browser: hw.record.browser, gl: hw.record.gl, env: hw.record.env };
+    }
+    const reasonParts = attempts
+      .filter((item) => item.accept === 'hardware')
+      .map((item) => `${item.label}: ${item.error || item.kind}`);
+    const error = new Error(
+      `gpu_native output policy requires hardware WebGL2; no software fallback: ${reasonParts.join('; ') || 'not detected'}`
+    );
+    error.code = 'graphics_unavailable';
+    error.attempts = attempts;
+    throw error;
+  }
   if (outputPolicy === 'pixel_locked') {
     // Record that hardware was detected/validated, but keep the pixel-locked
     // deterministic backend; never silently switch an approved master.

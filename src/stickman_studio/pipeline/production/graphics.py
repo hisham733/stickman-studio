@@ -16,7 +16,7 @@ REPO_ROOT = Path(__file__).resolve().parents[4]
 GRAPHICS_SCRIPT = REPO_ROOT / "remotion-entry" / "scripts" / "graphics-backend.cjs"
 
 VALID_GRAPHICS_PROFILES = ("deterministic", "fast", "auto")
-VALID_GRAPHICS_OUTPUT_POLICIES = ("draft", "pixel_locked")
+VALID_GRAPHICS_OUTPUT_POLICIES = ("draft", "pixel_locked", "gpu_native")
 DEFAULT_GRAPHICS_PROFILE = "deterministic"
 DEFAULT_GRAPHICS_OUTPUT_POLICY = "pixel_locked"
 
@@ -164,6 +164,14 @@ def probe_graphics(
             "deterministic profile resolved to a non-software backend",
             code="graphics_determinism_violation",
         )
+    if settings.output_policy == "gpu_native":
+        webgl = selected.get("webgl") if isinstance(selected.get("webgl"), dict) else {}
+        if selected.get("kind") != "hardware" or not webgl.get("isWebGL2"):
+            raise GraphicsBackendError(
+                "gpu_native output policy requires hardware-accelerated WebGL2; "
+                "software fallback is refused",
+                code="gpu_native_unavailable",
+            )
     if runner is None and use_cache:
         with _PROBE_LOCK:
             _PROBE_CACHE[cache_key] = report

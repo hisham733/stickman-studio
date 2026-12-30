@@ -53,6 +53,7 @@ def resolved_render_settings(request: ProductionRequest) -> RenderSettings:
         concurrency_explicit=settings.concurrency_explicit,
         timeout_seconds=settings.timeout_seconds,
         graphics=settings.graphics,
+        renderer_mode=settings.renderer_mode,
         thermal=settings.thermal,
         bundle_cache_enabled=settings.bundle_cache_enabled,
         bundle_cache_dir=settings.bundle_cache_dir,

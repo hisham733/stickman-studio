@@ -261,6 +261,15 @@ class ReviewLedger:
                 )
             else:
                 identity_ok = entry_is_legacy_identity(exact, snapshot, record)
+            if (
+                identity_ok
+                and exact.production_sha256 == snapshot.production_sha256
+                and exact.source_file_sha256
+                and exact.source_file_sha256 != snapshot.source_file_sha256
+            ):
+                # Same canonical production but a different source-file hash is
+                # an inconsistent artefact; never treat it as fresh approval.
+                identity_ok = False
             if identity_ok:
                 state: ApprovalState = (
                     "approved" if exact.decision == "approved" else "rejected"
