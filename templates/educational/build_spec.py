@@ -49,7 +49,7 @@ def build_spec(
     if renderer is None:
         # New educational productions: GPU hybrid for mechanical/gears subjects
         # when captions are present; SVG for simple illustrations and stickman.
-        renderer = "hybrid" if subject in ("mechanical-watch", "gears") else "svg"
+        renderer = "hybrid" if subject in ("mechanical-watch", "four-stroke-engine", "turbofan-engine", "gears") else "svg"
     if renderer not in ("svg", "webgl2", "hybrid"):
         raise ValueError("renderer must be svg, webgl2 or hybrid")
 

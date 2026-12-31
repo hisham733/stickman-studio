@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "timeline": {
+    "duration_seconds": 60.0,
+    "fps": 30.0,
+    "frame_count": 1800
+  },
+  "cues": [
+    {
+      "cue_id": "cutaway",
+      "kind": "sfx",
+      "path": "cutaway.wav",
+      "start_seconds": 0.0,
+      "duration_seconds": 6.0,
+      "gain_db": -1.5,
+      "loop": false,
+      "note": "Cutaway engine runs one cycle; spark at 3.05 s and exhaust sigh"
+    },
+    {
+      "cue_id": "intake",
+      "kind": "sfx",
+      "path": "intake.wav",
+      "start_seconds": 6.0,
+      "duration_seconds": 7.0,
+      "gain_db": -1.0,
+      "loop": false,
+      "note": "Intake valve opens; air and fuel draw into the cylinder"
+    },
+    {
+      "cue_id": "compression",
+      "kind": "sfx",
+      "path": "compression.wav",
+      "start_seconds": 13.0,
+      "duration_seconds": 7.0,
+      "gain_db": -1.5,
+      "loop": false,
+      "note": "Both valves seat; rising pressure tone as piston climbs"
+    },
+    {
+      "cue_id": "spark",
+      "kind": "sfx",
+      "path": "spark.wav",
+      "start_seconds": 20.0,
+      "duration_seconds": 5.0,
+      "gain_db": 0.0,
+      "loop": false,
+      "note": "Spark arc at 0.5 s and growing flame roar"
+    },
+    {
+      "cue_id": "power",
+      "kind": "sfx",
+      "path": "power.wav",
+      "start_seconds": 25.0,
+      "duration_seconds": 7.0,
+      "gain_db": 0.5,
+      "loop": false,
+      "note": "Combustion thump, piston/rod stroke and crank whirr"
+    },
+    {
+      "cue_id": "exhaust",
+      "kind": "sfx",
+      "path": "exhaust.wav",
+      "start_seconds": 32.0,
+      "duration_seconds": 7.0,
+      "gain_db": -0.5,
+      "loop": false,
+      "note": "Exhaust valve opens; rhythmic hot gas pulses"
+    },
+    {
+      "cue_id": "cycle",
+      "kind": "sfx",
+      "path": "cycle.wav",
+      "start_seconds": 39.0,
+      "duration_seconds": 10.0,
+      "gain_db": 0.0,
+      "loop": false,
+      "note": "Two complete cycles with booms at 2.54 s and 7.54 s"
+    },
+    {
+      "cue_id": "transfer",
+      "kind": "sfx",
+      "path": "transfer.wav",
+      "start_seconds": 49.0,
+      "duration_seconds": 8.0,
+      "gain_db": 0.0,
+      "loop": false,
+      "note": "Gearbox 2:1, final drive 3:1, driveshaft and wheel bed"
+    },
+    {
+      "cue_id": "finale",
+      "kind": "sfx",
+      "path": "finale.wav",
+      "start_seconds": 57.0,
+      "duration_seconds": 3.0,
+      "gain_db": -1.0,
+      "loop": false,
+      "note": "Settled engine and wheel hum with warm resolving tone"
+    }
+  ],
+  "allowed_silence_windows": [],
+  "voice_overlap_policy": {
+    "mode": "allow",
+    "max_overlap_seconds": 0,
+    "allowed_pairs": []
+  },
+  "scene_voice_overlap_policies": {}
+}

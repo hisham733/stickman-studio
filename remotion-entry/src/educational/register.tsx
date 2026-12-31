@@ -1,9 +1,13 @@
 import { defaultStudioRuntime, type StudioRuntime } from "../studio/runtime";
 import type { ShotTemplateProps } from "../studio/templateTypes";
 import { Captions } from "./Captions";
+import { EngineGpuStage } from "./EngineGPU";
+import { engineState } from "./engineMechanics";
 import { gearState } from "./gears";
 import { GearsFilm } from "./GearsFilm";
 import { MechanicalWatch } from "./MechanicalWatch";
+import { TurbofanGpuStage } from "./TurbofanGPU";
+import { turbofanState } from "./turbofanMechanics";
 import { watchState } from "./watchMechanics";
 import { WatchGpuStage } from "./WatchGPU";
 import { resolveRendererMode } from "../studio/webgl/rendererMode";
@@ -23,6 +27,42 @@ function EducationalTabletop({ production, shot, frame, durationInFrames }: Shot
     }
     return (
       <WatchGpuStage
+        state={state}
+        caption={shot.caption}
+        frame={frame}
+        showOverlay={mode === "hybrid"}
+      />
+    );
+  }
+  if (shot.params?.subject === "four-stroke-engine") {
+    if (mode === "svg") {
+      throw new Error(
+        `Shot ${shot.id} subject 'four-stroke-engine' requires the WebGL2 or Hybrid renderer; ` +
+        "SVG is not available for this GPU-native subject.",
+      );
+    }
+    const state = engineState(String(shot.params.phase) as Parameters<typeof engineState>[0],
+      frame, durationInFrames);
+    return (
+      <EngineGpuStage
+        state={state}
+        caption={shot.caption}
+        frame={frame}
+        showOverlay={mode === "hybrid"}
+      />
+    );
+  }
+  if (shot.params?.subject === "turbofan-engine") {
+    if (mode === "svg") {
+      throw new Error(
+        `Shot ${shot.id} subject 'turbofan-engine' requires the WebGL2 or Hybrid renderer; ` +
+        "SVG is not available for this GPU-native subject.",
+      );
+    }
+    const state = turbofanState(String(shot.params.phase) as Parameters<typeof turbofanState>[0],
+      frame, durationInFrames);
+    return (
+      <TurbofanGpuStage
         state={state}
         caption={shot.caption}
         frame={frame}

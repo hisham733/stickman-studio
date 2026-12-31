@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "production_id": "four_stroke_engine",
+  "generator": "generate_audio.py",
+  "seed": 20261230,
+  "sample_rate": 48000,
+  "channels": 2,
+  "cue_count": 9,
+  "total_duration_seconds": 60.0,
+  "elapsed_seconds": 0.781,
+  "numpy_version": "2.5.5",
+  "synthesis": "procedural NumPy synthesis; original content; no narration, music or sampled audio"
+}

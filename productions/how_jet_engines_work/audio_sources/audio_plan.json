@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "timeline": {
+    "duration_seconds": 120.0,
+    "fps": 30.0,
+    "frame_count": 3600
+  },
+  "cues": [
+    {
+      "cue_id": "runway",
+      "kind": "sfx",
+      "path": "runway.wav",
+      "start_seconds": 0.0,
+      "duration_seconds": 8.0,
+      "gain_db": -1.0,
+      "loop": false,
+      "note": "Takeoff roll, rising turbofan spool and push-in whoosh to the fan"
+    },
+    {
+      "cue_id": "exploded",
+      "kind": "sfx",
+      "path": "exploded.wav",
+      "start_seconds": 8.0,
+      "duration_seconds": 10.0,
+      "gain_db": -1.5,
+      "loop": false,
+      "note": "Five module separation slides and reveal ticks around the engine hum"
+    },
+    {
+      "cue_id": "fan",
+      "kind": "sfx",
+      "path": "fan.wav",
+      "start_seconds": 18.0,
+      "duration_seconds": 14.0,
+      "gain_db": -0.5,
+      "loop": false,
+      "note": "Fan blade whine and strong intake air suction"
+    },
+    {
+      "cue_id": "bypass",
+      "kind": "sfx",
+      "path": "bypass.wav",
+      "start_seconds": 32.0,
+      "duration_seconds": 12.0,
+      "gain_db": -1.0,
+      "loop": false,
+      "note": "Wide bypass wash with tighter core hiss at the splitter"
+    },
+    {
+      "cue_id": "compressor",
+      "kind": "sfx",
+      "path": "compressor.wav",
+      "start_seconds": 44.0,
+      "duration_seconds": 14.0,
+      "gain_db": -0.5,
+      "loop": false,
+      "note": "Rising compressor whine, tightening hiss and blade-pass ticks"
+    },
+    {
+      "cue_id": "combustor",
+      "kind": "sfx",
+      "path": "combustor.wav",
+      "start_seconds": 58.0,
+      "duration_seconds": 14.0,
+      "gain_db": 0.0,
+      "loop": false,
+      "note": "Steady continuous flame roar and fuel hiss (no explosions)"
+    },
+    {
+      "cue_id": "turbine",
+      "kind": "sfx",
+      "path": "turbine.wav",
+      "start_seconds": 72.0,
+      "duration_seconds": 14.0,
+      "gain_db": -0.5,
+      "loop": false,
+      "note": "Turbine whine, shaft whirl and warm gas roar"
+    },
+    {
+      "cue_id": "exhaust",
+      "kind": "sfx",
+      "path": "exhaust.wav",
+      "start_seconds": 86.0,
+      "duration_seconds": 12.0,
+      "gain_db": 0.0,
+      "loop": false,
+      "note": "Accelerating exhaust rush and jet roar toward the nozzles"
+    },
+    {
+      "cue_id": "full",
+      "kind": "sfx",
+      "path": "full.wav",
+      "start_seconds": 98.0,
+      "duration_seconds": 12.0,
+      "gain_db": -0.5,
+      "loop": false,
+      "note": "Synchronized complete-engine bed with slow orbit panning"
+    },
+    {
+      "cue_id": "reassemble",
+      "kind": "sfx",
+      "path": "reassemble.wav",
+      "start_seconds": 110.0,
+      "duration_seconds": 5.0,
+      "gain_db": -1.0,
+      "loop": false,
+      "note": "Module slides and lock clicks followed by spool-up and airflow return"
+    },
+    {
+      "cue_id": "climb",
+      "kind": "sfx",
+      "path": "climb.wav",
+      "start_seconds": 115.0,
+      "duration_seconds": 5.0,
+      "gain_db": -0.5,
+      "loop": false,
+      "note": "Takeoff spool and roar opening into sky wind"
+    }
+  ],
+  "allowed_silence_windows": [],
+  "voice_overlap_policy": {
+    "mode": "allow",
+    "max_overlap_seconds": 0,
+    "allowed_pairs": []
+  },
+  "scene_voice_overlap_policies": {}
+}

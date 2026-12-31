@@ -279,6 +279,12 @@ def test_renderer_identity_changes_still_cache_key_separately(
         "src/studio/webgl/overlays.tsx",
         "src/educational/webgl/watchScene.ts",
         "src/educational/WatchGPU.tsx",
+        "src/educational/webgl/engineScene.ts",
+        "src/educational/EngineGPU.tsx",
+        "src/educational/engineMechanics.ts",
+        "src/educational/webgl/turbofanScene.ts",
+        "src/educational/TurbofanGPU.tsx",
+        "src/educational/turbofanMechanics.ts",
     ):
         _write(entry / relative, "export const value = 1;\n")
     _write(entry / "src" / "studio" / "webgl" / "engine.ts", "const shader = 1;\n")

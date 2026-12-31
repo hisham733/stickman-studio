@@ -70,9 +70,10 @@ resulting plan in each client. Existing films and other genres keep their own di
    See [window_gauge_svg](../productions/window_gauge_svg/build_spec.py) for the
    six-second exception. Run `PYTHONPATH=. .venv/bin/python productions/<id>/build_spec.py`
    from the repository root. It writes only the three JSON inputs below.
-3. `educational-tabletop` implements the `window-gauge`, `gears` and
-   `mechanical-watch` subjects (`mechanical-watch` supports `svg`, `webgl2` and
-   `hybrid`). For a different subject, supply its own registered component and
+3. `educational-tabletop` implements the `window-gauge`, `gears`,
+   `mechanical-watch` and `four-stroke-engine` subjects (`mechanical-watch`
+   supports `svg`, `webgl2` and `hybrid`; `four-stroke-engine` supports `webgl2`
+   and `hybrid`). For a different subject, supply its own registered component and
    operation mapping, or pass its own Studio template ID. Keep parameter values scalar. Derive each
    pose from the shot's operation, local frame and duration. Carry completed
    changes forward even when seeking directly into a later shot.

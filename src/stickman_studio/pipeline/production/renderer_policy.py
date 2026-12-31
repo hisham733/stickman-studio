@@ -17,7 +17,7 @@ VALID_RENDERER_MODES = ("svg", "webgl2", "hybrid")
 SVG_GRAPHICS = ("deterministic", "pixel_locked")
 GPU_GRAPHICS = ("fast", "gpu_native")
 # Subjects with a registered GPU-native scene implementation.
-GPU_NATIVE_SUBJECTS = frozenset({"mechanical-watch"})
+GPU_NATIVE_SUBJECTS = frozenset({"mechanical-watch", "four-stroke-engine", "turbofan-engine"})
 
 _RENDERER_SOURCE_FILES = (
     ("engine", "src/studio/webgl/engine.ts"),
@@ -30,6 +30,12 @@ _RENDERER_SOURCE_FILES = (
     ("resources", "src/studio/webgl/resources.ts"),
     ("watch_scene", "src/educational/webgl/watchScene.ts"),
     ("watch_gpu", "src/educational/WatchGPU.tsx"),
+    ("engine_scene", "src/educational/webgl/engineScene.ts"),
+    ("engine_gpu", "src/educational/EngineGPU.tsx"),
+    ("engine_mechanics", "src/educational/engineMechanics.ts"),
+    ("turbofan_scene", "src/educational/webgl/turbofanScene.ts"),
+    ("turbofan_gpu", "src/educational/TurbofanGPU.tsx"),
+    ("turbofan_mechanics", "src/educational/turbofanMechanics.ts"),
 )
 
 
@@ -94,8 +100,8 @@ def recommend_renderer(
     if stickman or lightweight:
         return "svg"
     if mechanical is None:
-        mechanical = subject in ("mechanical-watch",)
-    complex_gpu = bool(mechanical or repeated_geometry or subject in ("mechanical-watch", "gears"))
+        mechanical = subject in ("mechanical-watch", "four-stroke-engine", "turbofan-engine")
+    complex_gpu = bool(mechanical or repeated_geometry or subject in ("mechanical-watch", "four-stroke-engine", "turbofan-engine", "gears"))
     if complex_gpu and (captions or diagrams):
         return "hybrid"
     if complex_gpu:

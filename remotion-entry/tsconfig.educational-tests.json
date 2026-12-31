@@ -11,6 +11,8 @@
     "tests/educational-external.test.tsx",
     "tests/educational-gears.test.tsx",
     "tests/educational-mechanical-watch.test.tsx",
+    "tests/educational-four-stroke-engine.test.tsx",
+    "tests/educational-turbofan-engine.test.tsx",
     "tests/studio-webgl.test.tsx"
   ]
 }

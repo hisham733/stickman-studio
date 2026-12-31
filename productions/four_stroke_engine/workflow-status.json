@@ -1,0 +1,743 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-30T14:26:04.138+00:00",
+  "derived_not_authoritative": true,
+  "production": {
+    "id": "four_stroke_engine",
+    "title": "How a Four-Stroke Engine Works",
+    "root": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine",
+    "canonical_sha256": "6841abcbe4555ab6996faf992a5b722a016f8eba03f55de289a2ba04fa9d4950",
+    "raw_sha256": "c86e22bbf15e068415617f839fa78ad8f258702d9153fde6c388f1fa2e40c7f7",
+    "production_spec_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/production_spec.json",
+    "studio_production_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/studio_production.json",
+    "shot_manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/shot_manifest.json",
+    "renderer": {
+      "mode": "hybrid",
+      "source": "production",
+      "explicit": true,
+      "supported": true,
+      "errors": [],
+      "shot_modes": [
+        {
+          "shot_id": "s01-cutaway",
+          "subject": "four-stroke-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s02-intake",
+          "subject": "four-stroke-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s03-compression",
+          "subject": "four-stroke-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s04-spark",
+          "subject": "four-stroke-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s05-power",
+          "subject": "four-stroke-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s06-exhaust",
+          "subject": "four-stroke-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s07-cycle",
+          "subject": "four-stroke-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s08-transfer",
+          "subject": "four-stroke-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s09-finale",
+          "subject": "four-stroke-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        }
+      ],
+      "graphics_profile": "fast",
+      "graphics_output_policy": "gpu_native",
+      "monitor_gpu": true,
+      "gpu_stop_c": 88.0
+    }
+  },
+  "current_stage": "completed",
+  "completed_stages": [
+    "spec",
+    "stills",
+    "review",
+    "audio",
+    "production",
+    "delivery"
+  ],
+  "pending_operations": [],
+  "blockers": [],
+  "stages": {
+    "spec": {
+      "status": "completed",
+      "verified": true,
+      "production_id": "four_stroke_engine",
+      "title": "How a Four-Stroke Engine Works",
+      "production_spec_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/production_spec.json",
+      "studio_production_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/studio_production.json",
+      "shot_manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/shot_manifest.json",
+      "canonical_sha256": "6841abcbe4555ab6996faf992a5b722a016f8eba03f55de289a2ba04fa9d4950",
+      "raw_sha256": "c86e22bbf15e068415617f839fa78ad8f258702d9153fde6c388f1fa2e40c7f7",
+      "source_format": "studio_production",
+      "stage1_evidence": [],
+      "issues": []
+    },
+    "stills": {
+      "status": "completed",
+      "verified": true,
+      "stale": false,
+      "resumable": false,
+      "thermal_aborted": false,
+      "run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage3-run-5",
+      "run_id": "stage3-run-5",
+      "manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage3-run-5/manifest.json",
+      "report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage3-run-5/reports/stills-report.json",
+      "plan_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage3-run-5/plan.json",
+      "request_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage3-run-5/request.json",
+      "counts": {
+        "total": 25,
+        "succeeded": 25,
+        "cache_hit": 0,
+        "adopted_existing": 0,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "selection": {
+        "shot_ids": null,
+        "positions": null,
+        "frames": [
+          0,
+          84,
+          150,
+          240,
+          300,
+          450,
+          540,
+          618,
+          636,
+          690,
+          800,
+          900,
+          1025,
+          1110,
+          1190,
+          1227,
+          1264,
+          1301,
+          1450,
+          1525,
+          1590,
+          1700,
+          1755,
+          1798,
+          1799
+        ]
+      },
+      "composition": "StudioPreview",
+      "image_format": "png",
+      "production_sha256": "6841abcbe4555ab6996faf992a5b722a016f8eba03f55de289a2ba04fa9d4950",
+      "source_file_sha256": "c86e22bbf15e068415617f839fa78ad8f258702d9153fde6c388f1fa2e40c7f7",
+      "frames": [
+        0,
+        84,
+        150,
+        240,
+        300,
+        450,
+        540,
+        618,
+        636,
+        690,
+        800,
+        900,
+        1025,
+        1110,
+        1190,
+        1227,
+        1264,
+        1301,
+        1450,
+        1525,
+        1590,
+        1700,
+        1755,
+        1798,
+        1799
+      ],
+      "reasons": [],
+      "evidence_verified": true,
+      "issues": [],
+      "candidate_count": 5
+    },
+    "review": {
+      "stage": "review",
+      "status": "completed",
+      "verified": true,
+      "stale": false,
+      "review_root": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/review",
+      "ledger_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/review/review-ledger.json",
+      "contact_sheet_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/review/reports/stage3-run-5-20261230T140125-c057f894/contact-sheet.json",
+      "counts": {
+        "approved": 25,
+        "rejected": 0,
+        "needs_review": 0,
+        "approval_stale": 0,
+        "unavailable": 0,
+        "total": 25
+      },
+      "approved_frames": [
+        0,
+        84,
+        150,
+        240,
+        300,
+        450,
+        540,
+        618,
+        636,
+        690,
+        800,
+        900,
+        1025,
+        1110,
+        1190,
+        1227,
+        1264,
+        1301,
+        1450,
+        1525,
+        1590,
+        1700,
+        1755,
+        1798,
+        1799
+      ],
+      "pending_frames": [],
+      "stale_frames": [],
+      "rejected_frames": [],
+      "issues": []
+    },
+    "audio": {
+      "status": "completed",
+      "verified": true,
+      "handoff_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/audio_master/audio-handoff.json",
+      "handoff_sha256": "3648495519e0892e18ed32ac478ed692d3f388434553182e7a60903caa61695a",
+      "wav_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/audio-cache/masters/entries/e4/e475aa4826c0b548db3bb4c88d9c936964eca8748afd242a30cd8aba51633333/master.wav",
+      "wav_sha256": "8b818a3742af805aabc56050aafde8b69339d27e748befb6677dfb19d82a0cea",
+      "aac_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/audio-cache/masters/entries/e4/e475aa4826c0b548db3bb4c88d9c936964eca8748afd242a30cd8aba51633333/delivery.m4a",
+      "aac_sha256": "d7fe9f0d3b0e093a3bebe4507cc8326f9f2ef493c19924b81e59de2fc878a7a9",
+      "validation_status": "passed",
+      "delivery_codec": "aac",
+      "aac_ready": true,
+      "profile": "streaming",
+      "plan_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/audio_sources/audio_plan.json",
+      "issues": [],
+      "reasons": []
+    },
+    "production": {
+      "status": "completed",
+      "verified": true,
+      "stale": false,
+      "resumable": false,
+      "thermal_aborted": false,
+      "run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2",
+      "run_id": "stage6-run-2",
+      "workspace_root": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work",
+      "plan_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/plan.json",
+      "request_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/request.json",
+      "report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/reports/production-report.json",
+      "manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/manifest.json",
+      "gate_report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/reports/gate-report.json",
+      "thermal_report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/reports/thermal.json",
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/deliverables/four_stroke_engine.mp4",
+      "output_sha256": "49c64d12c39d5541e204e2f9f1938d4fbfb47ddd49b0cc214325d3905b076262",
+      "output_size_bytes": 19913793,
+      "video_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/media/video-only.mp4",
+      "video_reused": false,
+      "gate_ok": true,
+      "final_qa_ok": true,
+      "video_cache": {
+        "cache_hit": false,
+        "reason": "entry_missing",
+        "schema_version": "1.0",
+        "namespace": "stickman-video-v1",
+        "key": "db56d3b6397841d8e5a5777e2c184c27ab7b461bd75f0e5cd97d15121a29cd97",
+        "invalidation_reasons": [],
+        "video_reuse_source": "fresh_render",
+        "render_skipped": false,
+        "render_executed": true,
+        "lookup_ms": 0.148,
+        "verification_ms": 0.0,
+        "bytes_read": 0,
+        "bytes_reused": 0,
+        "bytes_stored": 18709143,
+        "measured": true,
+        "decoded_fingerprint_verified": false,
+        "dependency_complete": true,
+        "missing_dependencies": [],
+        "contract_metrics": {
+          "graphics_probe_ok": true,
+          "graphics_probe_ms": 1236.704,
+          "contract_build_ms": 2061.295,
+          "dependency_complete": true,
+          "missing_dependencies": []
+        },
+        "store": {
+          "stored": true,
+          "reason": "stored",
+          "store_ms": 325.287,
+          "bytes_written": 18709143
+        },
+        "stored": true,
+        "store_reason": "stored"
+      },
+      "remux_cache": {
+        "cache_hit": false,
+        "reason": "entry_missing",
+        "schema_version": "1.0",
+        "key": "570502f916514b68bdc7d88488d17135ea4ce12ecb27b7eca5e5415352f3ffd2",
+        "remux_reused": false,
+        "remux_executed": true,
+        "lookup_ms": 0.157,
+        "verification_ms": 0.0,
+        "bytes_read": 0,
+        "bytes_reused": 0,
+        "bytes_stored": 19924895,
+        "measured": true,
+        "stored": true,
+        "store_reason": "stored",
+        "store": {
+          "stored": true,
+          "reason": "stored",
+          "store_ms": 323.694,
+          "bytes_written": 19924895
+        }
+      },
+      "reasons": [],
+      "failures": [],
+      "candidate_count": 2
+    },
+    "delivery": {
+      "status": "completed",
+      "verified": true,
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/deliverables/four_stroke_engine.mp4",
+      "output_sha256": "49c64d12c39d5541e204e2f9f1938d4fbfb47ddd49b0cc214325d3905b076262",
+      "output_size_bytes": 19913793,
+      "verification_source": "stage6_production",
+      "reasons": [
+        "production_delivery_verified"
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "stage": "spec",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/studio_production.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 6804,
+      "sha256": "c86e22bbf15e068415617f839fa78ad8f258702d9153fde6c388f1fa2e40c7f7",
+      "role": "studio_production",
+      "verified": true
+    },
+    {
+      "stage": "spec",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/production_spec.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 6804,
+      "sha256": "c86e22bbf15e068415617f839fa78ad8f258702d9153fde6c388f1fa2e40c7f7",
+      "role": "production_spec",
+      "verified": true
+    },
+    {
+      "stage": "spec",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/shot_manifest.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 6803,
+      "sha256": "54bbf474c853c91da3128b2666b9c1a6f70501d16e0205af16a49a3808dade1d",
+      "role": "shot_manifest",
+      "verified": true
+    },
+    {
+      "stage": "stills",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage3-run-5/manifest.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 15632,
+      "sha256": "0ab397162f2567750be7af27e6c17fd4c8a2fbac437530018bee47290708d722",
+      "role": "stage3_manifest",
+      "verified": true
+    },
+    {
+      "stage": "stills",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage3-run-5/reports/stills-report.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 88715,
+      "sha256": "aca7a95f444904181383327532dff9ec8f9312d4ec3e95f1678bb778d6da1a19",
+      "role": "stage3_report",
+      "verified": true
+    },
+    {
+      "stage": "stills",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage3-run-5/plan.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 14714,
+      "sha256": "74ce83e6068820d7b4211b8f5e5c14f9e9f879ad8356c8405e1db08b722d6a1c",
+      "role": "stage3_plan",
+      "verified": true
+    },
+    {
+      "stage": "stills",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage3-run-5/request.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 695,
+      "sha256": "10fd1aa7721d27ed0a655535053b31460e03cd8cdc02252fc982d122fe4addca",
+      "role": "stage3_request",
+      "verified": true
+    },
+    {
+      "stage": "review",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/review/review-ledger.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 80991,
+      "sha256": "cf4576e7c53a3f94c480eca7599938dac9c7103557e4f0d10c4cbb2266d9a780",
+      "role": "review_ledger",
+      "verified": true
+    },
+    {
+      "stage": "review",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/review/reports/stage3-run-5-20261230T140125-c057f894/contact-sheet.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 27176,
+      "sha256": "05f3f32508a0a7383badc31ceeb8ef21a445a1a6aaaf0477da5362deff653066",
+      "role": "contact_sheet_report",
+      "verified": true
+    },
+    {
+      "stage": "audio",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/audio_master/audio-handoff.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 2392,
+      "sha256": "3648495519e0892e18ed32ac478ed692d3f388434553182e7a60903caa61695a",
+      "role": "audio_handoff",
+      "verified": true
+    },
+    {
+      "stage": "audio",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/audio-cache/masters/entries/e4/e475aa4826c0b548db3bb4c88d9c936964eca8748afd242a30cd8aba51633333/master.wav",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 11520078,
+      "sha256": "8b818a3742af805aabc56050aafde8b69339d27e748befb6677dfb19d82a0cea",
+      "role": "audio_wav",
+      "verified": true
+    },
+    {
+      "stage": "audio",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/audio-cache/masters/entries/e4/e475aa4826c0b548db3bb4c88d9c936964eca8748afd242a30cd8aba51633333/delivery.m4a",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 1208220,
+      "sha256": "d7fe9f0d3b0e093a3bebe4507cc8326f9f2ef493c19924b81e59de2fc878a7a9",
+      "role": "audio_aac",
+      "verified": true
+    },
+    {
+      "stage": "audio",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/audio_sources/audio_plan.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 2672,
+      "sha256": "f98b5bcde2c0e2c7d36a95048b98c0ee6d2bec8e6c5171bbae2f84222927863e",
+      "role": "audio_plan",
+      "verified": true
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/plan.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 5494,
+      "sha256": "7ae9264588585e34df93eaf4c5e2e7a97d29af108e5a0d6457d5fa851f0def68",
+      "role": "production_plan",
+      "verified": true
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/request.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 980,
+      "sha256": "40e234beccc639ae0c859171c6d563996ad22d1e3e37f8ab781baf7d0461515a",
+      "role": "production_request",
+      "verified": true
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/state/production-state.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 948,
+      "sha256": "67fa6183dcfe942d129732295206b6cd5dc74231227c2038465cf127bb7259a1",
+      "role": "production_state",
+      "verified": true
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/reports/production-report.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 37438,
+      "sha256": "c8143351b2b2646d7d6a63ad08b72894297aad824169b5da08262c778c6dd76e",
+      "role": "production_report",
+      "verified": true
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/manifest.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 20368,
+      "sha256": "4795921068d9d95e9046113cb61ee22ea4fe85ad50c7c5507f721b6d2fc28117",
+      "role": "production_manifest",
+      "verified": true
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/reports/gate-report.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 6919,
+      "sha256": "b4ad63c07e43e8f883348a75e08fac3e443fce654169b345e4d63dcf23fa9cfe",
+      "role": "production_gate_report",
+      "verified": true
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/reports/thermal.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 1813,
+      "sha256": "711e3e77e90d442fd48566f0338efdd2b3e7570a88d25c6652fc13608e9ac477",
+      "role": "production_thermal_report",
+      "verified": true
+    },
+    {
+      "stage": "delivery",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/deliverables/four_stroke_engine.mp4",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 19913793,
+      "sha256": "49c64d12c39d5541e204e2f9f1938d4fbfb47ddd49b0cc214325d3905b076262",
+      "role": "final_mp4",
+      "verified": true
+    }
+  ],
+  "review_status": {
+    "status": "completed",
+    "counts": {
+      "approved": 25,
+      "rejected": 0,
+      "needs_review": 0,
+      "approval_stale": 0,
+      "unavailable": 0,
+      "total": 25
+    },
+    "approved_frames": [
+      0,
+      84,
+      150,
+      240,
+      300,
+      450,
+      540,
+      618,
+      636,
+      690,
+      800,
+      900,
+      1025,
+      1110,
+      1190,
+      1227,
+      1264,
+      1301,
+      1450,
+      1525,
+      1590,
+      1700,
+      1755,
+      1798,
+      1799
+    ],
+    "pending_frames": [],
+    "stale_frames": [],
+    "rejected_frames": [],
+    "review_root": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/review",
+    "ledger_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/review/review-ledger.json",
+    "contact_sheet_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/review/reports/stage3-run-5-20261230T140125-c057f894/contact-sheet.json",
+    "stale": false
+  },
+  "audio_status": {
+    "status": "completed",
+    "handoff_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/audio_master/audio-handoff.json",
+    "handoff_sha256": "3648495519e0892e18ed32ac478ed692d3f388434553182e7a60903caa61695a",
+    "validation_status": "passed",
+    "delivery_codec": "aac",
+    "aac_ready": true,
+    "aac_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/audio-cache/masters/entries/e4/e475aa4826c0b548db3bb4c88d9c936964eca8748afd242a30cd8aba51633333/delivery.m4a",
+    "aac_sha256": "d7fe9f0d3b0e093a3bebe4507cc8326f9f2ef493c19924b81e59de2fc878a7a9",
+    "plan_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/audio_sources/audio_plan.json",
+    "issues": []
+  },
+  "video_status": {
+    "status": "completed",
+    "delivery_verified": true,
+    "delivery_status": "completed",
+    "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/deliverables/four_stroke_engine.mp4",
+    "output_sha256": "49c64d12c39d5541e204e2f9f1938d4fbfb47ddd49b0cc214325d3905b076262",
+    "output_size_bytes": 19913793,
+    "verification_source": "stage6_production",
+    "production_run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2",
+    "production_report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/reports/production-report.json",
+    "production_manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine/work/stage6-run-2/manifest.json",
+    "video_reused": false,
+    "thermal_aborted": false,
+    "stale": false,
+    "video_cache": {
+      "cache_hit": false,
+      "reason": "entry_missing",
+      "schema_version": "1.0",
+      "namespace": "stickman-video-v1",
+      "key": "db56d3b6397841d8e5a5777e2c184c27ab7b461bd75f0e5cd97d15121a29cd97",
+      "invalidation_reasons": [],
+      "video_reuse_source": "fresh_render",
+      "render_skipped": false,
+      "render_executed": true,
+      "lookup_ms": 0.148,
+      "verification_ms": 0.0,
+      "bytes_read": 0,
+      "bytes_reused": 0,
+      "bytes_stored": 18709143,
+      "measured": true,
+      "decoded_fingerprint_verified": false,
+      "dependency_complete": true,
+      "missing_dependencies": [],
+      "contract_metrics": {
+        "graphics_probe_ok": true,
+        "graphics_probe_ms": 1236.704,
+        "contract_build_ms": 2061.295,
+        "dependency_complete": true,
+        "missing_dependencies": []
+      },
+      "store": {
+        "stored": true,
+        "reason": "stored",
+        "store_ms": 325.287,
+        "bytes_written": 18709143
+      },
+      "stored": true,
+      "store_reason": "stored"
+    },
+    "remux_cache": {
+      "cache_hit": false,
+      "reason": "entry_missing",
+      "schema_version": "1.0",
+      "key": "570502f916514b68bdc7d88488d17135ea4ce12ecb27b7eca5e5415352f3ffd2",
+      "remux_reused": false,
+      "remux_executed": true,
+      "lookup_ms": 0.157,
+      "verification_ms": 0.0,
+      "bytes_read": 0,
+      "bytes_reused": 0,
+      "bytes_stored": 19924895,
+      "measured": true,
+      "stored": true,
+      "store_reason": "stored",
+      "store": {
+        "stored": true,
+        "reason": "stored",
+        "store_ms": 323.694,
+        "bytes_written": 19924895
+      }
+    }
+  },
+  "next_recommended_action": "Production delivery is verified; no further render is required.",
+  "next_valid_command": "python -m stickman_studio.pipeline.workflow report /home/hisham/Desktop/new_div/stickman-studio/productions/four_stroke_engine --json",
+  "evidence_verification": {
+    "state": "verified",
+    "verified_at": "2026-12-30T14:26:04.138+00:00",
+    "failures": [],
+    "checks": {
+      "spec": {
+        "status": "completed",
+        "verified": true
+      },
+      "stills": {
+        "status": "completed",
+        "verified": true
+      },
+      "review": {
+        "status": "completed",
+        "verified": true
+      },
+      "audio": {
+        "status": "completed",
+        "verified": true
+      },
+      "production": {
+        "status": "completed",
+        "verified": true
+      },
+      "delivery": {
+        "status": "completed",
+        "verified": true
+      }
+    }
+  },
+  "integrity": {
+    "schema_version": "1.0",
+    "algorithm": "sha256",
+    "canonical_sha256": "d6394aef2e6f39d9bf563f6841b802d6de2b461b56d18e8bba926cd24adab492"
+  }
+}

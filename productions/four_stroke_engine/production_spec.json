@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0",
+  "title": "How a Four-Stroke Engine Works",
+  "fps": 30,
+  "id": "four_stroke_engine",
+  "width": 1080,
+  "height": 1920,
+  "backgroundColor": "#06101D",
+  "characters": {
+    "guide": {
+      "libraryId": "hero",
+      "name": "Guide",
+      "headShape": "round",
+      "scale": 1,
+      "defaultPose": "stand",
+      "defaultExpression": "curious",
+      "defaultMotion": "idle"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01-cutaway",
+      "template": "educational-tabletop",
+      "title": "Reveal the cutaway engine already running through one complete cycle",
+      "durationInFrames": 180,
+      "caption": "Inside the engine",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Reveal the cutaway engine already running through one complete cycle",
+      "cameraMove": "Slow push in; stage labels appear in sequence",
+      "timingSensitive": true,
+      "params": {
+        "subject": "four-stroke-engine",
+        "phase": "cutaway",
+        "view": "three-quarter front, slow push in on the complete cutaway",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s02-intake",
+      "template": "educational-tabletop",
+      "title": "Intake valve opens as the piston descends and draws in air and fuel",
+      "durationInFrames": 210,
+      "caption": "Intake fills cylinder",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Intake valve opens as the piston descends and draws in air and fuel",
+      "cameraMove": "Hold close; follow particles into the cylinder",
+      "timingSensitive": true,
+      "params": {
+        "subject": "four-stroke-engine",
+        "phase": "intake",
+        "view": "close three-quarter on intake port, valves, chamber and piston",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s03-compression",
+      "template": "educational-tabletop",
+      "title": "Both valves close while the piston rises and squeezes the mixture",
+      "durationInFrames": 210,
+      "caption": "Compression squeezes",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Both valves close while the piston rises and squeezes the mixture",
+      "cameraMove": "Slow push in on shrinking chamber",
+      "timingSensitive": true,
+      "params": {
+        "subject": "four-stroke-engine",
+        "phase": "compression",
+        "view": "close three-quarter on chamber, valves and rising piston",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s04-spark",
+      "template": "educational-tabletop",
+      "title": "Spark plug fires at top dead center as the flame kernel grows",
+      "durationInFrames": 150,
+      "caption": "Spark ignites",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Spark plug fires at top dead center as the flame kernel grows",
+      "cameraMove": "Slow orbit around spark plug",
+      "timingSensitive": true,
+      "params": {
+        "subject": "four-stroke-engine",
+        "phase": "spark",
+        "view": "tight three-quarter on spark plug, chamber roof and piston crown",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s05-power",
+      "template": "educational-tabletop",
+      "title": "Expanding gases drive the piston down and turn the crankshaft",
+      "durationInFrames": 210,
+      "caption": "Power drives down",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Expanding gases drive the piston down and turn the crankshaft",
+      "cameraMove": "Follow piston downward to crank",
+      "timingSensitive": true,
+      "params": {
+        "subject": "four-stroke-engine",
+        "phase": "power",
+        "view": "close three-quarter that follows piston, connecting rod and crank",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s06-exhaust",
+      "template": "educational-tabletop",
+      "title": "Exhaust valve opens and the rising piston pushes hot gases out",
+      "durationInFrames": 210,
+      "caption": "Exhaust gases leave",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Exhaust valve opens and the rising piston pushes hot gases out",
+      "cameraMove": "Hold close; follow gases out of the port",
+      "timingSensitive": true,
+      "params": {
+        "subject": "four-stroke-engine",
+        "phase": "exhaust",
+        "view": "close three-quarter on exhaust valve, port and rising piston",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s07-cycle",
+      "template": "educational-tabletop",
+      "title": "Run two complete four-stroke cycles continuously",
+      "durationInFrames": 300,
+      "caption": "Four strokes repeat",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Run two complete four-stroke cycles continuously",
+      "cameraMove": "Slow orbit over two complete cycles",
+      "timingSensitive": true,
+      "params": {
+        "subject": "four-stroke-engine",
+        "phase": "cycle",
+        "view": "full engine cutaway, slow orbit with the complete cycle visible",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s08-transfer",
+      "template": "educational-tabletop",
+      "title": "Pull back to reveal flywheel, gearbox, driveshaft, differential and driven wheels",
+      "durationInFrames": 240,
+      "caption": "Power reaches wheels",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Pull back to reveal flywheel, gearbox, driveshaft, differential and driven wheels",
+      "cameraMove": "Pull back to reveal the powertrain",
+      "timingSensitive": true,
+      "params": {
+        "subject": "four-stroke-engine",
+        "phase": "transfer",
+        "view": "pull back from cutaway to full powertrain",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s09-finale",
+      "template": "educational-tabletop",
+      "title": "Hold the complete powertrain running with combustion and wheels in sync",
+      "durationInFrames": 90,
+      "caption": "Engine to wheels",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Hold the complete powertrain running with combustion and wheels in sync",
+      "cameraMove": "Slow push in; settle on working powertrain",
+      "timingSensitive": true,
+      "params": {
+        "subject": "four-stroke-engine",
+        "phase": "finale",
+        "view": "full powertrain, slow push in and final hold",
+        "language": "en"
+      }
+    }
+  ],
+  "reviewPolicy": {
+    "frames": [
+      0,
+      84,
+      150,
+      240,
+      300,
+      450,
+      540,
+      618,
+      636,
+      690,
+      800,
+      900,
+      1025,
+      1110,
+      1190,
+      1227,
+      1264,
+      1301,
+      1450,
+      1525,
+      1590,
+      1700,
+      1755,
+      1798,
+      1799
+    ],
+    "include_first_final": true
+  },
+  "renderer": "hybrid"
+}

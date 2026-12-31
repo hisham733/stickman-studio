@@ -61,6 +61,45 @@ def test_explicit_hybrid_mechanical_watch_requires_gpu_native_policy() -> None:
     assert selection.gpu_stop_c == 88.0
 
 
+def test_explicit_hybrid_four_stroke_engine_is_supported() -> None:
+    selection = _selection(
+        {
+            "renderer": "hybrid",
+            "shots": [
+                {"id": "s1", "params": {"subject": "four-stroke-engine"}},
+            ],
+        }
+    )
+    assert selection.mode == "hybrid"
+    assert selection.supported is True
+    assert selection.graphics_output_policy == "gpu_native"
+    assert recommend_renderer("four-stroke-engine", captions=True) == "hybrid"
+    assert recommend_renderer("four-stroke-engine", captions=False) == "webgl2"
+
+
+def test_explicit_hybrid_turbofan_engine_is_supported() -> None:
+    selection = _selection(
+        {
+            "renderer": "hybrid",
+            "shots": [
+                {"id": "s1", "params": {"subject": "turbofan-engine"}},
+            ],
+        }
+    )
+    assert selection.mode == "hybrid"
+    assert selection.supported is True
+    assert selection.graphics_output_policy == "gpu_native"
+    assert recommend_renderer("turbofan-engine", captions=True) == "hybrid"
+    assert recommend_renderer("turbofan-engine", captions=False) == "webgl2"
+    svg_selection = _selection(
+        {
+            "renderer": "svg",
+            "shots": [{"id": "s1", "params": {"subject": "turbofan-engine"}}],
+        }
+    )
+    assert svg_selection.mode == "svg"
+
+
 def test_gpu_renderer_on_unsupported_subject_is_rejected_not_fallback() -> None:
     selection = _selection(
         {
@@ -94,6 +133,12 @@ def test_renderer_identity_includes_shader_materials_geometry_and_settings(
         "src/studio/webgl/overlays.tsx",
         "src/educational/webgl/watchScene.ts",
         "src/educational/WatchGPU.tsx",
+        "src/educational/webgl/engineScene.ts",
+        "src/educational/EngineGPU.tsx",
+        "src/educational/engineMechanics.ts",
+        "src/educational/webgl/turbofanScene.ts",
+        "src/educational/TurbofanGPU.tsx",
+        "src/educational/turbofanMechanics.ts",
     ):
         path = entry / relative
         path.parent.mkdir(parents=True, exist_ok=True)

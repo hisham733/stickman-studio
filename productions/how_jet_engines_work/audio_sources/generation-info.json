@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "production_id": "how_jet_engines_work",
+  "generator": "generate_audio.py",
+  "seed": 20261231,
+  "sample_rate": 48000,
+  "channels": 2,
+  "cue_count": 11,
+  "total_duration_seconds": 120.0,
+  "elapsed_seconds": 1.58,
+  "numpy_version": "2.5.5",
+  "synthesis": "procedural NumPy synthesis; original content; no narration, music or sampled audio"
+}

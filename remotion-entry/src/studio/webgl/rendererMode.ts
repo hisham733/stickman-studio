@@ -55,6 +55,9 @@ export function recommendRenderer(input: {
   const complex = input.mechanical || input.repeatedGeometry;
   if (complex && (input.captions || input.diagrams)) return "hybrid";
   if (complex) return "webgl2";
-  if (input.subject === "mechanical-watch" || input.subject === "gears") return "hybrid";
+  if (
+    input.subject === "mechanical-watch" || input.subject === "four-stroke-engine"
+    || input.subject === "turbofan-engine" || input.subject === "gears"
+  ) return "hybrid";
   return "svg";
 }

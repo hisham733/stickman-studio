@@ -1,0 +1,263 @@
+{
+  "schema_version": "1.0",
+  "title": "How a Jet Engine Works",
+  "fps": 30,
+  "id": "how_jet_engines_work",
+  "width": 1080,
+  "height": 1920,
+  "backgroundColor": "#06101D",
+  "characters": {
+    "guide": {
+      "libraryId": "hero",
+      "name": "Guide",
+      "headShape": "round",
+      "scale": 1,
+      "defaultPose": "stand",
+      "defaultExpression": "curious",
+      "defaultMotion": "idle"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01-runway",
+      "template": "educational-tabletop",
+      "title": "Aircraft accelerates along the runway; camera pushes into the spinning turbofan under the wing",
+      "durationInFrames": 240,
+      "caption": "What makes a jet fly?",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Aircraft accelerates along the runway; camera pushes into the spinning turbofan under the wing",
+      "cameraMove": "Track the takeoff run, then push in to the spinning fan",
+      "timingSensitive": true,
+      "params": {
+        "subject": "turbofan-engine",
+        "phase": "runway",
+        "view": "low side tracking shot pushing to a front three-quarter engine close-up",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s02-exploded",
+      "template": "educational-tabletop",
+      "title": "Isolate the engine and pull it apart into an exploded assembly along its axis",
+      "durationInFrames": 300,
+      "caption": "Inside the turbofan",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Isolate the engine and pull it apart into an exploded assembly along its axis",
+      "cameraMove": "Slow zoom on the exploded assembly",
+      "timingSensitive": true,
+      "params": {
+        "subject": "turbofan-engine",
+        "phase": "exploded",
+        "view": "vertical exploded three-quarter view with slow zoom",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s03-fan",
+      "template": "educational-tabletop",
+      "title": "Orbit toward the intake as the 18-blade fan spins and draws air in",
+      "durationInFrames": 420,
+      "caption": "It starts with air",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Orbit toward the intake as the 18-blade fan spins and draws air in",
+      "cameraMove": "Swing the camera toward the rotating fan",
+      "timingSensitive": true,
+      "params": {
+        "subject": "turbofan-engine",
+        "phase": "fan",
+        "view": "side cutaway swinging to front three-quarter on the fan",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s04-bypass",
+      "template": "educational-tabletop",
+      "title": "Show the intake air splitting into the bypass duct and the core",
+      "durationInFrames": 360,
+      "caption": "Most air bypasses",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Show the intake air splitting into the bypass duct and the core",
+      "cameraMove": "Slow push in on the split between bypass and core",
+      "timingSensitive": true,
+      "params": {
+        "subject": "turbofan-engine",
+        "phase": "bypass",
+        "view": "side cutaway, slow push on bypass and core streams",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s05-compressor",
+      "template": "educational-tabletop",
+      "title": "Travel into the compressor through alternating rotor and stator rows",
+      "durationInFrames": 420,
+      "caption": "Compress the air",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Travel into the compressor through alternating rotor and stator rows",
+      "cameraMove": "Travel along the compressor stages",
+      "timingSensitive": true,
+      "params": {
+        "subject": "turbofan-engine",
+        "phase": "compressor",
+        "view": "close travelling cutaway along the compressor stages",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s06-combustor",
+      "template": "educational-tabletop",
+      "title": "Reveal the combustor with fuel injectors spraying into a continuous flame",
+      "durationInFrames": 420,
+      "caption": "Continuous combustion",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Reveal the combustor with fuel injectors spraying into a continuous flame",
+      "cameraMove": "Slow orbit around the combustor",
+      "timingSensitive": true,
+      "params": {
+        "subject": "turbofan-engine",
+        "phase": "combustor",
+        "view": "close three-quarter on glowing combustor with slow orbit",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s07-turbine",
+      "template": "educational-tabletop",
+      "title": "Show hot gas expanding through HPT and LPT while the two shafts light up",
+      "durationInFrames": 420,
+      "caption": "Turbines drive both",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Show hot gas expanding through HPT and LPT while the two shafts light up",
+      "cameraMove": "Pull back slightly to reveal both coaxial shafts",
+      "timingSensitive": true,
+      "params": {
+        "subject": "turbofan-engine",
+        "phase": "turbine",
+        "view": "close on turbine with shaft highlight and slight pull-back",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s08-exhaust",
+      "template": "educational-tabletop",
+      "title": "Accelerate bypass and core streams rearward out of the nozzles",
+      "durationInFrames": 360,
+      "caption": "Exhaust makes thrust",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Accelerate bypass and core streams rearward out of the nozzles",
+      "cameraMove": "Drift around the nozzles as the exhaust streams accelerate",
+      "timingSensitive": true,
+      "params": {
+        "subject": "turbofan-engine",
+        "phase": "exhaust",
+        "view": "rear-side cutaway on nozzles with camera drift",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s09-full",
+      "template": "educational-tabletop",
+      "title": "Orbit the complete transparent cutaway with every component synchronized",
+      "durationInFrames": 360,
+      "caption": "Every part in sync",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Orbit the complete transparent cutaway with every component synchronized",
+      "cameraMove": "Smooth camera orbit around the complete transparent cutaway",
+      "timingSensitive": true,
+      "params": {
+        "subject": "turbofan-engine",
+        "phase": "full",
+        "view": "smooth three-quarter orbit around the whole engine",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s10-reassemble",
+      "template": "educational-tabletop",
+      "title": "Slide the exploded modules back together into a complete engine",
+      "durationInFrames": 150,
+      "caption": "One complete engine",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Slide the exploded modules back together into a complete engine",
+      "cameraMove": "Watch the modules slide back together",
+      "timingSensitive": true,
+      "params": {
+        "subject": "turbofan-engine",
+        "phase": "reassemble",
+        "view": "three-quarter on the reassembling engine",
+        "language": "en"
+      }
+    },
+    {
+      "id": "s11-climb",
+      "template": "educational-tabletop",
+      "title": "Return to the aircraft lifting off and climbing above the clouds",
+      "durationInFrames": 150,
+      "caption": "Air in. Thrust out.",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "Return to the aircraft lifting off and climbing above the clouds",
+      "cameraMove": "Follow the aircraft climbing above the clouds",
+      "timingSensitive": true,
+      "params": {
+        "subject": "turbofan-engine",
+        "phase": "climb",
+        "view": "low chase shot following the climbing aircraft",
+        "language": "en"
+      }
+    }
+  ],
+  "reviewPolicy": {
+    "frames": [
+      0,
+      25,
+      110,
+      190,
+      228,
+      310,
+      420,
+      528,
+      610,
+      790,
+      945,
+      1030,
+      1160,
+      1295,
+      1400,
+      1570,
+      1725,
+      1805,
+      1965,
+      2145,
+      2225,
+      2380,
+      2565,
+      2650,
+      2770,
+      2915,
+      3000,
+      3115,
+      3230,
+      3290,
+      3325,
+      3385,
+      3440,
+      3465,
+      3525,
+      3595,
+      3599
+    ],
+    "include_first_final": true
+  },
+  "renderer": "hybrid"
+}
