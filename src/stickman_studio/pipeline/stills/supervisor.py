@@ -1779,6 +1779,7 @@ class StillsSupervisor:
             ),
             "bundle_build_ms": batch_metrics.get("bundle_build_ms", 0.0),
             "browser_launch_count": batch_metrics.get("browser_launch_count", 0),
+            "gl_renderer": batch_metrics.get("gl_renderer"),
             "browser_startup_ms": batch_metrics.get("browser_startup_ms", 0.0),
             "composition_selection_count": batch_metrics.get(
                 "composition_selection_count", 0

@@ -174,7 +174,9 @@ def evaluate_gates(
                 )
             )
         else:
-            snapshot, issue = read_stage3_snapshot(request.stage3_run_dir)
+            snapshot, issue = read_stage3_snapshot(
+                request.stage3_run_dir, entry_root=resolved_render_settings(request).remotion_entry_root
+            )
             if issue is not None:
                 g3_issues.append(issue)
         selected = plan.selected_review_frames

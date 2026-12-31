@@ -192,7 +192,9 @@ def test_required_for_selected_requires_stage3_stage4_and_approved_frames(
     )
     job_id = "0123456789abcdef"
     snapshot = _snapshot(plan, job_id)
-    monkeypatch.setattr(gates_module, "read_stage3_snapshot", lambda run_dir: (snapshot, None))
+    monkeypatch.setattr(
+        gates_module, "read_stage3_snapshot", lambda run_dir, **kwargs: (snapshot, None)
+    )
     monkeypatch.setattr(
         gates_module,
         "read_review_status",

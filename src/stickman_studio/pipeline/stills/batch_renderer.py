@@ -50,6 +50,7 @@ def _empty_metrics() -> dict[str, Any]:
         "bundle_verification_ms": 0.0,
         "bundle_build_ms": 0.0,
         "browser_launch_count": 0,
+        "gl_renderer": None,
         "browser_startup_ms": 0.0,
         "composition_selection_count": 0,
         "composition_selection_ms": 0.0,
@@ -132,6 +133,8 @@ class BatchStillRenderer:
                 for job in jobs
             ],
         }
+        if self.config.graphics_output_policy == "gpu_native":
+            payload["chromium_options"] = {"gl": "angle"}
         if "bundle_cache_dir" in payload and payload["bundle_cache_dir"] is None:
             del payload["bundle_cache_dir"]
         return payload

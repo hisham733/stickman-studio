@@ -65,6 +65,15 @@ their original SVG renderer and output.
 - `hybrid`: GPU geometry plus React/SVG captions, callouts and diagrams — the
   default for new educational mechanical films.
 - `svg`: simple illustrations, stickman characters and lightweight diagrams.
+- **Native cinematic 3D (opt-in hybrid variant):** use when a technical
+  explainer benefits from continuous 3D camera moves, cutaway machinery,
+  metallic reflections, airflow tracers, combustion effects and large
+  Arabic/RTL caption cards. It is selected with
+  `shot.params.variant = "cinematic-3d"` on the `turbofan-engine` subject, not
+  by adding a new renderer mode. Reuse the catalogued `studio-cinema:*`
+  components (`geometry.ts`, `lighting.ts`, `stage.ts`, `Cinema.tsx`) and keep
+  scene-specific models/timelines separate. Keep the existing SVG, WebGL2 and
+  Hybrid paths unchanged for productions that do not opt in.
 
 WebGL2 and Hybrid require hardware ANGLE WebGL2 (NVIDIA baseline) and never
 fall back silently to software. For GPU productions use power-saver,

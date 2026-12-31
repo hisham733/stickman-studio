@@ -102,6 +102,76 @@ $PY -m stickman_studio.pipeline.workflow status productions/<id> --write
 `--write` atomically generates `productions/<id>/workflow-status.json` (a derived
 summary with an integrity checksum; never proof of completion).
 
+## Native cinematic 3D (opt-in hybrid variant)
+
+The cinematic 3D capability is an opt-in `cinematic-3d` variant of the
+`turbofan-engine` hybrid subject, not a new renderer mode. Existing `svg`,
+`webgl2` and `hybrid` productions are unchanged. Reusable code is in
+`remotion-entry/src/studio/cinema/` (`geometry.ts`, `lighting.ts`, `stage.ts`,
+`Cinema.tsx`); `turbofan.ts` and `TurbofanStage.tsx` are the scene-specific
+example. Search the catalog with
+`python3 remotion-entry/src/educational/external/search_assets.py <query> --type reusable`
+and reuse `studio-cinema:*` entries.
+
+A cinematic production must be 16 shots × 225 frames = 3,600 frames,
+1080×1920, 30 fps, renderer `hybrid`, with shot params
+`variant="cinematic-3d"`, `start=shotIndex*225`, `heading`, `first`, `second`
+and `label`. The production template and Python renderer policy reject
+mismatches. `createStage` requires a hardware ANGLE WebGL2 context and refuses
+SwiftShader/software rendering; `gpu_native` stills/finalize pass `--gl=angle`
+explicitly. Keep power-saver, concurrency 1, native CPUs, thermal protection
+(75 °C preflight / 90 °C CPU / 88 °C GPU, fail closed) and no automatic retry.
+
+The canonical example is `productions/turbofan_3d/` (Arabic captions and
+supplied 120 s 48 kHz stereo `mix.wav`):
+
+```bash
+export PYTHONPATH=src
+PY=.venv/bin/python
+P=productions/turbofan_3d
+$PY "$P/build_spec.py"
+/usr/bin/node "$P/test.mjs"        # Node 25 on this host; default Node 20 lacks stripTypeScriptTypes
+$PY -m stickman_studio.pipeline.workflow preflight "$P" --json
+# Guarded first still, then all selected review frames:
+$PY -m stickman_studio.pipeline.workflow stills "$P" --frame 695 --batch-stills \
+  --thermal-protection --max-workers 1 --max-retries 0 --execute
+$PY -m stickman_studio.pipeline.workflow stills "$P" --new-run --batch-stills \
+  --thermal-protection --max-workers 1 --max-retries 0 --execute
+$PY -m stickman_studio.pipeline.workflow review "$P" --action plan --json
+$PY -m stickman_studio.pipeline.workflow review "$P" --action sheet --execute
+# After explicit human approval and audio master:
+$PY -m stickman_studio.pipeline.workflow audio "$P" --action master --input "$P/mix.wav" \
+  --handoff "$P/audio_master/audio-handoff.json" --execute
+$PY -m stickman_studio.pipeline.workflow finalize "$P" \
+  --output "$P/deliverables/turbofan_3d.mp4" --execute
+```
+
+Reusable example:
+
+```tsx
+import { Geometry, cameraPath, material } from "../studio/cinema/geometry";
+import { Cinema, CinemaCard } from "../studio/cinema/Cinema";
+import { createStage } from "../studio/cinema/stage";
+
+const g = new Geometry();
+g.shell(0, 120, 400, 90, material.steel, true);
+g.rotor(24, 120, 50, 150, 30, 1, material.steel);
+const pose = cameraPath(t, 0, 10, [300, -150, 0], [250, 80, 300],
+  [0, 0, 200], [0, 0, 260], 990);
+// In a Remotion component:
+// <Cinema width={1080} height={1920} model={myModel} pose={pose} />
+// <CinemaCard frame={frame} duration={225} label="01 / FAN" heading="..."
+//   first="..." second="..." language="ar" direction="rtl" />
+```
+
+`geometry.ts` provides indexed `Geometry.surface/shell/rotor/tracer/flame`,
+`camera`, `cameraPath`, `easeBetween` and material IDs; `lighting.ts` owns the
+metallic/flame/airflow shader; `stage.ts` owns context, buffers and disposal;
+`Cinema.tsx` owns the React canvas and RTL card. Cinematic geometry, shader,
+camera, material and scene edits change the full source-tree fingerprint,
+the `src/studio/cinema/*` renderer identity and stale review validation
+(`StaleCinemaSource`); rebuild stills and re-review after edits.
+
 ## 2. Inspect an existing production
 
 ```bash

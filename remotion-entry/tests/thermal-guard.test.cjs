@@ -242,8 +242,9 @@ async function testPreflight(tmpRoot) {
     },
     {}
   );
-  assert.equal(gpuMissing.ok, true);
-  assert.match(gpuMissing.warnings.join(' '), /GPU thermal sensor unavailable/);
+  assert.equal(gpuMissing.ok, false);
+  assert.equal(gpuMissing.code, 'thermal_sensor_unavailable');
+  assert.equal(gpuMissing.abort.source, 'gpu');
 
   const disabled = guard.preflightThermal({ enabled: false }, {});
   assert.equal(disabled.enabled, false);

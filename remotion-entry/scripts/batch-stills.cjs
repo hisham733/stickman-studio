@@ -335,6 +335,11 @@ async function runBatch(options = {}, deps = {}) {
       if (browserExecutable) openOptions.browserExecutable = browserExecutable;
       browser = await openBrowser('chrome', openOptions);
       metrics.browser_startup_ms = msSince(browserStarted);
+      if (chromiumOptions.gl === 'angle') {
+        const raw = await browser.connection.send('SystemInfo.getInfo');
+        const info = raw.value || raw;
+        metrics.gl_renderer = info.gpu?.auxAttributes?.glRenderer || null;
+      }
     }
 
     if (cancelState.cancelled) {

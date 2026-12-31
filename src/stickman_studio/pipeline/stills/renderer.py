@@ -139,6 +139,8 @@ class RemotionStillRenderer:
             job.image_format,
             "--log=error",
         ]
+        if self.config.graphics_output_policy == "gpu_native":
+            command.append("--gl=angle")
         if self.config.browser_executable is not None:
             command.extend(["--browser-executable", str(self.config.browser_executable)])
         return command

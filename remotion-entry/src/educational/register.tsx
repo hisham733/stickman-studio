@@ -7,6 +7,7 @@ import { gearState } from "./gears";
 import { GearsFilm } from "./GearsFilm";
 import { MechanicalWatch } from "./MechanicalWatch";
 import { TurbofanGpuStage } from "./TurbofanGPU";
+import { TurbofanStage } from "../studio/cinema/TurbofanStage";
 import { turbofanState } from "./turbofanMechanics";
 import { watchState } from "./watchMechanics";
 import { WatchGpuStage } from "./WatchGPU";
@@ -16,7 +17,7 @@ import { gaugeState } from "./state";
 import { WindowGauge } from "./WindowGauge";
 import { Workbench } from "./Workbench";
 
-function EducationalTabletop({ production, shot, frame, durationInFrames }: ShotTemplateProps) {
+function EducationalTabletop({ production, shot, shotIndex, frame, durationInFrames }: ShotTemplateProps) {
   const renderer = resolveRendererMode({ production, shot });
   const mode: RendererMode = renderer.mode;
   if (shot.params?.subject === "mechanical-watch") {
@@ -58,6 +59,15 @@ function EducationalTabletop({ production, shot, frame, durationInFrames }: Shot
         `Shot ${shot.id} subject 'turbofan-engine' requires the WebGL2 or Hybrid renderer; ` +
         "SVG is not available for this GPU-native subject.",
       );
+    }
+    if (shot.params.variant === "cinematic-3d") {
+      const { start, heading, first, second, label } = shot.params;
+      if (mode !== "hybrid" || durationInFrames !== 225 || production.fps !== 30 ||
+          production.shots.length !== 16 || start !== shotIndex * 225 ||
+          production.width !== 1080 || production.height !== 1920) {
+        throw new Error("Cinematic turbofan requires hybrid, 225-frame shots at 1080x1920 / 30 fps");
+      }
+      return <TurbofanStage {...{frame, start, heading, first, second, label}} />;
     }
     const state = turbofanState(String(shot.params.phase) as Parameters<typeof turbofanState>[0],
       frame, durationInFrames);

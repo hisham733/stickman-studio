@@ -34,7 +34,9 @@
         "449": "0de1191b53700f790d4c2b46c4d4350cb619b85acc7a7263cf643c921a504d42"
       },
       "renderer": "svg",
-      "implementation_fingerprint": "4453ff57323b31770ccdd407d380b18fcb15e4a952f2631b495bcf006f5d6814"
+      "implementation_fingerprint": "af6db27254dd0b651149c98c2209a095b660a19edec2e1d37cf04e98fd8c97d6",
+      "reverified_at": "2026-12-31",
+      "reverified_scope": "20/20 frame SHA-256 matched between fresh per-job and batch renders after cinematic-3d integration"
     }
   ]
 }

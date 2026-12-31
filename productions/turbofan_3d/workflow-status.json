@@ -1,0 +1,744 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-31T03:18:20.566+00:00",
+  "derived_not_authoritative": true,
+  "production": {
+    "id": "turbofan_3d",
+    "title": "داخل المحرك النفاث",
+    "root": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d",
+    "canonical_sha256": "5326c832de3d3f23bc6ddc1900d7119a0fe8de46834206c691183255de814c71",
+    "raw_sha256": "4b5b76443e4f0ff7bd5260a45a0d18ffa775ff895b8959c1601c74558ac7167b",
+    "production_spec_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/production_spec.json",
+    "studio_production_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/studio_production.json",
+    "shot_manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/shot_manifest.json",
+    "renderer": {
+      "mode": "hybrid",
+      "source": "production",
+      "explicit": true,
+      "supported": true,
+      "errors": [],
+      "shot_modes": [
+        {
+          "shot_id": "s01-turbofan",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s02-fan",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s03-bypass",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s04-core",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s05-compressor",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s06-pressure",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s07-injection",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s08-combustion",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s09-turbine",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s10-rotation",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s11-shafts",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s12-two-spools",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s13-nozzle",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s14-thrust",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s15-action-reaction",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        },
+        {
+          "shot_id": "s16-lift",
+          "subject": "turbofan-engine",
+          "mode": "hybrid",
+          "source": "production",
+          "supported": true
+        }
+      ],
+      "graphics_profile": "fast",
+      "graphics_output_policy": "gpu_native",
+      "monitor_gpu": true,
+      "gpu_stop_c": 88.0
+    }
+  },
+  "current_stage": "completed",
+  "completed_stages": [
+    "spec",
+    "stills",
+    "review",
+    "audio",
+    "production",
+    "delivery"
+  ],
+  "pending_operations": [],
+  "blockers": [],
+  "stages": {
+    "spec": {
+      "status": "completed",
+      "verified": true,
+      "production_id": "turbofan_3d",
+      "title": "داخل المحرك النفاث",
+      "production_spec_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/production_spec.json",
+      "studio_production_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/studio_production.json",
+      "shot_manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/shot_manifest.json",
+      "canonical_sha256": "5326c832de3d3f23bc6ddc1900d7119a0fe8de46834206c691183255de814c71",
+      "raw_sha256": "4b5b76443e4f0ff7bd5260a45a0d18ffa775ff895b8959c1601c74558ac7167b",
+      "source_format": "studio_production",
+      "stage1_evidence": [],
+      "issues": []
+    },
+    "stills": {
+      "status": "completed",
+      "verified": true,
+      "stale": false,
+      "resumable": false,
+      "thermal_aborted": false,
+      "run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage3-run-4",
+      "run_id": "stage3-run-4",
+      "manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage3-run-4/manifest.json",
+      "report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage3-run-4/reports/stills-report.json",
+      "plan_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage3-run-4/plan.json",
+      "request_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage3-run-4/request.json",
+      "counts": {
+        "total": 24,
+        "succeeded": 24,
+        "cache_hit": 0,
+        "adopted_existing": 0,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "selection": {
+        "shot_ids": null,
+        "positions": null,
+        "frames": [
+          0,
+          112,
+          337,
+          562,
+          658,
+          695,
+          730,
+          787,
+          899,
+          1012,
+          1237,
+          1462,
+          1687,
+          1912,
+          2137,
+          2362,
+          2587,
+          2812,
+          3037,
+          3262,
+          3375,
+          3390,
+          3487,
+          3599
+        ]
+      },
+      "composition": "StudioPreview",
+      "image_format": "png",
+      "production_sha256": "5326c832de3d3f23bc6ddc1900d7119a0fe8de46834206c691183255de814c71",
+      "source_file_sha256": "4b5b76443e4f0ff7bd5260a45a0d18ffa775ff895b8959c1601c74558ac7167b",
+      "frames": [
+        0,
+        112,
+        337,
+        562,
+        658,
+        695,
+        730,
+        787,
+        899,
+        1012,
+        1237,
+        1462,
+        1687,
+        1912,
+        2137,
+        2362,
+        2587,
+        2812,
+        3037,
+        3262,
+        3375,
+        3390,
+        3487,
+        3599
+      ],
+      "reasons": [],
+      "evidence_verified": true,
+      "issues": [],
+      "candidate_count": 4
+    },
+    "review": {
+      "stage": "review",
+      "status": "completed",
+      "verified": true,
+      "stale": false,
+      "review_root": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/review",
+      "ledger_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/review/review-ledger.json",
+      "contact_sheet_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/review/reports/stage3-run-4-20261231T014636-3efedc3c/contact-sheet.json",
+      "counts": {
+        "approved": 24,
+        "rejected": 0,
+        "needs_review": 0,
+        "approval_stale": 0,
+        "unavailable": 0,
+        "total": 24
+      },
+      "approved_frames": [
+        0,
+        112,
+        337,
+        562,
+        658,
+        695,
+        730,
+        787,
+        899,
+        1012,
+        1237,
+        1462,
+        1687,
+        1912,
+        2137,
+        2362,
+        2587,
+        2812,
+        3037,
+        3262,
+        3375,
+        3390,
+        3487,
+        3599
+      ],
+      "pending_frames": [],
+      "stale_frames": [],
+      "rejected_frames": [],
+      "issues": []
+    },
+    "audio": {
+      "status": "completed",
+      "verified": true,
+      "handoff_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/audio_master/audio-handoff.json",
+      "handoff_sha256": "b2b644cb2ef566286c9bcb7417475d9fc59fb48443dd0f6ea215cdd79ec1927e",
+      "wav_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/audio-cache/masters/entries/10/10cb3bd5d887b51807a34cd70e44c7ab2f665c4c077713d9e0c6af217b000dbf/master.wav",
+      "wav_sha256": "68e1f82091d3879a851f441355b0152955d26d9378c31e1914605747cf574efc",
+      "aac_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/audio-cache/masters/entries/10/10cb3bd5d887b51807a34cd70e44c7ab2f665c4c077713d9e0c6af217b000dbf/delivery.m4a",
+      "aac_sha256": "7ed87959384cd62c078736b7f9f9825516458f85c01447af57ca0a61704a528a",
+      "validation_status": "passed",
+      "delivery_codec": "aac",
+      "aac_ready": true,
+      "profile": "streaming",
+      "plan_path": null,
+      "issues": [],
+      "reasons": []
+    },
+    "production": {
+      "status": "completed",
+      "verified": true,
+      "stale": false,
+      "resumable": false,
+      "thermal_aborted": false,
+      "run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7",
+      "run_id": "stage6-run-7",
+      "workspace_root": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work",
+      "plan_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7/plan.json",
+      "request_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7/request.json",
+      "report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7/reports/production-report.json",
+      "manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7/manifest.json",
+      "gate_report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7/reports/gate-report.json",
+      "thermal_report_path": null,
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/deliverables/turbofan_3d.mp4",
+      "output_sha256": "140d9dcfd68f57cb7992c49398b15ec0035ba1d1dcdbe4e4130a6ce9cd27e1ef",
+      "output_size_bytes": 62509492,
+      "video_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-6/media/video-only.mp4",
+      "video_reused": true,
+      "gate_ok": true,
+      "final_qa_ok": true,
+      "video_cache": {
+        "cache_hit": false,
+        "reason": "explicit_reuse_validated",
+        "schema_version": "1.0",
+        "namespace": "stickman-video-v1",
+        "key": null,
+        "invalidation_reasons": [],
+        "video_reuse_source": "explicit_legacy_manual",
+        "render_skipped": true,
+        "render_executed": false,
+        "lookup_ms": 0.0,
+        "verification_ms": 0.0,
+        "bytes_read": 0,
+        "bytes_reused": 0,
+        "bytes_stored": 0,
+        "measured": true,
+        "reuse_metrics": {
+          "reuse_source": "explicit_legacy_manual",
+          "key": "c58a76770b36ce11c18fc7c37311e2d5a6605dd427a60d51bb549ba9ca5f43ef",
+          "schema_version": "legacy-manual-1.0",
+          "decoded_fingerprint_verified": true
+        }
+      },
+      "remux_cache": {
+        "cache_hit": false,
+        "reason": "entry_missing",
+        "schema_version": "1.0",
+        "key": "5a144eb2e138168714dba57c53f4c9be28fde8d5adaac37ce557ac19e030a921",
+        "remux_reused": false,
+        "remux_executed": true,
+        "lookup_ms": 0.195,
+        "verification_ms": 0.0,
+        "bytes_read": 0,
+        "bytes_reused": 0,
+        "bytes_stored": 62520594,
+        "measured": true,
+        "stored": true,
+        "store_reason": "stored",
+        "store": {
+          "stored": true,
+          "reason": "stored",
+          "store_ms": 527.523,
+          "bytes_written": 62520594
+        }
+      },
+      "reasons": [],
+      "failures": [],
+      "candidate_count": 7
+    },
+    "delivery": {
+      "status": "completed",
+      "verified": true,
+      "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/deliverables/turbofan_3d.mp4",
+      "output_sha256": "140d9dcfd68f57cb7992c49398b15ec0035ba1d1dcdbe4e4130a6ce9cd27e1ef",
+      "output_size_bytes": 62509492,
+      "verification_source": "stage6_production",
+      "reasons": [
+        "production_delivery_verified"
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "stage": "spec",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/studio_production.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 13990,
+      "sha256": "4b5b76443e4f0ff7bd5260a45a0d18ffa775ff895b8959c1601c74558ac7167b",
+      "role": "studio_production",
+      "verified": true
+    },
+    {
+      "stage": "spec",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/production_spec.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 13990,
+      "sha256": "4b5b76443e4f0ff7bd5260a45a0d18ffa775ff895b8959c1601c74558ac7167b",
+      "role": "production_spec",
+      "verified": true
+    },
+    {
+      "stage": "spec",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/shot_manifest.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 9408,
+      "sha256": "9e952f31943c7fd93b77e62aa380b6f3e2f695dccb11793b84ecdb4a11fa028e",
+      "role": "shot_manifest",
+      "verified": true
+    },
+    {
+      "stage": "stills",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage3-run-4/manifest.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 15096,
+      "sha256": "af105cf7fbe4bd25e1498d94eef5d11c4107e12084ab064da3ff5c3cdfc42771",
+      "role": "stage3_manifest",
+      "verified": true
+    },
+    {
+      "stage": "stills",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage3-run-4/reports/stills-report.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 87598,
+      "sha256": "e1d6c1c6ad3ff8b4066835ef03574427ba1e17c31f56c6bced9b4b0e3704f9bd",
+      "role": "stage3_report",
+      "verified": true
+    },
+    {
+      "stage": "stills",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage3-run-4/plan.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 22196,
+      "sha256": "4424cac930a5fd9102cc74b613d26a06dca9c3dd655b829b4e6b5cc336f262d0",
+      "role": "stage3_plan",
+      "verified": true
+    },
+    {
+      "stage": "stills",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage3-run-4/request.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 673,
+      "sha256": "cfd7cfd9324dc5711e66b24df080a2db087e72d4df561fc754ffb1b13abcb212",
+      "role": "stage3_request",
+      "verified": true
+    },
+    {
+      "stage": "review",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/review/review-ledger.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 156476,
+      "sha256": "7f22da856c463cab59df6d7c1f27be547123530e24ea9635c3bf51adb3dc8156",
+      "role": "review_ledger",
+      "verified": true
+    },
+    {
+      "stage": "review",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/review/reports/stage3-run-4-20261231T014636-3efedc3c/contact-sheet.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 25625,
+      "sha256": "9db056dc67520397df7551ce7425cd7a7805c63f751b46fb00db89c997097470",
+      "role": "contact_sheet_report",
+      "verified": true
+    },
+    {
+      "stage": "audio",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/audio_master/audio-handoff.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 2303,
+      "sha256": "b2b644cb2ef566286c9bcb7417475d9fc59fb48443dd0f6ea215cdd79ec1927e",
+      "role": "audio_handoff",
+      "verified": true
+    },
+    {
+      "stage": "audio",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/audio-cache/masters/entries/10/10cb3bd5d887b51807a34cd70e44c7ab2f665c4c077713d9e0c6af217b000dbf/master.wav",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 23040078,
+      "sha256": "68e1f82091d3879a851f441355b0152955d26d9378c31e1914605747cf574efc",
+      "role": "audio_wav",
+      "verified": true
+    },
+    {
+      "stage": "audio",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/audio-cache/masters/entries/10/10cb3bd5d887b51807a34cd70e44c7ab2f665c4c077713d9e0c6af217b000dbf/delivery.m4a",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 2506366,
+      "sha256": "7ed87959384cd62c078736b7f9f9825516458f85c01447af57ca0a61704a528a",
+      "role": "audio_aac",
+      "verified": true
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7/plan.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 5509,
+      "sha256": "71c3a3909c0ba7e70fe3fc3f0b330c8bf0dc82a4595bd6006e3fdf7e1a834e68",
+      "role": "production_plan",
+      "verified": true
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7/request.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 1037,
+      "sha256": "28be7b27c65b0534122aec0ec5da0106e54fe14cf46c3debf730f92098f6286c",
+      "role": "production_request",
+      "verified": true
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7/state/production-state.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 1043,
+      "sha256": "027a4c5744e7c01c07c101e6d605d153893f42aa6f499c71cd11a5ee4d044795",
+      "role": "production_state",
+      "verified": true
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7/reports/production-report.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 22697,
+      "sha256": "50210779a8d2c9e0260294415d27e1506a20387220418c48dce9824af1cc6df1",
+      "role": "production_report",
+      "verified": true
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7/manifest.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 20500,
+      "sha256": "5ec5710289342ac4805e10b889ba4783821de67e0ff0e63882e92dea30de4365",
+      "role": "production_manifest",
+      "verified": true
+    },
+    {
+      "stage": "production",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7/reports/gate-report.json",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 7681,
+      "sha256": "2a808fee8ac0bb0f38cbdb38e3f7a4fc23d13c6503ec4a9a9334cfb31a772f9d",
+      "role": "production_gate_report",
+      "verified": true
+    },
+    {
+      "stage": "delivery",
+      "path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/deliverables/turbofan_3d.mp4",
+      "exists": true,
+      "is_file": true,
+      "size_bytes": 62509492,
+      "sha256": "140d9dcfd68f57cb7992c49398b15ec0035ba1d1dcdbe4e4130a6ce9cd27e1ef",
+      "role": "final_mp4",
+      "verified": true
+    }
+  ],
+  "review_status": {
+    "status": "completed",
+    "counts": {
+      "approved": 24,
+      "rejected": 0,
+      "needs_review": 0,
+      "approval_stale": 0,
+      "unavailable": 0,
+      "total": 24
+    },
+    "approved_frames": [
+      0,
+      112,
+      337,
+      562,
+      658,
+      695,
+      730,
+      787,
+      899,
+      1012,
+      1237,
+      1462,
+      1687,
+      1912,
+      2137,
+      2362,
+      2587,
+      2812,
+      3037,
+      3262,
+      3375,
+      3390,
+      3487,
+      3599
+    ],
+    "pending_frames": [],
+    "stale_frames": [],
+    "rejected_frames": [],
+    "review_root": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/review",
+    "ledger_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/review/review-ledger.json",
+    "contact_sheet_report": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/review/reports/stage3-run-4-20261231T014636-3efedc3c/contact-sheet.json",
+    "stale": false
+  },
+  "audio_status": {
+    "status": "completed",
+    "handoff_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/audio_master/audio-handoff.json",
+    "handoff_sha256": "b2b644cb2ef566286c9bcb7417475d9fc59fb48443dd0f6ea215cdd79ec1927e",
+    "validation_status": "passed",
+    "delivery_codec": "aac",
+    "aac_ready": true,
+    "aac_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/audio-cache/masters/entries/10/10cb3bd5d887b51807a34cd70e44c7ab2f665c4c077713d9e0c6af217b000dbf/delivery.m4a",
+    "aac_sha256": "7ed87959384cd62c078736b7f9f9825516458f85c01447af57ca0a61704a528a",
+    "plan_path": null,
+    "issues": []
+  },
+  "video_status": {
+    "status": "completed",
+    "delivery_verified": true,
+    "delivery_status": "completed",
+    "output_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/deliverables/turbofan_3d.mp4",
+    "output_sha256": "140d9dcfd68f57cb7992c49398b15ec0035ba1d1dcdbe4e4130a6ce9cd27e1ef",
+    "output_size_bytes": 62509492,
+    "verification_source": "stage6_production",
+    "production_run_dir": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7",
+    "production_report_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7/reports/production-report.json",
+    "production_manifest_path": "/home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d/work/stage6-run-7/manifest.json",
+    "video_reused": true,
+    "thermal_aborted": false,
+    "stale": false,
+    "video_cache": {
+      "cache_hit": false,
+      "reason": "explicit_reuse_validated",
+      "schema_version": "1.0",
+      "namespace": "stickman-video-v1",
+      "key": null,
+      "invalidation_reasons": [],
+      "video_reuse_source": "explicit_legacy_manual",
+      "render_skipped": true,
+      "render_executed": false,
+      "lookup_ms": 0.0,
+      "verification_ms": 0.0,
+      "bytes_read": 0,
+      "bytes_reused": 0,
+      "bytes_stored": 0,
+      "measured": true,
+      "reuse_metrics": {
+        "reuse_source": "explicit_legacy_manual",
+        "key": "c58a76770b36ce11c18fc7c37311e2d5a6605dd427a60d51bb549ba9ca5f43ef",
+        "schema_version": "legacy-manual-1.0",
+        "decoded_fingerprint_verified": true
+      }
+    },
+    "remux_cache": {
+      "cache_hit": false,
+      "reason": "entry_missing",
+      "schema_version": "1.0",
+      "key": "5a144eb2e138168714dba57c53f4c9be28fde8d5adaac37ce557ac19e030a921",
+      "remux_reused": false,
+      "remux_executed": true,
+      "lookup_ms": 0.195,
+      "verification_ms": 0.0,
+      "bytes_read": 0,
+      "bytes_reused": 0,
+      "bytes_stored": 62520594,
+      "measured": true,
+      "stored": true,
+      "store_reason": "stored",
+      "store": {
+        "stored": true,
+        "reason": "stored",
+        "store_ms": 527.523,
+        "bytes_written": 62520594
+      }
+    }
+  },
+  "next_recommended_action": "Production delivery is verified; no further render is required.",
+  "next_valid_command": "python -m stickman_studio.pipeline.workflow report /home/hisham/Desktop/new_div/stickman-studio/productions/turbofan_3d --json",
+  "evidence_verification": {
+    "state": "verified",
+    "verified_at": "2026-12-31T03:18:20.566+00:00",
+    "failures": [],
+    "checks": {
+      "spec": {
+        "status": "completed",
+        "verified": true
+      },
+      "stills": {
+        "status": "completed",
+        "verified": true
+      },
+      "review": {
+        "status": "completed",
+        "verified": true
+      },
+      "audio": {
+        "status": "completed",
+        "verified": true
+      },
+      "production": {
+        "status": "completed",
+        "verified": true
+      },
+      "delivery": {
+        "status": "completed",
+        "verified": true
+      }
+    }
+  },
+  "integrity": {
+    "schema_version": "1.0",
+    "algorithm": "sha256",
+    "canonical_sha256": "a0208dbcc8e60089d0751955f6e940cd3a4b1fa34d5511821ef8c56af1f21546"
+  }
+}

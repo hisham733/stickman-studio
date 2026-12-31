@@ -21,7 +21,7 @@ def fingerprint_abs(path: Path) -> tuple[str, int]:
     return sha256_file(p), p.stat().st_size
 
 
-def read_stage3_snapshot(run_dir: Path) -> tuple[Stage3RunSnapshot | None, GateIssue | None]:
+def read_stage3_snapshot(run_dir: Path, *, entry_root: Path | None = None) -> tuple[Stage3RunSnapshot | None, GateIssue | None]:
     # Imported lazily: production is imported while stills (and therefore the
     # review source adapter) may still be initializing. Eager review imports
     # here create a review -> stills -> production -> review import cycle.
@@ -29,7 +29,7 @@ def read_stage3_snapshot(run_dir: Path) -> tuple[Stage3RunSnapshot | None, GateI
     from ..review.source import load_stage3_run
 
     try:
-        return load_stage3_run(Path(run_dir), include_incomplete=True), None
+        return load_stage3_run(Path(run_dir), include_incomplete=True, entry_root=entry_root), None
     except ReviewError as exc:
         return None, GateIssue("error", "stage3_invalid_or_stale", "stage3_run_dir", str(exc))
 

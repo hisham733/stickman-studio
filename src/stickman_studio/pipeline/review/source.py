@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from ...utils.files import sha256_file
-from ..manifest import ExecutionManifest, ManifestError, load_manifest
+from ..manifest import ExecutionManifest, ManifestError, fingerprint_tree, load_manifest
 from ..stills.models import (
     STILLS_SCHEMA_VERSION,
     job_from_dict,
@@ -169,10 +169,32 @@ def _verify_manifest_files(
                 )
 
 
+class StaleCinemaSource(ReviewSourceError):
+    """An intact historical run no longer represents the live composition."""
+
+
+def check_cinema_source(production: dict[str, Any], toolchain: dict[str, Any], root: Path) -> None:
+    if not any(
+        isinstance(shot, dict) and isinstance(shot.get("params"), dict)
+        and shot["params"].get("variant") == "cinematic-3d"
+        for shot in production.get("shots", [])
+    ):
+        return
+    deps = toolchain.get("dependencies") or {}
+    if (
+        not deps.get("dependency_complete")
+        or deps.get("graphics_output_policy") != "gpu_native"
+        or deps.get("graphics_profile") != "fast"
+        or deps.get("remotion_source_tree_sha256") != fingerprint_tree(root / "src").sha256
+    ):
+        raise StaleCinemaSource("Cinematic sources or graphics evidence changed; rebuild review stills")
+
+
 def load_stage3_run(
     run_dir: Path,
     *,
     include_incomplete: bool = True,
+    entry_root: Path | None = None,
 ) -> Stage3RunSnapshot:
     """Load and cross-validate Stage 3 artifacts without writing or rendering."""
     source_dir = Path(run_dir).expanduser().resolve()
@@ -242,6 +264,11 @@ def load_stage3_run(
         )
     if not snapshot_path.is_file():
         raise ReviewSourceError(f"Stage 3 production snapshot is missing: {snapshot_path}")
+    check_cinema_source(
+        _read_json_object(snapshot_path, label="Stage 3 production"),
+        report.get("toolchain") or {},
+        entry_root or Path(__file__).resolve().parents[4] / "remotion-entry",
+    )
 
     targets = {
         (target.frame, target.shot_index, target.shot_id): target

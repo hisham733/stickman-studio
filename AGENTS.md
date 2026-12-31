@@ -22,6 +22,44 @@ only when it serves the subject and never sacrifice visual quality. After editin
 the vendored tree, run `python3 remotion-entry/src/educational/external/validate_assets.py`
 and the educational tests in `remotion-entry/`.
 
+## Native cinematic 3D (opt-in)
+
+`educational-tabletop` supports an opt-in `cinematic-3d` variant for the
+`turbofan-engine` subject (hybrid renderer only). Reusable cinematic code lives
+in `remotion-entry/src/studio/cinema/`: `geometry.ts` (indexed parametric
+surfaces, shells, rotors, tracers, flames, perspective cameras and
+`cameraPath`), `lighting.ts` (metallic/flame/airflow GLSL), `stage.ts` (one
+depth-tested WebGL2 context, hardware ANGLE check, GPU buffer reuse and
+disposal), and `Cinema.tsx` (`Cinema` canvas and RTL/Arabic `CinemaCard`).
+`turbofan.ts` and `TurbofanStage.tsx` are the scene-specific example. The
+canonical production is `productions/turbofan_3d/` (16 × 225-frame shots,
+1080×1920, 30 fps, Arabic captions, supplied `mix.wav`).
+
+Search the audited catalog before writing new cinematic code:
+`python3 remotion-entry/src/educational/external/search_assets.py <query> --type reusable`
+(`studio-cinema:*` entries). Reuse `geometry.ts`, `lighting.ts`, `stage.ts`,
+`Cinema` and `CinemaCard`; keep new scene models and timelines separate from
+these reusable primitives. Do not add a fourth renderer mode: cinematic is a
+hybrid variant selected by `shot.params.variant = "cinematic-3d"` with
+`start = shotIndex * 225`, `heading`, `first`, `second` and `label` params.
+The template validates 16 shots, 225 frames per shot, 1080×1920, 30 fps and
+hybrid mode; `renderer_policy.py` validates the same contract and still
+requires hardware ANGLE WebGL2 (`fast` / `gpu_native`). `createStage` refuses
+SwiftShader/software contexts, and `gpu_native` stills/finalize pass
+`--gl=angle` explicitly. Never add a software fallback.
+
+Use the normal Stage 3–6 workflow. For multi-frame cinematic stills pass
+`--batch-stills --thermal-protection --max-workers 1 --max-retries 0` (the
+batch path reuses one browser); review every selected frame through Stage 4
+and never auto-approve. The supplied `mix.wav` is 120 s, 48 kHz stereo and must
+be preserved; master it through Stage 5 before finalize. Cinematic source
+changes invalidate Stage 3/6 fingerprints (the full source tree plus
+`src/studio/cinema/*` are in renderer identity) and stale review approvals
+(`StaleCinemaSource`); rebuild stills and re-review after changing geometry,
+shaders, cameras, materials or scene code. The isolated 3,600-frame test is
+`/usr/bin/node productions/turbofan_3d/test.mjs` on this host (the default
+Node 20 lacks `stripTypeScriptTypes`).
+
 ## Canonical production workflow
 
 Run from the repo root with `PYTHONPATH=src .venv/bin/python` (or export

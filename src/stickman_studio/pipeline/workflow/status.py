@@ -516,10 +516,21 @@ class StatusBuilder:
             report_status = _text(report.get("status"))
 
         if manifest_path.is_file():
-            from ..review.source import load_stage3_run
+            from ..review.source import StaleCinemaSource, load_stage3_run
 
             try:
                 snapshot = load_stage3_run(run_dir, include_incomplete=True)
+            except StaleCinemaSource as exc:
+                result["status"] = "stale"
+                result["stale"] = True
+                result["verified"] = False
+                result["reasons"] = list(
+                    dict.fromkeys(list(result.get("reasons") or []) + ["cinematic_source_changed"])
+                )
+                blockers.append(
+                    {"stage": "stills", "code": "stage3_stale", "message": str(exc)}
+                )
+                return {**result, "blockers": blockers, "failures": failures}
             except (ReviewError, ManifestError, OSError, ValueError) as exc:
                 fail(
                     "stage3_evidence_invalid",

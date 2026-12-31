@@ -127,7 +127,7 @@ def resolve_renderer(studio_payload: dict[str, Any] | None) -> RendererSelection
     shot_modes: list[dict[str, Any]] = []
     shots = payload.get("shots")
     if isinstance(shots, list):
-        for shot in shots:
+        for index, shot in enumerate(shots):
             if not isinstance(shot, dict):
                 continue
             shot_id = str(shot.get("id") or "")
@@ -162,6 +162,20 @@ def resolve_renderer(studio_payload: dict[str, Any] | None) -> RendererSelection
                         f"shot {shot_id}: renderer {mode!r} conflicts with production renderer "
                         f"{production_mode!r}; use one renderer per production"
                     )
+            if params.get("variant") == "cinematic-3d":
+                if subject != "turbofan-engine" or mode != "hybrid":
+                    supported = False
+                    errors.append(f"shot {shot_id}: cinematic-3d requires hybrid turbofan-engine")
+                if (
+                    len(shots) != 16 or shot.get("durationInFrames") != 225
+                    or type(params.get("start")) is not int or params["start"] != index * 225
+                    or (payload.get("width"), payload.get("height"), payload.get("fps"))
+                    != (1080, 1920, 30)
+                    or any(not isinstance(params.get(key), str) or not params[key].strip()
+                           for key in ("heading", "first", "second", "label"))
+                ):
+                    supported = False
+                    errors.append(f"shot {shot_id}: invalid cinematic turbofan timing, size or captions")
             shot_modes.append(
                 {
                     "shot_id": shot_id,
@@ -247,6 +261,12 @@ def renderer_source_identity(
     files: dict[str, str | None] = {}
     for name, relative in _RENDERER_SOURCE_FILES:
         files[name] = _sha256_file(root / relative)
+    # Keep older entry roots usable. Both still and video contracts also hash
+    # the complete source tree, including newly added cinematic modules.
+    cinema = root / "src/studio/cinema"
+    if mode == "hybrid" and cinema.is_dir():
+        for path in sorted(cinema.glob("*.ts*")):
+            files[f"cinema/{path.name}"] = _sha256_file(path)
     missing = sorted(name for name, digest in files.items() if digest is None)
     engine_hash = files.get("engine")
     shaders_hash = engine_hash

@@ -359,8 +359,19 @@ def _write_final_manifest(
     if (workspace.inputs_dir / "render-props.json").is_file():
         inputs.append(workspace.inputs_dir / "render-props.json")
     outputs: list[Path] = []
+    external_video: dict[str, Any] | None = None
     if video_path is not None and video_path.is_file():
-        outputs.append(video_path)
+        resolved_video = video_path.expanduser().resolve()
+        try:
+            resolved_video.relative_to(workspace.root.resolve())
+        except ValueError:
+            external_video = {
+                "path": str(resolved_video),
+                "sha256": sha256_file(resolved_video),
+                "size_bytes": resolved_video.stat().st_size,
+            }
+        else:
+            outputs.append(video_path)
     for report_path in (
         report.report_json_path,
         report.report_markdown_path,
@@ -374,6 +385,8 @@ def _write_final_manifest(
         if report_path and Path(report_path).is_file():
             outputs.append(Path(report_path))
     external_inputs: dict[str, Any] = {}
+    if external_video is not None:
+        external_inputs["video_only"] = external_video
     if plan.review_policy == "required_for_selected":
         for label, optional in (
             ("stage3_manifest", Path(plan.stage3_run_dir or "") / "manifest.json"),
@@ -1365,9 +1378,11 @@ def run_production(
                 output_path=output_path,
             )
             state["manifest_path"] = str(manifest_path)
+            workspace.write_state(state)
         except Exception as exc:
             warnings.append(f"manifest write failed: {exc}")
             report = replace(report, warnings=tuple(warnings))
+            write_production_report(report, workspace.reports_dir)
     elif status == "completed":
         pass
     if status != "completed":

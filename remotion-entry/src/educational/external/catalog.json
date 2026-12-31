@@ -4365,6 +4365,170 @@
       "attribution": "Stickman Studio original component; no external attribution required."
     },
     {
+      "id": "studio-cinema:geometry",
+      "name": "Cinematic parametric geometry and cameras",
+      "category": "geometry",
+      "renderer_compatibility": [
+        "webgl2",
+        "hybrid"
+      ],
+      "keywords": [
+        "cinematic",
+        "3d",
+        "parametric",
+        "geometry",
+        "indexed",
+        "mesh",
+        "camera",
+        "camera-path",
+        "smoothstep",
+        "rotor",
+        "shell",
+        "tracer"
+      ],
+      "path": "remotion-entry/src/studio/cinema/geometry.ts",
+      "dependencies": [],
+      "description": "Indexed parametric Geometry (surfaces, shells, rotors, airflow tracers, flames), perspective camera, cameraPath and easeBetween helpers for native cinematic WebGL2 scenes.",
+      "usage": "import { Geometry, camera, cameraPath, material } from '../studio/cinema/geometry'; const g = new Geometry(); g.shell(0, 120, 400, 90, material.steel, true); const cam = cameraPath(t, 0, 10, eyeA, eyeB, targetA, targetB, 990);",
+      "attribution": "Stickman Studio original component; no external attribution required."
+    },
+    {
+      "id": "studio-cinema:lighting",
+      "name": "Cinematic metallic shaders",
+      "category": "shader",
+      "renderer_compatibility": [
+        "webgl2",
+        "hybrid"
+      ],
+      "keywords": [
+        "cinematic",
+        "shader",
+        "glsl",
+        "webgl2",
+        "metallic",
+        "reflection",
+        "lighting",
+        "flame",
+        "exhaust",
+        "cutaway"
+      ],
+      "path": "remotion-entry/src/studio/cinema/lighting.ts",
+      "dependencies": [],
+      "description": "Vertex and fragment GLSL ES 3.0 programs for metallic studio shading, environment reflections, rotating assemblies, cutaway effects, flame ignition, airflow and exhaust tracers.",
+      "usage": "import { vertex, fragment } from '../studio/cinema/lighting';",
+      "attribution": "Stickman Studio original component; no external attribution required."
+    },
+    {
+      "id": "studio-cinema:stage",
+      "name": "Cinematic WebGL2 stage controller",
+      "category": "renderer",
+      "renderer_compatibility": [
+        "webgl2",
+        "hybrid"
+      ],
+      "keywords": [
+        "cinematic",
+        "webgl2",
+        "stage",
+        "context",
+        "depth",
+        "hardware",
+        "angle",
+        "dispose",
+        "context-loss"
+      ],
+      "path": "remotion-entry/src/studio/cinema/stage.ts",
+      "dependencies": [
+        "lighting.ts"
+      ],
+      "description": "Creates one WebGL2 context with depth testing, rejects software/SwiftShader renderers, compiles and links the cinematic program, caches the active indexed mesh, draws deterministic frames and disposes all GPU resources.",
+      "usage": "const stage = createStage(canvas, model); stage.draw(state(frame)); stage.dispose();",
+      "attribution": "Stickman Studio original component; no external attribution required."
+    },
+    {
+      "id": "studio-cinema:cinema",
+      "name": "Cinema canvas and Arabic/RTL card",
+      "category": "component",
+      "renderer_compatibility": [
+        "webgl2",
+        "hybrid"
+      ],
+      "keywords": [
+        "cinematic",
+        "canvas",
+        "remotion",
+        "react",
+        "arabic",
+        "rtl",
+        "caption",
+        "overlay",
+        "context-loss"
+      ],
+      "path": "remotion-entry/src/studio/cinema/Cinema.tsx",
+      "dependencies": [
+        "react",
+        "remotion",
+        "stage.ts"
+      ],
+      "description": "Reusable Cinema React canvas with context-loss cancellation and cleanup, plus CinemaCard overlay with RTL/Arabic support, readable gradient, caption fade and optional language/direction.",
+      "usage": "<Cinema width={1080} height={1920} model={model} pose={state(frame)}/><CinemaCard frame={frame} duration={225} label='01 / FAN' heading='...' first='...' second='...' language='ar' direction='rtl'/>",
+      "attribution": "Stickman Studio original component; no external attribution required."
+    },
+    {
+      "id": "studio-cinema:turbofan-model",
+      "name": "Procedural cinematic turbofan model",
+      "category": "scene",
+      "renderer_compatibility": [
+        "webgl2",
+        "hybrid"
+      ],
+      "keywords": [
+        "cinematic",
+        "turbofan",
+        "jet-engine",
+        "fan",
+        "compressor",
+        "combustor",
+        "turbine",
+        "shafts",
+        "aircraft",
+        "procedural"
+      ],
+      "path": "remotion-entry/src/studio/cinema/turbofan.ts",
+      "dependencies": [
+        "geometry.ts"
+      ],
+      "description": "Scene-specific procedural turbofan and aircraft model plus deterministic 3,600-frame camera/spin timeline; example of composing reusable cinematic geometry, materials, tracers and camera paths.",
+      "usage": "import { model, state } from '../studio/cinema/turbofan'; const pose = state(absoluteFrame); const mesh = model(pose.id);",
+      "attribution": "Stickman Studio original component; no external attribution required."
+    },
+    {
+      "id": "studio-cinema:turbofan-stage",
+      "name": "Cinematic turbofan Remotion stage",
+      "category": "component",
+      "renderer_compatibility": [
+        "hybrid"
+      ],
+      "keywords": [
+        "cinematic",
+        "turbofan",
+        "remotion",
+        "arabic",
+        "caption",
+        "shot",
+        "timeline"
+      ],
+      "path": "remotion-entry/src/studio/cinema/TurbofanStage.tsx",
+      "dependencies": [
+        "Cinema.tsx",
+        "stage.ts",
+        "turbofan.ts"
+      ],
+      "description": "Opt-in 16-shot cinematic turbofan stage used by the educational-tabletop template when shot.params.variant is cinematic-3d; renders the GPU scene and Arabic caption card.",
+      "usage": "<TurbofanStage frame={frame} start={start} heading={heading} first={first} second={second} label={label}/>",
+      "attribution": "Stickman Studio original component; no external attribution required."
+    },
+    {
       "id": "educational:captions-svg",
       "name": "Educational word-reveal captions",
       "category": "caption",
