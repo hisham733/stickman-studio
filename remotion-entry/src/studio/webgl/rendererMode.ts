@@ -58,6 +58,7 @@ export function recommendRenderer(input: {
   if (
     input.subject === "mechanical-watch" || input.subject === "four-stroke-engine"
     || input.subject === "turbofan-engine" || input.subject === "gears"
+    || input.subject === "elevator"
   ) return "hybrid";
   return "svg";
 }

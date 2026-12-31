@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "title": "كيف يعمل المصعد",
+  "fps": 30,
+  "id": "elevator",
+  "width": 1080,
+  "height": 1920,
+  "backgroundColor": "#0A1528",
+  "characters": {
+    "guide": {
+      "libraryId": "hero",
+      "name": "Guide",
+      "headShape": "round",
+      "scale": 1,
+      "defaultPose": "stand",
+      "defaultExpression": "curious",
+      "defaultMotion": "idle"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01-lobby",
+      "template": "educational-tabletop",
+      "title": "كيف يعمل المصعد؟",
+      "durationInFrames": 90,
+      "caption": "",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "كيف يعمل المصعد؟",
+      "cameraMove": "Continuous camera or cutaway view",
+      "timingSensitive": true,
+      "params": {
+        "subject": "elevator",
+        "phase": "lobby",
+        "view": "LOBBY",
+        "language": "ar",
+        "variant": "cartoon-3d",
+        "start": 0,
+        "heading": "كيف يعمل المصعد؟",
+        "first": "في اللوبي يقترب شخص ويضغط الزر",
+        "second": "لنفتح الجدار ونرى الداخل",
+        "label": "01  /  LOBBY"
+      }
+    },
+    {
+      "id": "s02-cutaway",
+      "template": "educational-tabletop",
+      "title": "داخل بئر المصعد",
+      "durationInFrames": 90,
+      "caption": "",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "داخل بئر المصعد",
+      "cameraMove": "Continuous camera or cutaway view",
+      "timingSensitive": true,
+      "params": {
+        "subject": "elevator",
+        "phase": "cutaway",
+        "view": "CUTAWAY",
+        "language": "ar",
+        "variant": "cartoon-3d",
+        "start": 90,
+        "heading": "داخل بئر المصعد",
+        "first": "نكشف الجدار لنرى الأجزاء الداخلية",
+        "second": "البكرة والمحرك والحبال والكابينة",
+        "label": "02  /  CUTAWAY"
+      }
+    },
+    {
+      "id": "s03-machine",
+      "template": "educational-tabletop",
+      "title": "المحرك والبكرة",
+      "durationInFrames": 120,
+      "caption": "",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "المحرك والبكرة",
+      "cameraMove": "Continuous camera or cutaway view",
+      "timingSensitive": true,
+      "params": {
+        "subject": "elevator",
+        "phase": "machine",
+        "view": "MACHINE",
+        "language": "ar",
+        "variant": "cartoon-3d",
+        "start": 180,
+        "heading": "المحرك والبكرة",
+        "first": "محرك يحرّك بكرة الاحتكاك",
+        "second": "وحبال ترفع الكابينة وتوازن الثقل",
+        "label": "03  /  MACHINE"
+      }
+    },
+    {
+      "id": "s04-travel",
+      "template": "educational-tabletop",
+      "title": "الكابينة والثقل",
+      "durationInFrames": 90,
+      "caption": "",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "الكابينة والثقل",
+      "cameraMove": "Continuous camera or cutaway view",
+      "timingSensitive": true,
+      "params": {
+        "subject": "elevator",
+        "phase": "travel",
+        "view": "TRAVEL",
+        "language": "ar",
+        "variant": "cartoon-3d",
+        "start": 300,
+        "heading": "الكابينة والثقل",
+        "first": "الكابينة ترتفع إلى الأعلى",
+        "second": "والثقل ينزل المسافة نفسها",
+        "label": "04  /  TRAVEL"
+      }
+    },
+    {
+      "id": "s05-summary",
+      "template": "educational-tabletop",
+      "title": "توازن بسيط",
+      "durationInFrames": 60,
+      "caption": "",
+      "characters": [],
+      "props": [],
+      "objectManipulation": "توازن بسيط",
+      "cameraMove": "Continuous camera or cutaway view",
+      "timingSensitive": true,
+      "params": {
+        "subject": "elevator",
+        "phase": "summary",
+        "view": "SUMMARY",
+        "language": "ar",
+        "variant": "cartoon-3d",
+        "start": 390,
+        "heading": "توازن بسيط",
+        "first": "هكذا يعمل المصعد",
+        "second": "حركة متعاكسة بدقة",
+        "label": "05  /  SUMMARY"
+      }
+    }
+  ],
+  "reviewPolicy": {
+    "frames": [
+      0,
+      20,
+      56,
+      80,
+      102,
+      126,
+      150,
+      174,
+      195,
+      220,
+      250,
+      285,
+      310,
+      335,
+      360,
+      380,
+      405,
+      430,
+      449
+    ],
+    "include_first_final": true
+  },
+  "renderer": "hybrid"
+}

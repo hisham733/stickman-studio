@@ -8,6 +8,7 @@ import { GearsFilm } from "./GearsFilm";
 import { MechanicalWatch } from "./MechanicalWatch";
 import { TurbofanGpuStage } from "./TurbofanGPU";
 import { TurbofanStage } from "../studio/cinema/TurbofanStage";
+import { ElevatorStage } from "./elevator/ElevatorStage";
 import { turbofanState } from "./turbofanMechanics";
 import { watchState } from "./watchMechanics";
 import { WatchGpuStage } from "./WatchGPU";
@@ -77,6 +78,28 @@ function EducationalTabletop({ production, shot, shotIndex, frame, durationInFra
         caption={shot.caption}
         frame={frame}
         showOverlay={mode === "hybrid"}
+      />
+    );
+  }
+  if (shot.params?.subject === "elevator") {
+    if (mode !== "hybrid") {
+      throw new Error(
+        `Shot ${shot.id} subject 'elevator' requires the Hybrid renderer; SVG/WebGL2-only is not available.`,
+      );
+    }
+    if (shot.params.variant !== "cartoon-3d") {
+      throw new Error(`Shot ${shot.id} subject 'elevator' requires variant 'cartoon-3d'`);
+    }
+    return (
+      <ElevatorStage
+        frame={frame}
+        start={shot.params.start}
+        duration={durationInFrames}
+        label={shot.params.label}
+        heading={shot.params.heading}
+        first={shot.params.first}
+        second={shot.params.second}
+        language={shot.params.language}
       />
     );
   }

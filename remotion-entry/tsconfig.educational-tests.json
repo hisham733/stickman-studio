@@ -13,6 +13,7 @@
     "tests/educational-mechanical-watch.test.tsx",
     "tests/educational-four-stroke-engine.test.tsx",
     "tests/educational-turbofan-engine.test.tsx",
+    "tests/educational-elevator.test.tsx",
     "tests/studio-webgl.test.tsx"
   ]
 }

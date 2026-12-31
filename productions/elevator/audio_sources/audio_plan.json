@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "timeline": {
+    "duration_seconds": 15.0,
+    "fps": 30.0,
+    "frame_count": 450
+  },
+  "cues": [
+    {
+      "cue_id": "voice-01",
+      "kind": "voice",
+      "path": "voice/voice_01.wav",
+      "start_seconds": 0.2,
+      "duration_seconds": 2.7543,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s01",
+      "note": "كيف يعمل المصعد؟ لنشاهد."
+    },
+    {
+      "cue_id": "voice-02",
+      "kind": "voice",
+      "path": "voice/voice_02.wav",
+      "start_seconds": 3.2,
+      "duration_seconds": 2.7494,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s02",
+      "note": "نكشف جدار البئر لنرى الداخل."
+    },
+    {
+      "cue_id": "voice-03",
+      "kind": "voice",
+      "path": "voice/voice_03.wav",
+      "start_seconds": 6.15,
+      "duration_seconds": 3.7902,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s03",
+      "note": "محرك يحرك البكرة، والحبال ترفع الكابينة."
+    },
+    {
+      "cue_id": "voice-04",
+      "kind": "voice",
+      "path": "voice/voice_04.wav",
+      "start_seconds": 10.15,
+      "duration_seconds": 2.7861,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s04",
+      "note": "ترتفع الكابينة، والثقل ينزل مثلها."
+    },
+    {
+      "cue_id": "voice-05",
+      "kind": "voice",
+      "path": "voice/voice_05.wav",
+      "start_seconds": 13.15,
+      "duration_seconds": 1.7321,
+      "gain_db": 0.0,
+      "loop": false,
+      "scene_id": "s05",
+      "note": "هكذا يعمل المصعد."
+    },
+    {
+      "cue_id": "sfx-01-lobby",
+      "kind": "sfx",
+      "path": "sfx_01_lobby.wav",
+      "start_seconds": 0.0,
+      "duration_seconds": 3.0,
+      "gain_db": -11.0,
+      "loop": false,
+      "note": "Room tone, footsteps, call-button click and soft arrival chime"
+    },
+    {
+      "cue_id": "sfx-02-cutaway",
+      "kind": "sfx",
+      "path": "sfx_02_cutaway.wav",
+      "start_seconds": 3.0,
+      "duration_seconds": 3.0,
+      "gain_db": -10.0,
+      "loop": false,
+      "note": "Section sweep whoosh with sparkle ticks"
+    },
+    {
+      "cue_id": "sfx-03-machine",
+      "kind": "sfx",
+      "path": "sfx_03_machine.wav",
+      "start_seconds": 6.0,
+      "duration_seconds": 4.0,
+      "gain_db": -14.0,
+      "loop": false,
+      "note": "Steady traction motor hum and gearbox whirr"
+    },
+    {
+      "cue_id": "sfx-04-travel",
+      "kind": "sfx",
+      "path": "sfx_04_travel.wav",
+      "start_seconds": 10.0,
+      "duration_seconds": 3.0,
+      "gain_db": -10.0,
+      "loop": false,
+      "note": "Rising motor/rope travel swell and arrival ding"
+    },
+    {
+      "cue_id": "sfx-05-summary",
+      "kind": "sfx",
+      "path": "sfx_05_summary.wav",
+      "start_seconds": 13.0,
+      "duration_seconds": 2.0,
+      "gain_db": -12.0,
+      "loop": false,
+      "note": "Warm concluding pad and gentle sparkle chimes"
+    }
+  ],
+  "allowed_silence_windows": [],
+  "voice_overlap_policy": {
+    "mode": "reject",
+    "max_overlap_seconds": 0.0,
+    "allowed_pairs": []
+  },
+  "scene_voice_overlap_policies": {}
+}

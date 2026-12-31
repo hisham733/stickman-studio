@@ -173,12 +173,20 @@ class StaleCinemaSource(ReviewSourceError):
     """An intact historical run no longer represents the live composition."""
 
 
+class StaleCartoonSource(StaleCinemaSource):
+    """A Cartoon 3D run no longer matches the current cartoon engine/preview."""
+
+
+_NATIVE_VARIANTS = {"cinematic-3d", "cartoon-3d"}
+
+
 def check_cinema_source(production: dict[str, Any], toolchain: dict[str, Any], root: Path) -> None:
-    if not any(
-        isinstance(shot, dict) and isinstance(shot.get("params"), dict)
-        and shot["params"].get("variant") == "cinematic-3d"
+    variants = {
+        shot["params"].get("variant")
         for shot in production.get("shots", [])
-    ):
+        if isinstance(shot, dict) and isinstance(shot.get("params"), dict)
+    }
+    if not variants & _NATIVE_VARIANTS:
         return
     deps = toolchain.get("dependencies") or {}
     if (
@@ -187,7 +195,13 @@ def check_cinema_source(production: dict[str, Any], toolchain: dict[str, Any], r
         or deps.get("graphics_profile") != "fast"
         or deps.get("remotion_source_tree_sha256") != fingerprint_tree(root / "src").sha256
     ):
-        raise StaleCinemaSource("Cinematic sources or graphics evidence changed; rebuild review stills")
+        error = (
+            StaleCartoonSource
+            if "cartoon-3d" in variants and "cinematic-3d" not in variants
+            else StaleCinemaSource
+        )
+        label = "Cartoon" if error is StaleCartoonSource else "Cinematic"
+        raise error(f"{label} sources or graphics evidence changed; rebuild review stills")
 
 
 def load_stage3_run(

@@ -17,7 +17,9 @@ VALID_RENDERER_MODES = ("svg", "webgl2", "hybrid")
 SVG_GRAPHICS = ("deterministic", "pixel_locked")
 GPU_GRAPHICS = ("fast", "gpu_native")
 # Subjects with a registered GPU-native scene implementation.
-GPU_NATIVE_SUBJECTS = frozenset({"mechanical-watch", "four-stroke-engine", "turbofan-engine"})
+GPU_NATIVE_SUBJECTS = frozenset(
+    {"mechanical-watch", "four-stroke-engine", "turbofan-engine", "elevator"}
+)
 
 _RENDERER_SOURCE_FILES = (
     ("engine", "src/studio/webgl/engine.ts"),
@@ -176,6 +178,38 @@ def resolve_renderer(studio_payload: dict[str, Any] | None) -> RendererSelection
                 ):
                     supported = False
                     errors.append(f"shot {shot_id}: invalid cinematic turbofan timing, size or captions")
+            if params.get("variant") == "cartoon-3d":
+                if subject not in GPU_NATIVE_SUBJECTS or mode != "hybrid":
+                    supported = False
+                    errors.append(f"shot {shot_id}: cartoon-3d requires hybrid GPU-native subject")
+                total_frames = 0
+                contiguous = True
+                for other in shots:
+                    if not isinstance(other, dict):
+                        contiguous = False
+                        continue
+                    other_params = other.get("params") if isinstance(other.get("params"), dict) else {}
+                    duration = other.get("durationInFrames")
+                    if (
+                        type(duration) is not int or duration <= 0
+                        or type(other_params.get("start")) is not int
+                        or other_params.get("start") != total_frames
+                    ):
+                        contiguous = False
+                    amount = duration if type(duration) is int and duration > 0 else 0
+                    total_frames += amount
+                if (
+                    len(shots) not in (1, 5) or total_frames != 450
+                    or (payload.get("width"), payload.get("height"), payload.get("fps"))
+                    != (1080, 1920, 30)
+                    or any(not isinstance(params.get(key), str) or not params[key].strip()
+                           for key in ("heading", "first", "second", "label"))
+                    or not contiguous
+                ):
+                    supported = False
+                    errors.append(
+                        f"shot {shot_id}: invalid cartoon-3d timing, size or captions"
+                    )
             shot_modes.append(
                 {
                     "shot_id": shot_id,
@@ -267,6 +301,10 @@ def renderer_source_identity(
     if mode == "hybrid" and cinema.is_dir():
         for path in sorted(cinema.glob("*.ts*")):
             files[f"cinema/{path.name}"] = _sha256_file(path)
+    cartoon = root / "src/studio/cartoon"
+    if mode == "hybrid" and cartoon.is_dir():
+        for path in sorted(cartoon.glob("*.ts*")):
+            files[f"cartoon/{path.name}"] = _sha256_file(path)
     missing = sorted(name for name, digest in files.items() if digest is None)
     engine_hash = files.get("engine")
     shaders_hash = engine_hash
